@@ -92,7 +92,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "precognition.nvim": {
-      "rev": "2aae2687207029b3611a0e19a289f9e1c7efbe16",
+      "rev": "1b9d115f493ead89612669f4c51e74992205c2e3",
       "src": "https://github.com/tris203/precognition.nvim"
     },
     "telescope-fzf-native.nvim": {

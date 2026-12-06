@@ -6,6 +6,7 @@ precognition.setup({
   startVisible = true,
   showBlankVirtLine = true,
   highlightColor = { link = 'Comment' },
+  targetedMotionHints = { enabled = false },
   hints = {
     Caret = { text = '^', prio = 2 },
     Dollar = { text = '$', prio = 1 },
