@@ -19,7 +19,6 @@
         "clock"
     ],
     "modules-right": [
-        "custom/skippy",
         "tray",
         "mpd",
         "pulseaudio",
