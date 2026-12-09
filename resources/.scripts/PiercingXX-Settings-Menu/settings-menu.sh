@@ -12,7 +12,8 @@ detect_distro
 export PIERCINGXX_FROM_MENU=1
 
 # gum drives every submenu; install it if we can, otherwise fall back to select
-if ! command_exists gum; then
+# (XX-OS installs packages itself, so there it just falls back)
+if ! command_exists gum && ! is_managed_os; then
     say "gum not found. Installing..."
     pkg_install gum || warn "Could not install gum automatically (on Debian, see https://github.com/charmbracelet/gum#installation)."
 fi
@@ -26,9 +27,11 @@ export PIERCINGXX_ASCII_MENU="$use_ascii_menu"
 # One table: icon | label | script | flags
 #   flags: pause = wait for Enter after the script returns
 #          arch  = only on Arch-based systems (reflector/pacman mirrors)
+#          pkgs  = installs, removes or updates packages or the rice; hidden
+#                  on XX-OS, which manages its own packages and updates
 MENU_TABLE=(
-    "🚀|Update System|update-system.sh|pause"
-    "📦|Software Manager|terminal-software-manager.sh|"
+    "🚀|Update System|update-system.sh|pause,pkgs"
+    "📦|Software Manager|terminal-software-manager.sh|pkgs"
     "🎤|Audio Devices|audio-input-manager.sh|"
     "📶|WiFi Manager|wifi-manager.sh|"
     "🔵|Bluetooth Manager|bluetooth-manager.sh|"
@@ -41,10 +44,10 @@ MENU_TABLE=(
     "🖥️|Hardware Info|hardware-info.sh|"
     "🗄️|Backup & Restore|backup-restore.sh|"
     "👤|User Management|user-management.sh|"
-    "✨|Update PiercingXX Rice|update-piercingXX.sh|pause"
-    "🌐|Update Mirrors|update-mirrors.sh|pause,arch"
+    "✨|Update PiercingXX Rice|update-piercingXX.sh|pause,pkgs"
+    "🌐|Update Mirrors|update-mirrors.sh|pause,arch,pkgs"
     "🛡️|Virus Scan|virus-scan.sh|"
-    "🧹|Clean System|clean-system.sh|pause"
+    "🧹|Clean System|clean-system.sh|pause,pkgs"
 )
 
 options=()
@@ -53,6 +56,9 @@ flags=()
 for row in "${MENU_TABLE[@]}"; do
     IFS='|' read -r icon label script flag <<< "$row"
     if [[ ",$flag," == *",arch,"* ]] && [ "$DISTRO" != arch ]; then
+        continue
+    fi
+    if [[ ",$flag," == *",pkgs,"* ]] && is_managed_os; then
         continue
     fi
     [ -f "$SCRIPT_DIR/$script" ] || continue
