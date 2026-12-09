@@ -1,9 +1,7 @@
--- Workspace rules
-hl.workspace_rule({ workspace = "1", monitor = "desc:LG Electronics LG ULTRAWIDE" })
-hl.workspace_rule({ workspace = "2", monitor = "desc:LG Electronics LG ULTRAWIDE" })
-hl.workspace_rule({ workspace = "3", monitor = "desc:LG Electronics LG ULTRAWIDE" })
-hl.workspace_rule({ workspace = "4", monitor = "desc:LG Electronics LG SDQHD" })
-hl.workspace_rule({ workspace = "5", monitor = "desc:LG Electronics LG SDQHD" })
+local host = require("hyprland/host")
+
+-- Workspace rules (monitor pins live in hyprland/hosts/)
+host.run("workspaces")
 hl.workspace_rule({ workspace = "6" })
 hl.workspace_rule({ workspace = "7" })
 hl.workspace_rule({ workspace = "8" })
