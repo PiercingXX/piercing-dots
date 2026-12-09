@@ -295,9 +295,9 @@ install_bashrc_support() {
         "arch")
             sudo pacman -S --needed --noconfirm starship "${common[@]}"
             if command -v paru &> /dev/null; then
-                paru -S --needed --noconfirm multitail jump-bin
+                paru -S --needed --noconfirm multitail jump
             elif command -v yay &> /dev/null; then
-                yay -S --needed --noconfirm multitail jump-bin
+                yay -S --needed --noconfirm multitail jump
             else
                 echo "Install paru or yay for multitail and jump."
             fi
