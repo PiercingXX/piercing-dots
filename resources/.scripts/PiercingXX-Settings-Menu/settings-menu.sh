@@ -12,7 +12,7 @@ detect_distro
 export PIERCINGXX_FROM_MENU=1
 
 # gum drives every submenu; install it if we can, otherwise fall back to select
-# (XX-OS installs packages itself, so there it just falls back)
+# (SpheniscaOS installs packages itself, so there it just falls back)
 if ! command_exists gum && ! is_managed_os; then
     say "gum not found. Installing..."
     pkg_install gum || warn "Could not install gum automatically (on Debian, see https://github.com/charmbracelet/gum#installation)."
@@ -28,7 +28,7 @@ export PIERCINGXX_ASCII_MENU="$use_ascii_menu"
 #   flags: pause = wait for Enter after the script returns
 #          arch  = only on Arch-based systems (reflector/pacman mirrors)
 #          pkgs  = installs, removes or updates packages or the rice; hidden
-#                  on XX-OS, which manages its own packages and updates
+#                  on SpheniscaOS, which manages its own packages and updates
 MENU_TABLE=(
     "🚀|Update System|update-system.sh|pause,pkgs"
     "📦|Software Manager|terminal-software-manager.sh|pkgs"

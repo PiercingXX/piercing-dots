@@ -2,7 +2,7 @@
 -- lives in hyprland/hosts/ and only loads on the host it belongs to.
 --
 -- Which host file loads:
---   1. hosts/xx-os         when /etc/os-release has ID=xx-os (the phone OS;
+--   1. hosts/sphenisca     when /etc/os-release has ID=sphenisca (SpheniscaOS;
 --                          it ships its own desk profile and needs none of
 --                          the workstation lines)
 --   2. hosts/<hostname>    when that file exists (add one to give a single
@@ -65,8 +65,8 @@ local function has_host_file(name)
 end
 
 function M.resolve()
-    if os_release_id() == "xx-os" then
-        return "xx-os"
+    if os_release_id() == "sphenisca" then
+        return "sphenisca"
     end
     local name = hostname()
     if name and has_host_file(name) then
