@@ -11,7 +11,20 @@ SCRIPT_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 . "$SCRIPT_DIR/../lib/common.sh"
 detect_distro
 
-command_exists fzf || { pkg_install fzf || true; }
+ensure_fzf() {
+    command_exists fzf && return 0
+    if [ "$PKG" = pacman ]; then
+        # Older install.sh runs copied fzf's shell scripts into /usr/share/fzf
+        # before the package existed; pacman then aborts with "conflicting
+        # files". Those copies are the same scripts the package ships, so let
+        # the package take them over.
+        sudo pacman -S --needed --noconfirm --overwrite '/usr/share/fzf/*' fzf
+    else
+        pkg_install fzf
+    fi
+}
+
+ensure_fzf || true
 command_exists fzf || die "fzf is required for the Software Manager."
 
 AUR_HELPER=$(aur_helper)

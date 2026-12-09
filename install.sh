@@ -373,19 +373,22 @@ backup_existing
         fi
     # FZF shell integration: .bashrc sources /usr/share/fzf/key-bindings.bash.
     # Arch's fzf package ships it there; Debian/Fedora/Void put it elsewhere,
-    # so only fill in files the package didn't provide.
+    # so only fill in files the package didn't provide. Never do this on Arch:
+    # unowned copies make a later `pacman -S fzf` fail with conflicting files.
         if [ -d /usr/share/fzf/fzf ] && [ -f /usr/share/fzf/fzf/key-bindings.bash ] \
             && ! { command_exists pacman && pacman -Qoq /usr/share/fzf/fzf >/dev/null 2>&1; }; then
             # Leftover from an older install that copied the folder into itself
             sudo rm -rf /usr/share/fzf/fzf
         fi
-        sudo install -d -m 755 /usr/share/fzf
-        for fzf_file in resources/fzf/*; do
-            fzf_target="/usr/share/fzf/$(basename "$fzf_file")"
-            [ -e "$fzf_target" ] && continue
-            sudo install -m 644 "$fzf_file" "$fzf_target"
-            echo "Installed $fzf_target"
-        done
+        if ! command_exists pacman; then
+            sudo install -d -m 755 /usr/share/fzf
+            for fzf_file in resources/fzf/*; do
+                fzf_target="/usr/share/fzf/$(basename "$fzf_file")"
+                [ -e "$fzf_target" ] && continue
+                sudo install -m 644 "$fzf_file" "$fzf_target"
+                echo "Installed $fzf_target"
+            done
+        fi
     # Deploy greetd config (only when greetd + tuigreet are installed)
         if { command_exists greetd || [ -d /etc/greetd ]; } && command_exists tuigreet; then
             sudo install -d -m 755 /etc/greetd
