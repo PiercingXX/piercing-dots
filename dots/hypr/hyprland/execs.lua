@@ -43,6 +43,8 @@ done']])
     hl.exec_cmd([[bash -lc 'command -v easyeffects >/dev/null && easyeffects --gapplication-service']])
 
     hl.exec_cmd([[bash ~/.scripts/Control-Scripts/wm-clipboard-daemon.sh]])
+    -- Touchscreen gestures, on-screen keyboard and auto-rotate (no-op without a touchscreen)
+    hl.exec_cmd([[bash ~/.scripts/Control-Scripts/touch-gestures.sh]])
     hl.exec_cmd([[hyprctl setcursor Black-Minimalistic 22]])
     hl.exec_cmd([[bash -lc 'systemctl --user list-unit-files 2>/dev/null | grep -q "^docker-desktop.service" && systemctl --user start docker-desktop']])
 end)

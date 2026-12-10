@@ -150,3 +150,7 @@ hl.gesture({
     end,
 })
 hl.gesture({ fingers = 4, direction = "down", action = "close" })
+
+-- Touchscreen (see ~/.scripts/Control-Scripts/touch-gestures.sh for the lisgd gesture map)
+hl.bind("XF86RotationLockToggle", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/touch-gestures.sh rotation-lock]]))
+hl.bind("XF86ScreenSaver", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/touch-gestures.sh keyboard]]))

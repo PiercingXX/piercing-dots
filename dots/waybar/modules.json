@@ -313,13 +313,13 @@
         "exec-if": "command -v lisgd",
         "interval": "once",
         "tooltip-format": "Apps",
-        "on-click": "bash ~/.config/sway/scripts/touch-gestures.sh launcher"
+        "on-click": "bash ~/.scripts/Control-Scripts/touch-gestures.sh launcher"
     },
     "custom/osk": {
         "exec": "echo '󰌌'",
         "exec-if": "command -v wvkbd-mobintl",
         "interval": "once",
         "tooltip-format": "On-screen keyboard",
-        "on-click": "bash ~/.config/sway/scripts/touch-gestures.sh keyboard"
+        "on-click": "bash ~/.scripts/Control-Scripts/touch-gestures.sh keyboard"
     }
 }
