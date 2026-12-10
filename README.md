@@ -25,8 +25,9 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 
 - `install.sh` – deploys everything: dots, scripts, fonts/cursors, backgrounds, greetd config, keyboard layout (Colemak), GNOME customizations.
 - `dots/` – configs copied into `~/.config` (Hyprland, kitty, nvim, yazi, waybar, eww, GIMP, and more).
+  - `hypr/hyprland/hosts/` – machine-specific Hyprland lines (the LG monitors, the rotated DSI-1 panel and its touchscreen, Synology Drive, the headset sink, EasyEffects, Docker Desktop, `hyprpm reload`). `host.lua` loads `hosts/sphenisca.lua` (none of them) when `/etc/os-release` says `ID=sphenisca` (SpheniscaOS), `hosts/<hostname>.lua` if you add one, and `hosts/default.lua` (all of them, as before) everywhere else.
 - `resources/.scripts/` – installed to `~/.scripts`:
-  - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it.
+  - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it. On SpheniscaOS (`ID=sphenisca`) it installs nothing, and the settings menu hides Update System, Software Manager, Update PiercingXX Rice, Update Mirrors and Clean System.
   - `PiercingXX-Settings-Menu/` – the TUI settings menu and its helper scripts.
   - `Control-Scripts/` – volume/brightness/notification daemons, screenshots, clipboard, `start-wm` session launcher (`start-*` wrappers), `remote-session.sh`, `update-count.sh`, the keybind cheat sheet.
   - `Note-Scripts/` – `open_daily_note.sh` and `inventory.sh` (notes root: `PIERCINGXX_NOTES_ROOT`).

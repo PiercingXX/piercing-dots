@@ -45,6 +45,8 @@ refuse_root() {
 #   DISTRO_ID  raw ID from os-release (cachyos, ubuntu, postmarketos, ...)
 #   PKG        pacman|apt|dnf|xbps|zypper|apk|""
 #   INIT       systemd|runit|openrc|dinit|s6|unknown
+#   PX_MANAGED_OS  1 on SpheniscaOS (ID=sphenisca), else 0. It installs and updates
+#              its own packages, so PKG is empty there and pkg_install refuses.
 # os-release is read in a subshell so NAME/VERSION/etc. don't leak in.
 # ---------------------------------------------------------------------------
 detect_distro() {
@@ -54,6 +56,8 @@ detect_distro() {
         id_like=$(. /etc/os-release && printf '%s' "${ID_LIKE:-}")
     fi
     DISTRO_ID="$id"
+    PX_MANAGED_OS=0
+    [ "$id" = sphenisca ] && PX_MANAGED_OS=1
 
     case "$id" in
         artix)                                       DISTRO="artix" ;;
@@ -84,6 +88,7 @@ detect_distro() {
         alpine)     PKG="apk" ;;
         *)          PKG="" ;;
     esac
+    [ "$PX_MANAGED_OS" = 1 ] && PKG=""
 
     if [ -d /run/systemd/system ]; then
         INIT="systemd"
@@ -102,9 +107,17 @@ detect_distro() {
 
 is_arch_like() { [ "${DISTRO:-}" = arch ] || [ "${DISTRO:-}" = artix ]; }
 
-# First available AUR helper (paru preferred), empty if none
+# True on an OS that manages its own packages (SpheniscaOS): nothing here may
+# install, remove or update packages on it.
+is_managed_os() {
+    [ -n "${PX_MANAGED_OS:-}" ] || detect_distro
+    [ "$PX_MANAGED_OS" = 1 ]
+}
+
+# First available AUR helper (paru preferred), empty if none (always on SpheniscaOS)
 aur_helper() {
-    if command_exists paru; then echo paru
+    if is_managed_os; then return 0
+    elif command_exists paru; then echo paru
     elif command_exists yay; then echo yay
     fi
 }
@@ -113,6 +126,10 @@ aur_helper() {
 # Never uses `pacman -Sy <pkg>` (partial upgrade); a stale db fails loudly instead.
 pkg_install() {
     [ $# -gt 0 ] || return 0
+    if is_managed_os; then
+        err "SpheniscaOS installs packages through its own updates; not installing: $*"
+        return 1
+    fi
     [ -n "${PKG:-}" ] || detect_distro
     case "$PKG" in
         pacman) sudo pacman -S --needed --noconfirm "$@" ;;

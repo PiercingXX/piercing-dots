@@ -1,16 +1,12 @@
--- Monitors
+local host = require("hyprland/host")
+
+-- Monitors (machine-specific ones live in hyprland/hosts/)
 hl.monitor({ output = "eDP-1", mode = "highres", position = "auto", scale = 1 })
-hl.monitor({ output = "DSI-1", mode = "highres", position = "auto", scale = 1, transform = 3 })
-hl.monitor({ output = "desc:LG Electronics LG ULTRAWIDE", mode = "3840x1600@144", position = "2560x1280", scale = 1 })
-hl.monitor({ output = "desc:LG Electronics LG SDQHD", mode = "2560x2880@60", position = "0x0", scale = 1 })
+host.run("monitors")
 
 
 -- Devices
-hl.device({
-    name = "goodix-capacitive-touchscreen-1",
-    output = "DSI-1",
-    transform = 3,
-})
+host.run("devices")
 
 -- Core config
 hl.config({
