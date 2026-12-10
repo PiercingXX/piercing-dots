@@ -80,6 +80,10 @@ exec bash ~/.scripts/Control-Scripts/wm-clipboard-daemon.sh
 # Docker
 exec systemctl --user start docker-desktop
 
+# Touchscreen: lisgd gestures, wvkbd on-screen keyboard, auto-rotation.
+# Exits immediately on machines without a touchscreen.
+exec bash ~/.config/sway/scripts/touch-gestures.sh
+
 #------------------------#
 # Input Configuration    #
 #------------------------#
@@ -357,3 +361,10 @@ bindgesture swipe:3:left workspace next
 bindgesture swipe:3:right workspace prev
 bindgesture swipe:4:down kill
 bindgesture swipe:3:up exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
+
+# Touchscreen (see scripts/touch-gestures.sh for the lisgd gesture map)
+bindsym XF86RotationLockToggle exec bash ~/.config/sway/scripts/touch-gestures.sh rotation-lock
+bindsym XF86ScreenSaver exec bash ~/.config/sway/scripts/touch-gestures.sh keyboard
+
+# Per-machine overrides (not shipped; e.g. ~/.config/sway/local.d/tablet)
+include ~/.config/sway/local.d/*

@@ -185,6 +185,14 @@ window#waybar.empty #window {
  * Custom Exit
  * ----------------------------------------------------- */
 
+/* Touch tap targets (touch machines only) */
+#custom-apps, #custom-osk {
+    margin: 2px 6px 0px 6px;
+    padding: 0px 10px;
+    font-size: 20px;
+    color: @iconcolor;
+}
+
 #custom-exit {
     margin: 2px 20px 0px 0px;
     padding:0px;

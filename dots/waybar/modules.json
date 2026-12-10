@@ -280,7 +280,7 @@
         "format-disabled": "",
         "format-off": "",
         "interval": 30,
-        "on-click": "kitty bluetuith",
+        "on-click": "sh -c 'if command -v bluetui >/dev/null; then exec kitty bluetui; else exec kitty bluetuith; fi'",
         "format-no-controller": ""
     },
 
@@ -299,6 +299,27 @@
             "activated": "",
             "deactivated": ""
         },
-        "on-click-right": "hyprlock"        
+        "on-click-right": "bash ~/.scripts/Control-Scripts/wm-lock.sh"
+    },
+    // Hidden unless mpd is running
+    "mpd": {
+        "format-disconnected": "",
+        "format-stopped": ""
+    },
+    // Touch machines only (shown when lisgd/wvkbd are installed): tap targets
+    // for the app drawer and the on-screen keyboard
+    "custom/apps": {
+        "exec": "echo '󰀻'",
+        "exec-if": "command -v lisgd",
+        "interval": "once",
+        "tooltip-format": "Apps",
+        "on-click": "bash ~/.config/sway/scripts/touch-gestures.sh launcher"
+    },
+    "custom/osk": {
+        "exec": "echo '󰌌'",
+        "exec-if": "command -v wvkbd-mobintl",
+        "interval": "once",
+        "tooltip-format": "On-screen keyboard",
+        "on-click": "bash ~/.config/sway/scripts/touch-gestures.sh keyboard"
     }
 }

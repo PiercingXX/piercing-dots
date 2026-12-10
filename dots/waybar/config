@@ -13,7 +13,7 @@
     "include": [
         "~/.config/waybar/modules.json"
     ],    
-    "modules-left": ["hyprland/workspaces", "hyprland/window", "sway/workspaces", "sway/scratchpad"],
+    "modules-left": ["custom/apps", "hyprland/workspaces", "hyprland/window", "sway/workspaces", "sway/scratchpad"],
 
     "modules-center": [
         "clock"
@@ -21,6 +21,7 @@
     "modules-right": [
         "custom/skippy",
         "tray",
+        "custom/osk",
         "mpd",
         "pulseaudio",
         "bluetooth",
