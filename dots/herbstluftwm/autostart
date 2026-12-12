@@ -70,9 +70,17 @@ bash "$HOME/.scripts/Control-Scripts/wm-clipboard-daemon.sh" >/dev/null 2>&1 &
 pkill -x picom >/dev/null 2>&1 || true
 picom -b --experimental-backends &
 
-pgrep -x pipewire >/dev/null 2>&1 || (command -v pipewire >/dev/null 2>&1 && pipewire >/dev/null 2>&1 &)
-pgrep -x wireplumber >/dev/null 2>&1 || (command -v wireplumber >/dev/null 2>&1 && wireplumber >/dev/null 2>&1 &)
-pgrep -x pipewire-pulse >/dev/null 2>&1 || (command -v pipewire-pulse >/dev/null 2>&1 && pipewire-pulse >/dev/null 2>&1 &)
+# Audio. Where systemd runs a user manager, PipeWire, pipewire-pulse and
+# WirePlumber are socket/user services: just make sure they're up. Launching
+# them by hand there races socket activation and leaves duplicate daemons
+# fighting over the sound card. Only non-systemd installs start them directly.
+if command -v systemctl >/dev/null 2>&1 && systemctl --user cat pipewire.service >/dev/null 2>&1; then
+	systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber.service >/dev/null 2>&1 || true
+else
+	pgrep -x pipewire >/dev/null 2>&1 || (command -v pipewire >/dev/null 2>&1 && pipewire >/dev/null 2>&1 &)
+	pgrep -x wireplumber >/dev/null 2>&1 || (command -v wireplumber >/dev/null 2>&1 && wireplumber >/dev/null 2>&1 &)
+	pgrep -x pipewire-pulse >/dev/null 2>&1 || (command -v pipewire-pulse >/dev/null 2>&1 && pipewire-pulse >/dev/null 2>&1 &)
+fi
 command -v easyeffects >/dev/null 2>&1 && easyeffects --gapplication-service >/dev/null 2>&1 &
 
 if command -v polybar >/dev/null 2>&1; then
