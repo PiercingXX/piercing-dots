@@ -50,7 +50,7 @@ hl.bind(mainMod .. " + ALT + V", hl.dsp.exec_cmd([[code]]))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd([[obsidian || flatpak run md.obsidian.Obsidian]]))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd([[gimp || flatpak run org.gimp.GIMP]]))
 hl.bind(ctrlMod .. " + ALT + Delete", hl.dsp.exec_cmd([[kitty flatpak run io.missioncenter.MissionCenter]]))
-hl.bind(ctrlMod .. " + ALT + SHIFT + K", hl.dsp.exec_cmd([[sudo shutdown -h now]]))
+hl.bind(ctrlMod .. " + ALT + SHIFT + K", hl.dsp.exec_cmd([[if [ "$(uname)" = FreeBSD ]; then sudo shutdown -p now; else sudo shutdown -h now; fi]]))
 
 -- Show Keybinds
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd([[xdg-open "$HOME/.scripts/Control-Scripts/keybinds.html"]]))
@@ -62,8 +62,8 @@ hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd([[kitty ~/.scripts/Control-Scri
 
 -- Session
 hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd([[hyprlock]]))
-hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.exec_cmd([[sleep 0.1 && systemctl suspend || loginctl suspend]]), { locked = true })
-hl.bind(ctrlMod .. " + SHIFT + ALT + Delete", hl.dsp.exec_cmd([[systemctl poweroff || loginctl poweroff]]))
+hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.exec_cmd([[sleep 0.1 && { systemctl suspend || loginctl suspend || sudo -n zzz; }]]), { locked = true })
+hl.bind(ctrlMod .. " + SHIFT + ALT + Delete", hl.dsp.exec_cmd([[systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now]]))
 
 -- Workspace navigation
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

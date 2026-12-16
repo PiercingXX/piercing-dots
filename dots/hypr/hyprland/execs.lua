@@ -32,7 +32,8 @@ fi']])
     /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1 \
     /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 \
     /usr/libexec/polkit-gnome-authentication-agent-1 \
-    /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1; do \
+    /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 \
+    /usr/local/libexec/polkit-gnome-authentication-agent-1; do \
     [ -x "$p" ] && exec "$p"; \
 done']])
     hl.exec_cmd([[hypridle]])
