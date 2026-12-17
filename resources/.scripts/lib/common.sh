@@ -243,6 +243,33 @@ confirm() {
 }
 
 # ---------------------------------------------------------------------------
+# flock(1) is util-linux; a FreeBSD without the flock package has only lockf(1).
+# Minimal stand-in for the forms these scripts use: -n, -w SECS, -u, and either
+# an fd number or "file command...". lockf cannot unlock early, so -u is a no-op
+# and the lock drops when the fd closes or the process exits.
+# ---------------------------------------------------------------------------
+if ! command -v flock >/dev/null 2>&1 && command -v lockf >/dev/null 2>&1; then
+    flock() {
+        local wait="" unlock=0
+        while [[ ${1:-} == -* ]]; do
+            case $1 in
+                -n|--nonblock) wait=0 ;;
+                -w|--timeout) wait=$2; shift ;;
+                -u|--unlock) unlock=1 ;;
+            esac
+            shift
+        done
+        (( unlock )) && return 0
+        if [[ ${1:-} =~ ^[0-9]+$ ]]; then
+            lockf -s ${wait:+-t "$wait"} "$1"
+        else
+            local file=$1; shift
+            lockf -k -s ${wait:+-t "$wait"} "$file" "$@"
+        fi
+    }
+fi
+
+# ---------------------------------------------------------------------------
 # Single instance lock for long-running daemons.
 #   single_instance battery-notify || exit 0
 # Holds fd 9 for the life of the process.
