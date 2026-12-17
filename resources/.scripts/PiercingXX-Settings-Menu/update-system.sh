@@ -396,6 +396,11 @@ pre_update_snapshot() {
         sudo timeshift --create --comments "pre-update $(date +%F)" --tags O --scripted
         return
     fi
+    if [ "${DISTRO:-}" = freebsd ] && command_exists bectl && bectl list >/dev/null 2>&1; then
+        say "Creating a ZFS boot environment before updating..."
+        sudo bectl create "pre-update-$(date +%Y%m%d-%H%M%S)"
+        return
+    fi
     if command_exists snapper && sudo snapper -c root list >/dev/null 2>&1; then
         say "Creating a snapper snapshot before updating..."
         sudo snapper -c root create -d "pre-update $(date +%F)" -c number
@@ -873,6 +878,20 @@ alpine_upgrade() {
     sudo apk upgrade || return 1
 }
 
+# FreeBSD: packages with pkg. A pkgbase system (base from the FreeBSD-base repo)
+# gets base updates from that same pkg upgrade; only a classic install needs
+# freebsd-update, which on ZFS makes its own boot environment before installing.
+freebsd_upgrade() {
+    sudo pkg update || return 1
+    sudo pkg upgrade -y || return 1
+    if pkg info -e FreeBSD-runtime 2>/dev/null; then
+        say "Base system comes from packages (pkgbase): updated with pkg above."
+    elif command_exists freebsd-update; then
+        say "Checking for FreeBSD base-system updates..."
+        sudo env PAGER=cat freebsd-update --not-running-from-cron fetch install || warn "freebsd-update did not finish; run 'sudo freebsd-update fetch install' by hand."
+    fi
+}
+
 ubuntu_touch_upgrade() {
     say "Ubuntu Touch detected: the system image is read-only and updates over-the-air."
     if command_exists system-image-cli; then
@@ -1097,7 +1116,7 @@ update_yazi() {
     local cfg="$HOME/.config/yazi/package.toml" rc=0
     say "Updating yazi plugins..."
     if [ -f "$cfg" ]; then
-        sed -i -e 's/system-clipboard\.yazi/system-clipboard-yazi/g' "$cfg" || true
+        sed -e 's/system-clipboard\.yazi/system-clipboard-yazi/g' "$cfg" > "$cfg.px-tmp" && cat "$cfg.px-tmp" > "$cfg"; rm -f "$cfg.px-tmp"
     fi
     ya pkg upgrade || rc=1
     if [ -f "$cfg" ]; then
@@ -1328,6 +1347,7 @@ main() {
                 suse)   run_step "System packages (zypper)" suse_upgrade || core_rc=1 ;;
                 void)   run_step "System packages (xbps)" void_upgrade || core_rc=1 ;;
                 alpine) run_step "System packages (apk)" alpine_upgrade || core_rc=1 ;;
+                freebsd) run_step "System packages (pkg + freebsd-update)" freebsd_upgrade || core_rc=1 ;;
                 *)
                     warn "Unrecognized distro '${DISTRO_ID}'; skipped the system package upgrade."
                     record_step "System packages" skipped ;;

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Lock the screen with whatever fits the session.
 # When an idle daemon owns locking (hypridle), go through loginctl so its

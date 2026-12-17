@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Smart nvim opener - opens in tmux window if in tmux, otherwise opens normally
 
 if [ -n "$TMUX" ]; then

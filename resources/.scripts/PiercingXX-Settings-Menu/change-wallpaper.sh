@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Pick a wallpaper with yazi and apply it for the running desktop:
 #   Hyprland -> hyprpaper (IPC, config written for next login)

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Screenshot helper for every WM in the rice.
 # Usage: wm-screenshot.sh [region|select|window|full|fulltime|selecttime]

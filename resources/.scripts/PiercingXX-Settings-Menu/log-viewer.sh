@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Log Viewer: journal errors, kernel, desktop and package-manager logs.
 

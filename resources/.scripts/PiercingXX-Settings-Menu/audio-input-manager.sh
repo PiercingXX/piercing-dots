@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Audio Input/Output Manager for PipeWire (WirePlumber).
 #   audio-input-manager.sh                 interactive menu

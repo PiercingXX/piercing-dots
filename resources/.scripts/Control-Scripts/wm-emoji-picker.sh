@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Emoji picker: fuzzel-emoji / rofimoji when installed, else a built-in list.
 

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Open the inventory folder in yazi (keybinds launch this inside kitty).
 # Folder lives under $PIERCINGXX_NOTES_ROOT (default: the Archived-Storage drive).

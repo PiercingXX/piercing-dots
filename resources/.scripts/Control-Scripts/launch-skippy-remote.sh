@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Monitor layout on the Skippy box.
 # Host: SKIPPY_HOST in ~/.config/piercingxx/remotes.conf.

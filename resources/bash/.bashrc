@@ -211,7 +211,9 @@ fi
 
 # Desktop session launchers (alias form for maximum shell compatibility)
 # start-* names so the aliases don't shadow the real sway/i3/... binaries
-alias hypr='start-hyprland'
+# SHLVL=0: started from a console shell, terminals inside the session would
+# otherwise count as nested shells and skip fastfetch
+alias hypr='SHLVL=0 start-hyprland'
 alias start-sway='$HOME/.scripts/Control-Scripts/start-sway'
 alias start-i3='$HOME/.scripts/Control-Scripts/start-i3'
 alias start-bspwm='$HOME/.scripts/Control-Scripts/start-bspwm'

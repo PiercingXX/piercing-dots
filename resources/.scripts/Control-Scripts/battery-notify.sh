@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Battery level notification daemon.
 # Notifies at 40%, 30%, 20%, and 10% while discharging, plus plug/unplug.

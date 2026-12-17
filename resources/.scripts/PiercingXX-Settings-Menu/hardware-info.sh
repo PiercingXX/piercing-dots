@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Hardware Info: quick read-only views of the machine, plus disk usage.
 

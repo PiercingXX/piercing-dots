@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Keyboard Layout: switch the running session's layout (Hyprland, Sway, X11),
 # optionally save it to the Hyprland config, and set the system default

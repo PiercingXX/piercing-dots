@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # PiercingXX Settings Menu. Every entry is a script next to this file.
 

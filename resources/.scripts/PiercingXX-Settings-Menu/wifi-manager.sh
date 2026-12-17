@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # WiFi Manager: nmtui for NetworkManager, impala/iwctl for iwd.
 # Runs unprivileged; NetworkManager/iwd authorize through polkit.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Toggle microphone mute and show the shared on-screen bubble.
 # Bound to XF86AudioMicMute in the WM configs.

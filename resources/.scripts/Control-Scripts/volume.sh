@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Output volume keys with an on-screen bubble.
 # Usage: volume.sh inc|dec|mute|get

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Bluetooth status notification daemon (any WM; needs bluez).
 # Event-driven via the bluez D-Bus signals; falls back to polling.

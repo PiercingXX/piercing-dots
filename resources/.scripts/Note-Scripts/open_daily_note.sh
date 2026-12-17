@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Daily note + TODO list in Neovim.
 # Usage: open_daily_note.sh [--split|-t] [--view|-v] [--todo|-T] [--directory] [--no-stamp]

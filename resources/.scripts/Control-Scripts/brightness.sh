@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Screen brightness keys with an on-screen bubble.
 # Usage: brightness.sh inc|dec|get

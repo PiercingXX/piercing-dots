@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Backup & Restore with rsync. Every run shows a dry-run preview first.
 #   Backup:  add/update by default; "mirror" (rsync --delete) is opt-in.

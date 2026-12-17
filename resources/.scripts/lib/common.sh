@@ -67,6 +67,7 @@ detect_distro() {
         void)                                        DISTRO="void" ;;
         opensuse*|sles|suse)                         DISTRO="suse" ;;
         alpine|postmarketos)                         DISTRO="alpine" ;;
+        freebsd)                                     DISTRO="freebsd" ;;
         *)
             case " $id_like " in
                 *artix*)           DISTRO="artix" ;;
@@ -86,6 +87,7 @@ detect_distro() {
         void)       PKG="xbps" ;;
         suse)       PKG="zypper" ;;
         alpine)     PKG="apk" ;;
+        freebsd)    PKG="pkg" ;;
         *)          PKG="" ;;
     esac
     [ "$PX_MANAGED_OS" = 1 ] && PKG=""
@@ -100,6 +102,8 @@ detect_distro() {
         INIT="dinit"
     elif command_exists s6-rc; then
         INIT="s6"
+    elif [ "$(uname -s)" = FreeBSD ]; then
+        INIT="bsdrc"
     else
         INIT="unknown"
     fi
@@ -138,6 +142,7 @@ pkg_install() {
         xbps)   sudo xbps-install -y "$@" ;;
         zypper) sudo zypper -n install "$@" ;;
         apk)    sudo apk add "$@" ;;
+        pkg)    sudo pkg install -y "$@" ;;
         *)      err "No supported package manager found."; return 1 ;;
     esac
 }
@@ -153,6 +158,7 @@ svc_is_active() {
         openrc)  rc-service "$1" status >/dev/null 2>&1 ;;
         dinit)   dinitctl status "$1" 2>/dev/null | grep -qi 'started' ;;
         s6)      s6-svstat "/run/service/$1" 2>/dev/null | grep -q '^up' ;;
+        bsdrc)   service "$1" onestatus >/dev/null 2>&1 ;;
         *)       pgrep -x "$1" >/dev/null 2>&1 ;;
     esac
 }
@@ -165,6 +171,7 @@ svc_exists() {
         openrc)  [ -x "/etc/init.d/$1" ] ;;
         dinit)   [ -f "/etc/dinit.d/$1" ] ;;
         s6)      [ -d "/etc/s6/sv/$1" ] ;;
+        bsdrc)   [ -x "/etc/rc.d/$1" ] || [ -x "/usr/local/etc/rc.d/$1" ] ;;
         *)       return 1 ;;
     esac
 }
@@ -177,6 +184,7 @@ svc_start() {
         openrc)  sudo rc-service "$1" start ;;
         dinit)   sudo dinitctl start "$1" ;;
         s6)      sudo s6-rc -u change "$1" ;;
+        bsdrc)   sudo service "$1" start ;;
         *)       return 1 ;;
     esac
 }
@@ -189,6 +197,7 @@ svc_stop() {
         openrc)  sudo rc-service "$1" stop ;;
         dinit)   sudo dinitctl stop "$1" ;;
         s6)      sudo s6-rc -d change "$1" ;;
+        bsdrc)   sudo service "$1" stop ;;
         *)       return 1 ;;
     esac
 }
@@ -206,6 +215,7 @@ svc_enable_now() {
         openrc)  sudo rc-update add "$1" default && sudo rc-service "$1" start ;;
         dinit)   sudo dinitctl enable "$1" ;;
         s6)      sudo s6-service add default "$1" && sudo s6-rc -u change "$1" ;;
+        bsdrc)   sudo sysrc "${1}_enable=YES" >/dev/null && sudo service "$1" start ;;
         *)       return 1 ;;
     esac
 }

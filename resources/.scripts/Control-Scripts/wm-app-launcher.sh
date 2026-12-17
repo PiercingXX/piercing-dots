@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # App launcher: ulauncher when installed, else fuzzel (Wayland) / rofi (X11).
 

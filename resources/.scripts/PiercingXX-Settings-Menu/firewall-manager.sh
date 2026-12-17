@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Firewall Manager: ufw (preferred, linux-mod enables it) or firewalld.
 

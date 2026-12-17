@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Bluetooth Manager: bluetui (preferred), bluetuith, or bluetoothctl.
 

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Workspace switch notification daemon for every WM in the rice.
 # Shows the current workspace and all occupied ones, e.g. "Open: 1 [2] 4".

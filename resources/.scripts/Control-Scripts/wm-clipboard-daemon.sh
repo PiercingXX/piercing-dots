@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Clipboard history daemon.
 #   Wayland: cliphist (one watcher for text, one for images)

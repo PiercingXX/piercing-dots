@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Run an Ollama model in tmux on the server.
 # Usage: launch-ollama-remote.sh [--skippy|--gpt|--gemma] [--host NAME]

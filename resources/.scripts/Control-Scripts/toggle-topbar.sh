@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Toggle the top bar (waybar on Wayland, polybar or waybar on X11).
 # --startup restores the last on/off state at login.

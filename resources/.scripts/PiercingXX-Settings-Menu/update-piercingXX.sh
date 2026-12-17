@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Re-apply the PiercingXX rice from the latest piercing-dots on GitHub.
 # Clones into a private temp dir, shows what would change, backs up the

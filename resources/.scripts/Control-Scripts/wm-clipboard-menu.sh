@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Pick an entry from clipboard history and copy it back.
 #   Wayland: cliphist + fuzzel   X11: history file from wm-clipboard-daemon.sh

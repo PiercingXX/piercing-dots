@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Toggle the touchpad on/off.
 #   Hyprland: per-device `enabled` keyword   Sway: input type:touchpad events

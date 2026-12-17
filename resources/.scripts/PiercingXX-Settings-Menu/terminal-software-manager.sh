@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 #########################################################
 # Software Manager: search, install and uninstall packages

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Power & Night Light: power profile (power-profiles-daemon / TLP / tuned)
 # and the hyprsunset night light on Hyprland.

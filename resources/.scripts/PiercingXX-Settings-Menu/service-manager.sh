@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # GitHub.com/PiercingXX
 # Service Manager: start/stop/restart/enable/disable services and read their logs.
 # systemd (system + user units); runit/OpenRC/dinit get start/stop/status/enable.

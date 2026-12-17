@@ -289,6 +289,17 @@ backup_existing
         cp -f resources/bash/.bashrc "$home_dir"/.bashrc
         chown "$username":"$user_group" "$home_dir"/.bashrc
         echo "Replaced .bashrc."
+    # FreeBSD: a login bash reads ~/.profile only (no ~/.bash_profile ships), so .bashrc never loaded
+        if [ "$(uname -s)" = FreeBSD ]; then
+            if [ ! -e "$home_dir/.bash_profile" ]; then
+                cp -f resources/bash/.bash_profile "$home_dir"/.bash_profile
+                chown "$username":"$user_group" "$home_dir"/.bash_profile
+                echo "Added .bash_profile (login shells load .bashrc)."
+            elif ! grep -q '\.bashrc' "$home_dir/.bash_profile"; then
+                printf '\ncase $- in *i*) [ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc" ;; esac\n' >> "$home_dir"/.bash_profile
+                echo "Made .bash_profile load .bashrc."
+            fi
+        fi
     # Copy .tmux.conf
         cp -f resources/tmux/.tmux.conf "$home_dir"/.tmux.conf
         chown "$username":"$user_group" "$home_dir"/.tmux.conf
