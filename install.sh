@@ -299,6 +299,15 @@ backup_existing
                 printf '\ncase $- in *i*) [ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc" ;; esac\n' >> "$home_dir"/.bash_profile
                 echo "Made .bash_profile load .bashrc."
             fi
+            # Quiet logins: no motd wall (~/.hushlogin) and no fortune tip from the
+            # stock ~/.profile, so a login opens on fastfetch alone.
+            touch "$home_dir"/.hushlogin
+            chown "$username":"$user_group" "$home_dir"/.hushlogin
+            if [ -f "$home_dir/.profile" ] && grep -q '^if \[ -x /usr/bin/fortune \]' "$home_dir/.profile"; then
+                sed 's|^if \[ -x /usr/bin/fortune \]|# &|' "$home_dir/.profile" > "$home_dir/.profile.px-tmp" &&
+                    cat "$home_dir/.profile.px-tmp" > "$home_dir/.profile" && rm -f "$home_dir/.profile.px-tmp"
+                echo "Turned off the login fortune in .profile."
+            fi
         fi
     # Copy .tmux.conf
         cp -f resources/tmux/.tmux.conf "$home_dir"/.tmux.conf

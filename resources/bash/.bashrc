@@ -104,7 +104,17 @@ fi
 
 # Quick helpers
 alias xx='$HOME/.scripts/PiercingXX-Settings-Menu/settings-menu.sh'
-alias ff='fastfetch'
+# ff = fastfetch; on FreeBSD draw the Beastie daemon (red, greys for the
+# rest) instead of the thin orb logo, which the grey palette washes out
+unalias ff 2>/dev/null
+ff() {
+    if [[ $(uname -s) == FreeBSD ]]; then
+        command fastfetch --logo BSD --logo-color-1 red --logo-color-2 light_white \
+            --logo-color-3 light_white --logo-color-4 white --logo-color-5 light_black "$@"
+    else
+        command fastfetch "$@"
+    fi
+}
 alias c='clear'
 alias cls='clear'
 alias da='date "+%Y-%m-%d %A %T %Z"'
@@ -518,7 +528,7 @@ fi
 # fastfetch only in the first interactive shell of a terminal, not in tmux,
 # nvim's :terminal, or nested shells
 if [[ $iatest -gt 0 && ${SHLVL:-1} -le 1 && -z ${TMUX:-} && -z ${NVIM:-} ]] && command -v fastfetch &>/dev/null; then
-    fastfetch
+    ff
 fi
 
 # Desktop autostart is disabled by default.
