@@ -1,6 +1,7 @@
-/* PiercingXX AMOLED Night for Ulauncher: brand kit colors on dark grey, not black */
+/* PiercingXX AMOLED Night for Ulauncher: brand kit colors on see-through dark grey,
+ * not black. Hyprland blurs what is behind it (hypr/hyprland/rules.lua) */
 .app {
-    background-color: #18181B;
+    background-color: rgba(24, 24, 27, 0.5);
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 4px;
 }
@@ -28,9 +29,9 @@
 }
 
 .item-name { font-size: 16px; color: #E6E6E6; }
-.item-text { color: #9A9A9A; }
+.item-text { color: #B3B3B3; }
 .item-descr { font-size: 12px; }
-.item-shortcut { color: #9A9A9A; }
+.item-shortcut { color: #B3B3B3; }
 .item-highlight { color: #FFFFFF; }
 .small-result-item .item-name { font-size: 14px; }
 

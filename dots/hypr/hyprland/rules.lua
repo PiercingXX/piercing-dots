@@ -18,12 +18,13 @@ hl.window_rule({
 
 hl.window_rule({ name = "pavucontrol", match = { class = "pavucontrol" }, float = true })
 hl.window_rule({ name = "blueman-manager", match = { class = "blueman-manager" }, float = true })
+-- By title: v6 can report its class as "__main__.py". It draws its own outline,
+-- and stays see-through with the blur behind it
 hl.window_rule({
     name = "ulauncher",
-    match = { class = ".*ulauncher.*" },
+    match = { title = "Ulauncher - Application Launcher" },
     decorate = false,
     no_shadow = true,
-    no_blur = true,
 })
 hl.window_rule({ name = "gnome-settings", match = { class = "org.gnome.Settings" }, float = true })
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
