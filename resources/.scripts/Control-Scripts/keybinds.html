@@ -4,72 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PiercingXX Shortcuts Cheat Sheet</title>
-  <link href="https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap" rel="stylesheet">
   <style>
+    /* PiercingXX AMOLED Night, with the fonts already on the machine (works offline) */
     body {
-      background: #181c24;
-      color: #e6e9ef;
-      font-family: 'Fira Mono', monospace;
+      background: #000000;
+      color: #e6e6e6;
+      font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 20px;
       margin: 0;
       padding: 0;
     }
     .container {
-      max-width: 700px;
-      margin: 40px auto;
-      background: #232936;
-      border-radius: 14px;
-      box-shadow: 0 4px 24px #000a;
+      max-width: 760px;
+      margin: 32px auto;
+      background: #000000;
+      border: 1px solid #1a1a1a;
+      border-radius: 4px;
       padding: 32px 24px 24px 24px;
     }
     h1, h2 {
-      color: #7fdbca;
+      color: #ffffff;
+      font-family: 'SpaceMono Nerd Font', 'Space Mono', monospace;
+      font-weight: 400;
       margin-top: 0;
     }
+    h1 { font-size: 28px; line-height: 36px; }
     h2 {
-      margin-bottom: 0.5em;
-      font-size: 1.2em;
-      border-bottom: 1px solid #2d3343;
-      padding-bottom: 0.2em;
+      margin-bottom: 8px;
+      font-size: 18px;
+      line-height: 24px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 2em;
+      margin-bottom: 32px;
       table-layout: fixed;
     }
     th, td {
-      padding: 8px 10px;
+      padding: 8px;
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid #1a1a1a;
     }
     th {
-      color: #e6e9ef;
-      background: #2d3343;
-      font-weight: bold;
+      color: #808080;
+      font-weight: 400;
     }
-    tr:nth-child(even) {
-      background: #232936;
-    }
-    tr:nth-child(odd) {
-      background: #1b2028;
-    }
+    tr:hover td { background: #0f0f0f; }
     code {
-      background: #2d3343;
-      color: #7fdbca;
-      padding: 2px 6px;
-      border-radius: 4px;
+      background: #18181b;
+      color: #ffffff;
+      font-family: inherit;
+      padding: 0 8px;
+      border-radius: 2px;
       font-size: 1em;
-      white-space: pre;
+      white-space: pre-wrap;
       display: block;
     }
+    b { color: #ffffff; font-weight: 400; }
     .footer {
       text-align: center;
-      color: #7f85a3;
-      margin-top: 2em;
-      font-size: 0.9em;
+      color: #808080;
+      margin-top: 32px;
+      font-size: 12px;
     }
-    a { color: #a3b8ef; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -624,6 +625,7 @@
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>Drag, double or triple click</td><td>Copy text, word or line</td></tr>
+      <tr><td>Ctrl+Shift+K / J</td><td>Scroll up / down (no prefix)</td></tr>
       <tr><td>Prefix [</td><td>Enter copy mode</td></tr>
       <tr><td>Prefix /</td><td>Enter copy mode and search backward</td></tr>
       <tr><td>v / V</td><td>Select characters / lines</td></tr>
@@ -673,7 +675,7 @@
     <h3>Scroll</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Ctrl+Shift+K / J</td><td>Line up / down</td></tr>
+      <tr><td>Ctrl+Shift+K / J</td><td>Line up / down (in tmux too)</td></tr>
       <tr><td>Ctrl+Shift+PageUp / PageDown</td><td>Page up / down</td></tr>
       <tr><td>Ctrl+Shift+Home / End</td><td>Top / bottom</td></tr>
       <tr><td>Ctrl+Shift+H</td><td>Open scrollback in a pager</td></tr>

@@ -13,7 +13,7 @@
     "include": [
         "~/.config/waybar/modules.json"
     ],    
-    "modules-left": ["custom/apps", "hyprland/workspaces", "hyprland/window", "sway/workspaces", "sway/scratchpad"],
+    "modules-left": ["custom/apps", "custom/workspaces", "hyprland/window", "sway/workspaces", "sway/scratchpad"],
 
     "modules-center": [
         "clock"

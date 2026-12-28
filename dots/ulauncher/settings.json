@@ -13,7 +13,8 @@
     "render-on-screen": "mouse-pointer-monitor",
     "show-recent-apps": "6",
     "show-tray-icon": true,
-    "theme-name": "Aura-Theme",
+    "theme-name": "pxx-amoled-night",
     "tray-icon-name": "ulauncher-indicator-symbolic",
-    "layer-shell": false
+    "layer-shell": false,
+    "window-shadow": 0
 }

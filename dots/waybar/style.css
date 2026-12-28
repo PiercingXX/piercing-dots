@@ -1,31 +1,28 @@
-
-
-@define-color backgroundlight transparent;
-@define-color backgrounddark transparent;
-@define-color workspacesbackground1 #FFFFFF;
-@define-color workspacesbackground2 #2c2c2c;
-@define-color bordercolor #FFFFFF;
-@define-color textcolor1 #f2f2f2;
-@define-color textcolor2 #FFFFFF;
-@define-color textcolor3 #FFFFFF;
-@define-color iconcolor #FFFFFF;
+/* PiercingXX AMOLED Night. Colors come from the brand kit file (pxx_*);
+ * change them there, not here. White fill marks the active thing only,
+ * color marks a state only, corners are 2 px, nothing animates. */
+@import url("pxx-amoled-night.css");
 
 /* -----------------------------------------------------
- * General 
+ * General
  * ----------------------------------------------------- */
 
 * {
-    font-family: "Fira Sans Semibold", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: normal;
     border: none;
     border-radius: 0px;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+    animation: none;
 }
 
 window#waybar {
-    background-color: transparent;
-    border-bottom: 8px solid transparent;
-    color: #e4e4e4;
-    transition-property: background-color;
-    transition-duration: .5s;
+    background-color: transparent; /* the wallpaper shows through, on purpose */
+    border-bottom: 1px solid transparent;
+    color: @pxx_text;
 }
 
 window#waybar.hidden {
@@ -33,41 +30,51 @@ window#waybar.hidden {
 }
 
 /* -----------------------------------------------------
- * Workspaces 
+ * Workspaces
  * ----------------------------------------------------- */
 
-#workspaces {
-    margin: 5px 1px 6px 1px;
-    padding: 0px 1px;
-    border-radius: 15px;
-    border: 0px;
-    font-weight: bold;
-    font-style: normal;
+#custom-workspaces {
+    margin: 4px 8px 4px 4px;
     font-size: 16px;
-    color: @textcolor1;
+}
+
+#workspaces {
+    margin: 4px 8px 4px 4px;
+    padding: 0px;
 }
 
 #workspaces button {
-    padding: 0px 5px;
-    margin: 4px 3px;
-    border-radius: 15px;
-    border: 0px;
-    color: @textcolor3;
-    transition: all 0.3s ease-in-out;
+    min-width: 16px;
+    padding: 0px 6px;
+    margin: 0px 2px;
+    border-radius: 2px;
+    background: transparent;
+    color: @pxx_strong;
 }
 
-#workspaces button.active {
-    color: @textcolor1;
-    background: @workspacesbackground2;
-    border-radius: 15px;
-    min-width: 40px;
-    transition: all 0.3s ease-in-out;
+#workspaces button label {
+    color: inherit;
 }
 
 #workspaces button:hover {
-    color: @textcolor1;
-    background: @workspacesbackground2;
-    border-radius: 15px;
+    background: @pxx_hover;
+    color: @pxx_text;
+}
+
+/* Hyprland says active; sway says focused, and visible on the other monitor */
+#workspaces button.visible {
+    color: @pxx_signal;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background: @pxx_signal;
+    color: @pxx_on_signal;
+}
+
+#workspaces button.urgent {
+    background: @pxx_warn_soft;
+    color: @pxx_warn;
 }
 
 /* -----------------------------------------------------
@@ -75,53 +82,37 @@ window#waybar.hidden {
  * ----------------------------------------------------- */
 
 tooltip {
-    border-radius: 10px;
-    background-color: @backgroundlight;
-    opacity:0.8;
-    padding:20px;
-    margin:0px;
+    background-color: @pxx_panel;
+    border: 1px solid @pxx_line;
+    border-radius: 4px;
 }
 
 tooltip label {
-    color: @textcolor2;
+    padding: 8px;
+    color: @pxx_text;
 }
 
 /* -----------------------------------------------------
- * Window
+ * Window title, taskbar
  * ----------------------------------------------------- */
 
 #window {
-    background: @backgroundlight;
-    margin: 10px 15px 10px 0px;
-    padding: 2px 10px 0px 10px;
-    border-radius: 12px;
-    color:@textcolor2;
-    font-size:16px;
-    font-weight:normal;
+    margin: 4px 16px 4px 0px;
+    padding: 0px 8px;
+    color: @pxx_strong;
 }
-
-window#waybar.empty #window {
-    background-color:transparent;
-}
-
-/* -----------------------------------------------------
- * Taskbar
- * ----------------------------------------------------- */
 
 #taskbar {
-    background: @backgroundlight;
-    margin: 6px 15px 6px 0px;
-    padding:0px;
-    border-radius: 15px;
-    font-weight: normal;
-    font-style: normal;
-    border: 3px solid @backgroundlight;
+    margin: 4px 16px 4px 0px;
 }
 
 #taskbar button {
-    margin:0;
-    border-radius: 15px;
-    padding: 0px 5px 0px 5px;
+    padding: 0px 4px;
+    border-radius: 2px;
+}
+
+#taskbar button.active {
+    background: @pxx_signal_soft;
 }
 
 /* -----------------------------------------------------
@@ -129,165 +120,69 @@ window#waybar.empty #window {
  * ----------------------------------------------------- */
 
 .modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
+    margin-left: 4px;
 }
 
 .modules-right > widget:last-child > #workspaces {
     margin-right: 0;
 }
 
-
-/* -----------------------------------------------------
- * Clock
- * ----------------------------------------------------- */
-
- #clock {
-    background-color: @backgrounddark;
+#clock {
     font-size: 16px;
-    font-family: JetBrainsMono Nerd Font, monospace;
-    font-size: 18px;
     font-weight: bold;
-    color: @textcolor3;
-    border-radius: 15px;
-    margin: 10px 7px 10px 0px;
+    margin: 4px 8px;
+    color: @pxx_text;
 }
 
-
-/* -----------------------------------------------------
- * Custom Modules
- * ----------------------------------------------------- */
-
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#backlight,
+#mpd,
 #custom-appmenu {
-    background-color: @backgrounddark;
-    color: @textcolor1;
-    border-radius: 15px;
-    margin: 10px 10px 10px 10px;
+    margin: 4px 12px 4px 0px;
+    color: @pxx_text;
 }
 
-/* -----------------------------------------------------
- * Custom Exit
- * ----------------------------------------------------- */
-
-/* Touch tap targets (touch machines only) */
-#custom-apps, #custom-osk {
-    margin: 2px 6px 0px 6px;
-    padding: 0px 10px;
-    font-size: 20px;
-    color: @iconcolor;
-}
-
-#custom-exit {
-    margin: 2px 20px 0px 0px;
-    padding:0px;
-    font-size:20px;
-    color: @iconcolor;
-}
-
-/* -----------------------------------------------------
- * Hardware Group
- * ----------------------------------------------------- */
-
- #disk,#memory,#cpu,#language {
-    margin:0px;
-    padding:0px;
-    font-size:16px;
-    color:@iconcolor;
-}
-
+#disk,
+#memory,
+#cpu,
 #language {
-    margin-right:10px;
+    margin: 0px 8px 0px 0px;
+    color: @pxx_text;
 }
 
-
-/* -----------------------------------------------------
- * Pulseaudio
- * ----------------------------------------------------- */
-
-#pulseaudio {
-    background-color: @backgroundlight;
-    font-size: 16px;
-    color: @textcolor2;
-    border-radius: 15px;
-    margin: 10px 10px 10px 0px;
+#pulseaudio.muted,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @pxx_muted;
 }
 
-#pulseaudio.muted {
-    background-color: @backgrounddark;
-    color: @textcolor1;
+#network.disconnected {
+    color: @pxx_error;
 }
 
-/* -----------------------------------------------------
- * Network
- * ----------------------------------------------------- */
-
-#network {
-    background-color: @backgrounddark;
-    font-size: 16px;
-    color: @textcolor2;
-    border-radius: 15px;
-    margin: 10px 10px 10px 0px;
-}
-
-#network.ethernet {
-    background-color: @backgrounddark;
-    color: @textcolor3;
-}
-
-#network.wifi {
-    background-color: @backgrounddark;
-    color: @textcolor3;
-}
-
-/* -----------------------------------------------------
- * Bluetooth
- * ----------------------------------------------------- */
-
- #bluetooth, #bluetooth.on, #bluetooth.connected {
-    background-color: @backgroundlight;
-    font-size: 16px;
-    color: @textcolor2;
-    border-radius: 15px;
-    margin: 10px 15px 10px 0px;
-}
-
-#bluetooth.off {
-    background-color: transparent;
-    padding: 0px;
-    margin: 0px;
-}
-
-/* -----------------------------------------------------
- * Battery
- * ----------------------------------------------------- */
-
-#battery {
-    background-color: @backgroundlight;
-    font-size: 16px;
-    color: @textcolor2;
-    border-radius: 15px;
-    margin: 10px 15px 10px 0px;
-}
-
-#battery.charging, #battery.plugged {
-    color: @textcolor2;
-    background-color: @backgroundlight;
-}
-
-@keyframes blink {
-    to {
-        background-color: @backgroundlight;
-        color: @textcolor2;
-    }
+#battery.warning:not(.charging) {
+    color: @pxx_warn;
 }
 
 #battery.critical:not(.charging) {
-    background: #bf616a;
-    color: #eceff4;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    color: @pxx_error;
+}
+
+/* Touch tap targets (touch machines only) */
+#custom-apps, #custom-osk {
+    margin: 0px 4px 0px 4px;
+    padding: 0px 12px;
+    font-size: 20px;
+    color: @pxx_text;
+}
+
+#custom-exit {
+    margin: 0px 16px 0px 0px;
+    font-size: 20px;
+    color: @pxx_text;
 }
 
 /* -----------------------------------------------------
@@ -295,12 +190,7 @@ window#waybar.empty #window {
  * ----------------------------------------------------- */
 
 #tray {
-    margin: 6px 10px 6px 0px;
-    padding: 0 4px;
-}
-
-#tray image {
-    padding: 0 2px;
+    margin: 4px 12px 4px 0px;
 }
 
 #tray > .passive {
@@ -308,27 +198,5 @@ window#waybar.empty #window {
 }
 
 #tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    border-bottom: 2px solid @pxx_warn;
 }
-
-/* -----------------------------------------------------
- * Other
- * ----------------------------------------------------- */
-
-label:focus {
-    background-color: #000000;
-}
-
-#backlight {
-    background-color: #90b1b1;
-}
-
-#network {
-    background-color: #2980b9;
-}
-
-#network.disconnected {
-    background-color: #f53c3c;
-}
-

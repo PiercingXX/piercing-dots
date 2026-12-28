@@ -1,0 +1,45 @@
+/* PiercingXX AMOLED Night for Ulauncher (colors from the brand kit) */
+.app {
+    background-color: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+}
+
+.app, .input, .item-name, .item-text, .item-shortcut {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+}
+
+.input {
+    font-size: 24px;
+    padding: 8px 8px 8px 12px;
+    color: #E6E6E6;
+    caret-color: #FFFFFF;
+}
+
+.input *:selected,
+.input *:focus,
+*:selected:focus {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.item-box {
+    border-radius: 2px;
+}
+
+.item-name { font-size: 16px; color: #E6E6E6; }
+.item-text { color: #808080; }
+.item-descr { font-size: 12px; }
+.item-shortcut { color: #808080; }
+.item-highlight { color: #FFFFFF; }
+.small-result-item .item-name { font-size: 14px; }
+
+/* The selected row inverts */
+.selected.item-box { background-color: #FFFFFF; }
+.selected.item-box .item-name,
+.selected.item-box .item-highlight { color: #000000; }
+.selected.item-box .item-text,
+.selected.item-box .item-shortcut { color: #404040; }
+
+.prefs-btn { border-radius: 2px; color: #808080; }
+.prefs-btn:hover { background-color: rgba(255, 255, 255, 0.06); }

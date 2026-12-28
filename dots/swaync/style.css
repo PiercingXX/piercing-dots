@@ -1,0 +1,143 @@
+/* PiercingXX AMOLED Night, on top of swaync's own style.
+ * Colors come from the brand kit file; change them there, not here. */
+@import url("pxx-amoled-night.css");
+
+:root {
+  --cc-bg: @pxx_glass;
+  --noti-border-color: @pxx_line;
+  --noti-bg: 19, 19, 22;
+  --noti-bg-alpha: 0.9;
+  --noti-bg-darker: @pxx_well;
+  --noti-bg-hover: @pxx_hover;
+  --noti-bg-focus: @pxx_selected;
+  --noti-close-bg: transparent;
+  --noti-close-bg-hover: @pxx_pressed;
+  --text-color: @pxx_text;
+  --text-color-disabled: @pxx_shade;
+  --bg-selected: @pxx_signal;
+  --border: 1px solid @pxx_line;
+  --border-radius: 4px;
+  --notification-shadow: none;
+  --font-size-body: 14px;
+  --font-size-summary: 14px;
+  --hover-tranistion: none;
+  --group-collapse-tranistion: none;
+  --hover-transition: none;
+  --group-collapse-transition: none;
+  --mpris-album-art-shadow: none;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+}
+
+/* Prose is Geist where it is installed */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-family: "Geist", "Adwaita Sans", sans-serif;
+  color: @pxx_strong;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: normal;
+  color: @pxx_text;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-weight: normal;
+  font-size: 12px;
+  color: @pxx_muted;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 2px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  -gtk-icon-shadow: none;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: @pxx_error;
+}
+
+.close-button,
+.notification-row .notification-background .notification .notification-action > button,
+.widget-title > button,
+.widget-inhibitors > button {
+  border-radius: 2px;
+}
+
+.close-button {
+  color: @pxx_muted;
+}
+
+.close-button:hover {
+  color: @pxx_signal;
+}
+
+.notification-row .notification-background .notification .notification-action > button,
+.widget-title > button,
+.widget-inhibitors > button {
+  background: transparent;
+  border: 1px solid @pxx_edge;
+  box-shadow: none;
+  text-shadow: none;
+  color: @pxx_text;
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover,
+.widget-title > button:hover,
+.widget-inhibitors > button:hover {
+  background: @pxx_hover;
+}
+
+/* Keyboard focus: the 2 px white ring */
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+}
+
+.notification-row:focus .notification,
+.notification-group:focus .notification,
+button:focus-visible,
+switch:focus-visible {
+  outline: 2px solid @pxx_focus;
+  outline-offset: -1px;
+}
+
+.control-center {
+  border: 1px solid @pxx_line;
+}
+
+.widget-title > label,
+.widget-inhibitors > label {
+  font-family: "Space Mono", "JetBrainsMono Nerd Font", monospace;
+  font-weight: normal;
+  font-size: 18px;
+  color: @pxx_text;
+}
+
+.widget-dnd label {
+  font-size: 14px;
+}
+
+.widget-dnd switch {
+  border-radius: 2px;
+  background: @pxx_well;
+  border: 1px solid @pxx_edge;
+  box-shadow: none;
+}
+
+.widget-dnd switch:checked {
+  background: @pxx_signal;
+}
+
+.widget-dnd switch slider {
+  border-radius: 2px;
+  background: @pxx_text;
+  box-shadow: none;
+}
+
+.widget-dnd switch:checked slider {
+  background: @pxx_on_signal;
+}

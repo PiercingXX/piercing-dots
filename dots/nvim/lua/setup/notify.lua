@@ -2,17 +2,17 @@
 local ok, notify = pcall(require, "notify")
 if not ok then return end
 
--- Use the current colorscheme (Aura) background so notifications match the theme
+-- Use the current colorscheme background so notifications match the theme
 local function get_bg()
   local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false }) or {}
   if normal.bg then
     return string.format("#%06x", normal.bg)
   end
-  return "#1a1b26" -- fallback dark tone if highlight missing
+  return "#000000" -- fallback if highlight missing
 end
 
 notify.setup({
-  stages = "fade_in_slide_out",
+  stages = "fade",
   timeout = 2000,
   fps = 60,
   render = "default",

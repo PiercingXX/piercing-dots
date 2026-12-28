@@ -124,11 +124,14 @@ end
 safe_require("setup.webdevicons")
 safe_require("setup.mini_icons")
 
--- Apply Aura (colors/aura.lua)
-local ok_aura, aura_err = pcall(vim.cmd.colorscheme, "aura")
-if not ok_aura then
+-- PiercingXX AMOLED Night: the brand kit's colorscheme, plus the plugin colors
+-- it leaves out. Aura is still here: change "scheme" to "aura" to go back.
+local scheme = "piercingxx-amoled-night"
+require("config.pxx_groups").setup()
+local ok_scheme, scheme_err = pcall(vim.cmd.colorscheme, scheme)
+if not ok_scheme then
   vim.schedule(function()
-    vim.notify("colorscheme aura failed: " .. tostring(aura_err), vim.log.levels.WARN)
+    vim.notify("colorscheme " .. scheme .. " failed: " .. tostring(scheme_err), vim.log.levels.WARN)
   end)
 end
 

@@ -8,7 +8,7 @@ host.run("monitors")
 -- Devices
 host.run("devices")
 
--- Core config
+-- Core config. Look: PiercingXX AMOLED Night (white focus, 4 px corners, no shadows)
 hl.config({
     input = {
         kb_layout = "us",
@@ -29,11 +29,11 @@ hl.config({
 
     general = {
         gaps_in = 8,
-        gaps_out = 10,
+        gaps_out = 12,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(ffffffff)", "rgba(000000ff)", "rgba(ffffffff)", "rgba(000000ff)", "rgba(ffffffff)" }, angle = 90 },
-            inactive_border = "rgba(414141ff)",
+            active_border = "rgba(ffffffff)",
+            inactive_border = "rgba(ffffff66)",
         },
         resize_on_border = true,
         allow_tearing = true,
@@ -41,7 +41,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 10,
+        rounding = 4,
         dim_special = 0.0,
         active_opacity = 1.0,
         inactive_opacity = 0.8,
@@ -52,6 +52,9 @@ hl.config({
             new_optimizations = true,
             xray = true,
             ignore_opacity = true,
+        },
+        shadow = {
+            enabled = false,
         },
     },
 
@@ -74,8 +77,8 @@ hl.config({
 
     misc = {
         vrr = 0,
-        animate_manual_resizes = true,
-        animate_mouse_windowdragging = true,
+        animate_manual_resizes = false,
+        animate_mouse_windowdragging = false,
         enable_swallow = true,
         swallow_regex = "(foot|kitty|allacritty|Alacritty)",
         disable_hyprland_logo = true,
@@ -86,25 +89,9 @@ hl.config({
     },
 })
 
--- Curves
-hl.curve("myBezier", { type = "bezier", points = { { 0.0, 0.0 }, { 1.0, 1.0 } } })
-hl.curve("md3_standard", { type = "bezier", points = { { 0.2, 0 }, { 0, 1 } } })
-hl.curve("md3_decel", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
-hl.curve("md3_accel", { type = "bezier", points = { { 0.3, 0 }, { 0.8, 0.15 } } })
-hl.curve("overshot", { type = "bezier", points = { { 0.13, 0.99 }, { 0.29, 1.1 } } })
-hl.curve("crazyshot", { type = "bezier", points = { { 0.1, 1.5 }, { 0.76, 0.92 } } })
-hl.curve("hyprnostretch", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
-hl.curve("menu_decel", { type = "bezier", points = { { 0.1, 1 }, { 0, 1 } } })
-hl.curve("menu_accel", { type = "bezier", points = { { 0.38, 0.04 }, { 1, 0.07 } } })
-hl.curve("easeInOutCirc", { type = "bezier", points = { { 0.85, 0 }, { 0.15, 1 } } })
-hl.curve("easeOutCirc", { type = "bezier", points = { { 0, 0.55 }, { 0.45, 1 } } })
-hl.curve("easeOutExpo", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
-hl.curve("softAcDecel", { type = "bezier", points = { { 0.26, 0.26 }, { 0.15, 1 } } })
-hl.curve("md2", { type = "bezier", points = { { 0.4, 0 }, { 0.2, 1 } } })
-
--- Animations
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "default", style = "popin 80%" })
-hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "default" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 6, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 6, bezier = "overshot", style = "slidefade 80%" })
+-- Motion (brand "Still"): windows and workspaces change at once; only overlays
+-- (notifications, menus) fade, 100 ms, linear. speed is in tenths of a second.
+hl.curve("linear", { type = "bezier", points = { { 0.0, 0.0 }, { 1.0, 1.0 } } })
+hl.animation({ leaf = "global", enabled = false })
+hl.animation({ leaf = "layers", enabled = true, speed = 1, bezier = "linear", style = "fade" })
+hl.animation({ leaf = "fadeLayers", enabled = true, speed = 1, bezier = "linear" })

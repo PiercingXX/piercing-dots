@@ -24,6 +24,16 @@
         "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
         },
 
+    // Workspace numbers, written by Hyprland itself (hypr/hyprland/bar-workspaces.lua).
+    // Only the focused workspace, the one the mouse is on, is highlighted
+    "custom/workspaces": {
+        "exec": "tail -n 1 -F $XDG_RUNTIME_DIR/pxx-workspaces.json 2>/dev/null",
+        "exec-if": "[ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false
+    },
+
     // Hyprland Window
     "hyprland/window": {
         "format": "{}",
@@ -124,11 +134,11 @@
         "on-scroll-up"  : "shift_up",
 		"on-scroll-down": "shift_down",
 		"format": {
-            "months":     "<span color='#d6d6d6'><b>{}</b></span>",
-            "days":       "<span color='#f2f2f2'><b>{}</b></span>",
-            "weeks":      "<span color='#a8a8a8'><b>W{}</b></span>",
-            "weekdays":   "<span color='#c8c8c8'><b>{}</b></span>",
-            "today":      "<span color='#ffffff'><b><u>{}</u></b></span>"
+            "months":     "<span color='#E6E6E6'>{}</span>",
+            "days":       "<span color='#CCCCCC'>{}</span>",
+            "weeks":      "<span color='#808080'>W{}</span>",
+            "weekdays":   "<span color='#808080'>{}</span>",
+            "today":      "<span background='#FFFFFF' color='#000000'>{}</span>"
 		}
 	},
 	"actions": {

@@ -5,6 +5,7 @@ require("hyprland/execs")
 require("hyprland/keybinds")
 require("hyprland/rules")
 require("hyprland/hypr-dynamic-cursor")
+require("hyprland/bar-workspaces")
 
 -- Per-machine overrides (not shipped; e.g. a tablet's panel and lighter effects
 -- in ~/.config/hypr/local.lua). A missing file is fine, a broken one still errors.
