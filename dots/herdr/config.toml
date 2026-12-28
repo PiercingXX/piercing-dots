@@ -1,13 +1,14 @@
 # GitHub.com/PiercingXX
 #
 # Herdr in the terminal: graphite, with the tmux keybinds. Linux and macOS.
+# Keyboard first; the mouse works but nothing needs it.
 # Every bind: Ctrl+Space ?    Reload after an edit: Ctrl+Space r
 
 onboarding = false
 
 # ── Keys (same as .tmux.conf wherever Herdr has the action) ─────────────────
 [keys]
-prefix = "ctrl+space"               # twice sends it on, e.g. to a tmux over ssh
+prefix = "ctrl+space"               # twice sends it on to the pane
 
 # Panes
 focus_pane_left = "prefix+h"
@@ -27,8 +28,12 @@ split_vertical = "prefix+v"
 split_horizontal = "prefix+s"
 close_pane = "prefix+x"
 zoom = "prefix+z"
+last_pane = "prefix+;"               # back to where you just were, any space
+cycle_pane_next = "prefix+tab"
+cycle_pane_previous = "prefix+shift+tab"
 rename_pane = "prefix+."
 copy_mode = ["prefix+[", "prefix+/"]
+edit_scrollback = "prefix+e"        # the whole scrollback in $EDITOR
 
 # Tabs (tmux windows)
 new_tab = "prefix+n"
@@ -36,6 +41,8 @@ close_tab = "prefix+shift+x"
 previous_tab = ["prefix+shift+p", "prefix+ctrl+h"]
 next_tab = ["prefix+shift+n", "prefix+ctrl+l"]
 switch_tab = "prefix+1..9"
+move_tab_previous = "prefix+alt+h"
+move_tab_next = "prefix+alt+l"
 rename_tab = "prefix+comma"
 
 # Spaces (tmux sessions) and the machines they are on
@@ -49,11 +56,15 @@ new_workspace = "prefix+c"
 rename_workspace = "prefix+shift+r"
 close_workspace = "prefix+q"
 switch_workspace = "prefix+alt+1..9"
+previous_workspace = "prefix+ctrl+k"
+next_workspace = "prefix+ctrl+j"
 new_worktree = "prefix+g"
+remove_worktree = "prefix+shift+g"  # asks first
 
 # Agents
 open_notification_target = "prefix+a"   # go to whoever just asked for you
 next_agent = "prefix+shift+a"           # walk the agents, neediest first
+previous_agent = "prefix+ctrl+a"
 
 # Herdr itself
 detach = "prefix+d"
@@ -104,9 +115,11 @@ prompt_new_workspace_name = true
 status_indicators = "symbols"
 agent_panel_sort = "priority"
 pane_scrollbars = false
+mouse_capture = true                # false turns the mouse off, wheel included
 tab_bar_right = [
   { type = "zoom" },
-  { type = "hostname" },
+  # Tailscale name, same as the tmux status bar; the hostname without that script
+  { type = "command", command = "sh ~/.config/tmux/scripts/machine-name.sh 2>/dev/null || uname -n", interval_seconds = 300, timeout_seconds = 5 },
   { type = "datetime", format = "%H:%M" },
 ]
 tab_bar_right_separator = " · "
@@ -118,4 +131,4 @@ rows = [
 ]
 
 [ui.toast]
-delivery = "herdr"
+delivery = "terminal"               # a desktop notification through kitty

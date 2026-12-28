@@ -121,7 +121,8 @@
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td><code>🐧 + W</code></td><td>Open Kitty terminal</td></tr>
-      <tr><td><code>🐧 + T</code></td><td>Open Kitty with tmux</td></tr>
+      <tr><td><code>🐧 + T</code></td><td>Open Herdr (<a href="#herdr-shortcuts">its shortcuts</a>)</td></tr>
+      <tr><td><code>🐧 + Shift + T</code></td><td>Open Kitty with tmux</td></tr>
       <tr><td><code>🐧 + Z</code></td><td>Open Yazi</td></tr>
       <tr><td><code>🐧 + Shift + Z</code></td><td>Open Nautilus</td></tr>
       <tr><td><code>🐧 + C</code></td><td>Open Waterfox</td></tr>
@@ -592,12 +593,19 @@
     </table>
 
     <h1 id="herdr-shortcuts">Herdr Shortcuts</h1>
-    <p>The tmux binds in Herdr. A space is a tmux session, a tab is a window. Prefix: <code>Ctrl+Space</code>. <a href="#top">Back to top</a></p>
+    <p>The tmux binds in Herdr. A space is a tmux session, a tab is a window. Prefix: <code>Ctrl+Space</code>. A capital letter means Shift. <a href="#top">Back to top</a></p>
+
+    <h3>Open It</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + T</td><td>Open Herdr, or return to the running one</td></tr>
+      <tr><td>hd</td><td>Same, from any shell (alias for herdr)</td></tr>
+    </table>
 
     <h3>General</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix twice</td><td>Send Ctrl+Space to the pane, e.g. to a tmux over ssh</td></tr>
+      <tr><td>Prefix twice</td><td>Send Ctrl+Space to the pane</td></tr>
       <tr><td>Prefix ?</td><td>Show all keys</td></tr>
       <tr><td>Prefix r</td><td>Reload config</td></tr>
       <tr><td>Prefix S</td><td>Settings</td></tr>
@@ -613,6 +621,8 @@
       <tr><td>Prefix m</td><td>Resize mode: h j k l, Esc to leave</td></tr>
       <tr><td>Prefix v / s</td><td>Split beside / below</td></tr>
       <tr><td>Prefix z</td><td>Zoom</td></tr>
+      <tr><td>Prefix ;</td><td>Back to the last pane, in any space</td></tr>
+      <tr><td>Prefix Tab / Shift+Tab</td><td>Next / previous pane</td></tr>
       <tr><td>Prefix x</td><td>Close pane</td></tr>
       <tr><td>Prefix .</td><td>Name pane</td></tr>
       <tr><td>Prefix p</td><td>Floating shell; Ctrl+d closes it</td></tr>
@@ -624,6 +634,7 @@
       <tr><td>Prefix n</td><td>New tab</td></tr>
       <tr><td>Prefix 1-9</td><td>Go to tab</td></tr>
       <tr><td>Prefix N / P, Ctrl+l / Ctrl+h</td><td>Next / previous tab</td></tr>
+      <tr><td>Prefix Alt+h / Alt+l</td><td>Move tab left / right</td></tr>
       <tr><td>Prefix ,</td><td>Rename tab</td></tr>
       <tr><td>Prefix X</td><td>Close tab</td></tr>
     </table>
@@ -633,13 +644,15 @@
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>Prefix o</td><td>Go to any pane; / searches</td></tr>
       <tr><td>Prefix w</td><td>Move through the sidebar: j k, Enter</td></tr>
+      <tr><td>Prefix Ctrl+j / Ctrl+k</td><td>Next / previous space</td></tr>
       <tr><td>Prefix Alt+1-9</td><td>Go to space</td></tr>
       <tr><td>Prefix c</td><td>New space</td></tr>
       <tr><td>Prefix g</td><td>New git worktree space</td></tr>
+      <tr><td>Prefix G</td><td>Delete this git worktree; asks first</td></tr>
       <tr><td>Prefix R</td><td>Rename space</td></tr>
       <tr><td>Prefix q</td><td>Close space</td></tr>
       <tr><td>Prefix a</td><td>Go to the agent that just notified you</td></tr>
-      <tr><td>Prefix A</td><td>Next agent</td></tr>
+      <tr><td>Prefix A / Ctrl+a</td><td>Next / previous agent</td></tr>
     </table>
 
     <h3>Copy Mode</h3>
@@ -651,6 +664,33 @@
       <tr><td>v / V</td><td>Select characters / lines</td></tr>
       <tr><td>y or Enter</td><td>Copy and leave</td></tr>
       <tr><td>q or Esc</td><td>Leave</td></tr>
+      <tr><td>Prefix e</td><td>Open the whole scrollback in $EDITOR</td></tr>
+    </table>
+
+    <h3>Commands</h3>
+    <table>
+      <tr><th>Command</th><th>Action</th></tr>
+      <tr><td>hd status</td><td>Versions, and whether the server is running</td></tr>
+      <tr><td>hd config check</td><td>Check config.toml for mistakes</td></tr>
+      <tr><td>hd server reload-config</td><td>Reload the config from a shell</td></tr>
+      <tr><td>hd server stop</td><td>Quit Herdr and everything running in it</td></tr>
+      <tr><td>hd --session name</td><td>Open or create a separate session</td></tr>
+      <tr><td>hd session list</td><td>List sessions</td></tr>
+      <tr><td>hd integration status</td><td>Which agents have the Herdr hook</td></tr>
+      <tr><td>hd integration install claude</td><td>Add it, so that agent resumes after a restart</td></tr>
+    </table>
+
+    <h3>SSH Machines</h3>
+    <p>No tmux needed: the machine runs its own Herdr and shows up in this sidebar.</p>
+    <table>
+      <tr><th>Command</th><th>Action</th></tr>
+      <tr><td>hd machine add host</td><td>Add a machine; offers to install Herdr on it</td></tr>
+      <tr><td>hd machine list</td><td>List machines and their ids</td></tr>
+      <tr><td>hd machine status</td><td>Check which ones answer</td></tr>
+      <tr><td>hd machine reconnect host</td><td>Log in again after an auth error</td></tr>
+      <tr><td>hd machine disable / enable id</td><td>Hide or bring back</td></tr>
+      <tr><td>hd machine remove id</td><td>Forget it; its sessions keep running</td></tr>
+      <tr><td>hd --remote host</td><td>Open just that machine</td></tr>
     </table>
 
     <div class="footer">

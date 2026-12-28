@@ -211,6 +211,7 @@ alias treed='tree -CAFd'
 alias logs='sudo find /var/log -type f -exec file {} \; | grep text | cut -d" " -f1 | sed -e"s/:$//g" | grep -v "[0-9]$" | xargs tail -f'
 
 # Applications
+alias hd='herdr'
 if command -v synology-drive >/dev/null 2>&1; then
     alias sd='QT_QPA_PLATFORM=xcb synology-drive > /dev/null 2>&1 &'
 fi

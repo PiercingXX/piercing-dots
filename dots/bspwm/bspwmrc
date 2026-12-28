@@ -2,6 +2,8 @@
 bspc rule -r "*"
 
 ###---Autostart---###
+pkill -x sxhkd >/dev/null 2>&1 || true
+sxhkd -c "$HOME/.config/sxhkd/sxhkdrc" &
 nm-applet &
 xrdb ~/.Xresources &
 picom -b --experimental-backends &
