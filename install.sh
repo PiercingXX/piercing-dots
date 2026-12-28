@@ -481,6 +481,9 @@ keep_aside
         (cd scripts && chmod u+x install-black-minimalistic-cursor.sh && run_as_user env HOME="$home_dir" ./install-black-minimalistic-cursor.sh) \
             && echo "Installed Black Minimalistic cursor theme." \
             || warn "Cursor theme install reported errors."
+    # Install the PiercingXX folder icons (Papirus still covers everything else)
+        (cd scripts && chmod u+x install-piercingxx-icons.sh && run_as_user env HOME="$home_dir" ./install-piercingxx-icons.sh) \
+            || warn "Icon theme install reported errors."
     # Apply Piercing Gnome Customizations
         if [ "${PIERCINGXX_SKIP_GNOME:-0}" = 1 ]; then
             echo "Skipping GNOME customizations (PIERCINGXX_SKIP_GNOME=1)."

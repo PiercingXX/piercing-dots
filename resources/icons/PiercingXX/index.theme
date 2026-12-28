@@ -1,0 +1,35 @@
+[Icon Theme]
+Name=PiercingXX
+Comment=PiercingXX folders, Papirus for the rest
+Inherits=Papirus,Adwaita,hicolor
+Example=folder
+
+Directories=small/places,medium/places,large/places,symbolic/places
+
+[small/places]
+Context=Places
+Size=16
+MinSize=8
+MaxSize=21
+Type=Scalable
+
+[medium/places]
+Context=Places
+Size=32
+MinSize=22
+MaxSize=47
+Type=Scalable
+
+[large/places]
+Context=Places
+Size=64
+MinSize=48
+MaxSize=1024
+Type=Scalable
+
+[symbolic/places]
+Context=Places
+Size=16
+MinSize=8
+MaxSize=1024
+Type=Scalable

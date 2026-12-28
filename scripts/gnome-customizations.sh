@@ -290,7 +290,11 @@ gset org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
 # Icons & Cursor
 gset org.gnome.desktop.interface gtk-theme 'Adwaita'
 gset org.gnome.desktop.interface cursor-theme 'Black-Minimalistic'
-gset org.gnome.desktop.interface icon-theme 'Papirus'
+if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/PiercingXX/index.theme" ]; then
+    gset org.gnome.desktop.interface icon-theme 'PiercingXX'
+else
+    gset org.gnome.desktop.interface icon-theme 'Papirus'
+fi
 
 # Mouse & Touchpad Settings
 gset org.gnome.desktop.input-sources xkb-options "['caps:backspace']"

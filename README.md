@@ -36,11 +36,12 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
   - `PiercingXX-Settings-Menu/` – the TUI settings menu and its helper scripts.
   - `Control-Scripts/` – volume/brightness/notification daemons, screenshots, clipboard, `start-wm` session launcher (`start-*` wrappers), `remote-session.sh`, `tmux-windows.sh`, `update-count.sh`, the keybind cheat sheet.
   - `Note-Scripts/` – `open_daily_note.sh` and `inventory.sh` (notes root: `PIERCINGXX_NOTES_ROOT`).
-- `resources/` – backgrounds, bash config, tmux config, fzf, greetd, cursors.
+- `resources/` – backgrounds, bash config, tmux config, fzf, greetd, cursors, folder icons (`icons/build.py` draws them).
 - `scripts/` – standalone setup scripts:
   - `gnome-customizations.sh` – GNOME tweaks (see below).
   - `gimp-mod.sh` – GIMP layout; backs up your old config first.
   - `install-black-minimalistic-cursor.sh` – cursor theme.
+  - `install-piercingxx-icons.sh` – PiercingXX folder icons (Papirus for the rest). `resources/icons/folders.conf` says which folders get which symbol; add this machine's own in `~/.config/piercing-dots.folders`.
   - `surface-kernel.sh` – linux-surface on Arch (linux-mod's Drivers menu is the canonical, multi-distro version).
   - `sfp-fiber-lockout-fix.sh` – unlocks third-party SFP+ modules on ixgbe NICs; does nothing without one.
   - `set_boot_beep.sh` – the startup beep (zeroes the boot menu timeout, beeps once booted). `install.sh` runs it by default.

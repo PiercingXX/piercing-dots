@@ -7,13 +7,13 @@ SCSS="${XDG_CONFIG_HOME:-$HOME/.config}/eww/scss/variables.scss"
 set_dark() {
   gsettings set $INTERFACE gtk-theme 'adw-gtk3-dark'
   gsettings set $INTERFACE color-scheme 'prefer-dark'
-  gsettings set $INTERFACE icon-theme 'Papirus-Dark'
+  gsettings set $INTERFACE icon-theme 'PiercingXX'
 }
 
 set_light() {
   gsettings set $INTERFACE gtk-theme 'adw-gtk3'
   gsettings set $INTERFACE color-scheme 'default'
-  gsettings set $INTERFACE icon-theme 'Papirus-Light'
+  gsettings set $INTERFACE icon-theme 'PiercingXX'
 }
 
 toggle() {
