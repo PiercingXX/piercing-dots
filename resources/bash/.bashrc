@@ -129,11 +129,11 @@ alias freshclam='$HOME/.scripts/PiercingXX-Settings-Menu/virus-scan.sh --update-
 alias topcpu="ps -eo pcpu,pid,user,args --sort=-pcpu | head -11"
 alias openports='ss -tulpn'
 alias mountedinfo='df -hT'
+# Leaves volumes alone, databases keep their data there
 alias docker-clean=' \
     docker container prune -f ; \
     docker image prune -f ; \
-    docker network prune -f ; \
-    docker volume prune -f '
+    docker network prune -f '
 
 # Editing and safety
 alias cp='cp -i'
