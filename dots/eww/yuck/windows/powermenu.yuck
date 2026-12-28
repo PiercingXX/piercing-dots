@@ -8,7 +8,6 @@
       :spacing 20
       (powermenu-button :command "poweroff")
       (powermenu-button :command "reboot")
-      (powermenu-button :command "suspend")
       (powermenu-button :command "exit")
     )
   )

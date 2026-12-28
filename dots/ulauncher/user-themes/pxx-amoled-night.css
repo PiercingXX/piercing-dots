@@ -1,6 +1,6 @@
-/* PiercingXX AMOLED Night for Ulauncher (colors from the brand kit) */
+/* PiercingXX AMOLED Night for Ulauncher: brand kit colors on dark grey, not black */
 .app {
-    background-color: #000000;
+    background-color: #18181B;
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 4px;
 }
@@ -28,9 +28,9 @@
 }
 
 .item-name { font-size: 16px; color: #E6E6E6; }
-.item-text { color: #808080; }
+.item-text { color: #9A9A9A; }
 .item-descr { font-size: 12px; }
-.item-shortcut { color: #808080; }
+.item-shortcut { color: #9A9A9A; }
 .item-highlight { color: #FFFFFF; }
 .small-result-item .item-name { font-size: 14px; }
 

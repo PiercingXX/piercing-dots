@@ -237,6 +237,10 @@ bindsym $mainMod+o exec ~/.scripts/PiercingXX-Settings-Menu/audio-input-manager.
 bindsym $mainMod+p exec ~/.scripts/Control-Scripts/notify-time.sh
 bindsym $mainMod+Shift+p exec ~/.scripts/Control-Scripts/notify-calendar.sh
 
+# Quick toggles: do not Disturb, night light (Moon)
+bindsym $mainMod+Mod1+d exec bash ~/.scripts/Control-Scripts/quick-toggle.sh dnd
+bindsym $mainMod+Mod1+m exec bash ~/.scripts/Control-Scripts/quick-toggle.sh night
+
 # Show Keybinds
 bindsym $mainMod+slash exec xdg-open "$HOME/.scripts/Control-Scripts/keybinds.html"
 
@@ -247,7 +251,6 @@ bindsym $mainMod+Mod1+a exec $terminal ~/.scripts/Control-Scripts/launch-ollama-
 
 # Session
 bindsym $mainMod+grave exec bash ~/.scripts/Control-Scripts/wm-lock.sh
-bindsym $mainMod+Shift+grave exec sleep 0.1 && systemctl suspend || loginctl suspend
 bindsym Ctrl+Shift+Mod1+$mainMod+Delete exec systemctl poweroff || loginctl poweroff
 
 # Workspace navigation

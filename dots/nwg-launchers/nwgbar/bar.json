@@ -5,11 +5,6 @@
     "icon": "/usr/share/nwg-launchers/nwgbar/images/lock.svg"
   },
   {
-  	"name": "Suspen_d",
-    "exec": "systemctl suspend",
-  	"icon": "/usr/share/nwg-launchers/nwgbar/images/suspend.svg"
-  },
-  {
     "name": "Logou_t",
     "exec": "hyprctl dispatch 'hl.dsp.exit()'",
     "icon": "/usr/share/nwg-launchers/nwgbar/images/logout.svg"

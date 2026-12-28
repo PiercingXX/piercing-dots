@@ -52,7 +52,6 @@
     "power": {
       "poweroff": "",
       "reboot": "",
-      "suspend": "",
       "exit": "" 
     },
     "bell": {

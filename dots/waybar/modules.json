@@ -34,11 +34,15 @@
         "tooltip": false
     },
 
-    // Hyprland Window
-    "hyprland/window": {
+    // Title of the focused window. Written by Hyprland itself
+    // (hypr/hyprland/bar-window.lua), so it needs no socket.
+    "custom/window": {
+        "exec": "tail -n 1 -F $XDG_RUNTIME_DIR/pxx-window.json 2>/dev/null",
+        "exec-if": "[ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]",
+        "return-type": "json",
         "format": "{}",
-	"icon":true,
-	"icon-size" : 20
+        "max-length": 80,
+        "tooltip": false
     },
 
     // Sway Workspaces
@@ -286,6 +290,27 @@
         "format": "{user}",
         "interval": 60,
         "icon": false,
+    },
+
+    // Shows DND while do not disturb is on (hidden otherwise). quick-toggle.sh sends
+    // the signal; the interval catches changes made in the swaync panel
+    "custom/toggles": {
+        "exec": "bash ~/.scripts/Control-Scripts/quick-toggle.sh bar",
+        "interval": 30,
+        "signal": 9,
+        "tooltip": false
+    },
+
+    // One extra module for this machine only: shown when ~/.config/waybar/local.sh
+    // is executable. It gets "status" and prints Waybar JSON; clicks call it with
+    // "click" and "right-click". The dots never ship or replace that file
+    "custom/local": {
+        "exec": "~/.config/waybar/local.sh status",
+        "exec-if": "test -x ~/.config/waybar/local.sh",
+        "interval": 5,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/local.sh click",
+        "on-click-right": "~/.config/waybar/local.sh right-click"
     },
 
     // Idle Inhibator

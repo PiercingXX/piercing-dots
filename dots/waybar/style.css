@@ -96,7 +96,7 @@ tooltip label {
  * Window title, taskbar
  * ----------------------------------------------------- */
 
-#window {
+#custom-window {
     margin: 4px 16px 4px 0px;
     padding: 0px 8px;
     color: @pxx_strong;
@@ -169,6 +169,19 @@ tooltip label {
 
 #battery.critical:not(.charging) {
     color: @pxx_error;
+}
+
+/* DND, only there while switched on (quick-toggle.sh) */
+#custom-toggles {
+    margin: 4px 16px 4px 0px;
+    font-weight: bold;
+    color: @pxx_warn;
+}
+
+/* This machine's own module (~/.config/waybar/local.sh) */
+#custom-local {
+    margin: 4px 12px 4px 0px;
+    color: @pxx_text;
 }
 
 /* Touch tap targets (touch machines only) */

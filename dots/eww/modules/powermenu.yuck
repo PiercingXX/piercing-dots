@@ -41,11 +41,6 @@
       :onclick "sleep 0.1 && gtklock & eww close powermenu &"
     )
     (powermenu_entry    
-      :label "Suspend" 
-      :icon "󰤄" 
-      :onclick "sleep 0.1 && gtklock & systemctl suspend & eww close powermenu &"
-    )
-    (powermenu_entry    
       :label "Sign out" 
       :icon "󰗼" 
       :onclick "hyprctl dispatch 'hl.dsp.exit()'"

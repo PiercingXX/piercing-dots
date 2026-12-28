@@ -282,7 +282,47 @@ backup_existing() {
     done
 }
 
+# ---------------------------------------------------------------------------
+# Files this machine keeps as they are: ~/.config/piercing-dots.keep lists them,
+# one path per line relative to $HOME (# starts a comment). They are set aside
+# before the copy and put back after it. Hyprland settings for one machine are
+# better placed in ~/.config/hypr/local.lua, which nothing here touches.
+# ---------------------------------------------------------------------------
+KEEP_LIST="$home_dir/.config/piercing-dots.keep"
+KEEP_DIR=""
+
+each_kept() {
+    [ -r "$KEEP_LIST" ] || return 0
+    sed -e 's/#.*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$KEEP_LIST" \
+        | grep -vE '^$|^/|(^|/)\.\.(/|$)' || true
+}
+
+keep_aside() {
+    local path
+    [ -n "$(each_kept)" ] || return 0
+    KEEP_DIR="$(mktemp -d)"
+    while IFS= read -r path; do
+        [ -f "$home_dir/$path" ] || continue
+        mkdir -p "$KEEP_DIR/$(dirname "$path")"
+        cp -p "$home_dir/$path" "$KEEP_DIR/$path"
+    done < <(each_kept)
+}
+
+keep_restore() {
+    local path
+    [ -n "$KEEP_DIR" ] || return 0
+    while IFS= read -r path; do
+        [ -f "$KEEP_DIR/$path" ] || continue
+        mkdir -p "$home_dir/$(dirname "$path")"
+        cp -pf "$KEEP_DIR/$path" "$home_dir/$path"
+        echo "Kept this machine's ~/$path"
+    done < <(each_kept)
+    rm -rf "$KEEP_DIR"
+    KEEP_DIR=""
+}
+
 backup_existing
+keep_aside
 
 #Create necessary directories and copy configuration files
     # Replace .bashrc
@@ -382,6 +422,7 @@ backup_existing
             rm -f "$stale_portal"
             echo "Removed stale ~/.config/systemd/user/xdg-desktop-portal.service (backed up)."
         fi
+        keep_restore
         sudo chown -R "$username":"$user_group" "$home_dir"/.config
         echo "Copied Piercing Dots Config Files."
         if [ "$EUID" -ne 0 ] && [ -n "${XDG_RUNTIME_DIR:-}" ] && systemctl --user show-environment >/dev/null 2>&1; then

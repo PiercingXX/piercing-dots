@@ -55,21 +55,12 @@ nightlight_available() {
 }
 
 nightlight_toggle() {
-    # Reuse the eww toggle so the bar state stays in sync when present
+    # Same script as Super+Alt+M; the eww bar has its own indicator to update
     local eww_toggle="$HOME/.config/eww/scripts/nightlight"
     if [ -x "$eww_toggle" ]; then
         "$eww_toggle" toggle
-        return
-    fi
-    pgrep -x hyprsunset >/dev/null 2>&1 || { setsid -f hyprsunset >/dev/null 2>&1; sleep 0.3; }
-    local t
-    t=$(hyprctl hyprsunset temperature 2>/dev/null | tr -dc '0-9')
-    if [ -n "$t" ] && [ "$t" -lt 5000 ]; then
-        hyprctl hyprsunset identity >/dev/null
-        ok "Night light off."
     else
-        hyprctl hyprsunset temperature "$NIGHT_TEMP" >/dev/null
-        ok "Night light on (${NIGHT_TEMP}K)."
+        bash "$SCRIPT_DIR/../Control-Scripts/quick-toggle.sh" night
     fi
 }
 

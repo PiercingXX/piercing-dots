@@ -184,7 +184,6 @@ bindsym F7 exec bash ~/.scripts/Control-Scripts/wm-toggle-touchpad.sh
 
 #Session
 bindsym $mod+grave exec bash ~/.scripts/Control-Scripts/wm-lock.sh # Lock screen
-bindsym $mod+Shift+grave exec sleep 0.1 && systemctl suspend || loginctl suspend # Suspend system
 bindsym Control+Shift+Mod1+Delete exec systemctl poweroff || loginctl poweroff # Power off
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
@@ -195,6 +194,11 @@ bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcu
 ###---Audio controls---###
 bindsym $mod+p exec ~/.scripts/Control-Scripts/notify-time.sh
 bindsym $mod+shift+p exec ~/.scripts/Control-Scripts/notify-calendar.sh
+
+# Quick toggles: do not Disturb, night light (Moon)
+bindsym $mod+Mod1+d exec bash ~/.scripts/Control-Scripts/quick-toggle.sh dnd
+bindsym $mod+Mod1+m exec bash ~/.scripts/Control-Scripts/quick-toggle.sh night
+
 bindsym $mod+Up exec ~/.scripts/Control-Scripts/volume.sh inc
 bindsym $mod+Down exec ~/.scripts/Control-Scripts/volume.sh dec
 bindsym $mod+Control+m exec ~/.scripts/Control-Scripts/volume.sh mute

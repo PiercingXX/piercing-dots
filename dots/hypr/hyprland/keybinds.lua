@@ -53,6 +53,10 @@ hl.bind(mainMod .. " + G", hl.dsp.exec_cmd([[gimp || flatpak run org.gimp.GIMP]]
 hl.bind(ctrlMod .. " + ALT + Delete", hl.dsp.exec_cmd([[kitty flatpak run io.missioncenter.MissionCenter]]))
 hl.bind(ctrlMod .. " + ALT + SHIFT + K", hl.dsp.exec_cmd([[if [ "$(uname)" = FreeBSD ]; then sudo shutdown -p now; else sudo shutdown -h now; fi]]))
 
+-- Quick toggles: do not Disturb, night light (Moon)
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/quick-toggle.sh dnd]]))
+hl.bind(mainMod .. " + ALT + M", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/quick-toggle.sh night]]))
+
 -- Show Keybinds
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd([[xdg-open "$HOME/.scripts/Control-Scripts/keybinds.html"]]))
 
@@ -63,7 +67,6 @@ hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd([[kitty ~/.scripts/Control-Scri
 
 -- Session
 hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd([[hyprlock]]))
-hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.exec_cmd([[sleep 0.1 && { systemctl suspend || loginctl suspend || sudo -n zzz; }]]), { locked = true })
 hl.bind(ctrlMod .. " + SHIFT + ALT + Delete", hl.dsp.exec_cmd([[systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now]]))
 
 -- Workspace navigation

@@ -70,7 +70,6 @@
             <th><u>Session</u></th>
             <td>
                 ,  $mainMod   →  exec hyprlock  (Lock screen)<br>
-                ,  $mainMod+Shift  →  exec sleep 0.1 && { systemctl suspend || loginctl suspend || sudo -n zzz; }  (Suspend)<br>
                 ,  Ctrl+Shift+Alt+$mainMod  →  exec systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now  (Power off)<br>
             </td>
         </tr>

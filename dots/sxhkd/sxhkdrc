@@ -142,6 +142,13 @@ super + p
 super + shift + p
     ~/.scripts/Control-Scripts/notify-calendar.sh
 
+# Quick toggles: do not Disturb, night light (Moon)
+super + alt + d
+    bash ~/.scripts/Control-Scripts/quick-toggle.sh dnd
+
+super + alt + m
+    bash ~/.scripts/Control-Scripts/quick-toggle.sh night
+
 # Brightness controls (XF86 keys)
 XF86MonBrightnessUp
     ~/.scripts/Control-Scripts/brightness.sh inc
@@ -166,9 +173,6 @@ super + alt + a
 # Session
 super + grave
     bash ~/.scripts/Control-Scripts/wm-lock.sh
-
-super + shift + grave
-    sleep 0.1 && systemctl suspend || loginctl suspend
 
 ctrl + shift + alt + super + Delete
     systemctl poweroff || loginctl poweroff

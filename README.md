@@ -28,6 +28,9 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 - `install.sh` – deploys everything: dots, scripts, fonts/cursors, backgrounds, greetd config, keyboard layout (Colemak), GNOME customizations.
 - `dots/` – configs copied into `~/.config` (Hyprland, kitty, nvim, yazi, waybar, eww, GIMP, and more).
   - `hypr/hyprland/hosts/` – machine-specific Hyprland lines (the LG monitors, the rotated DSI-1 panel and its touchscreen, Synology Drive, the headset sink, EasyEffects, Docker Desktop, `hyprpm reload`). `host.lua` loads `hosts/sphenisca.lua` (none of them) when `/etc/os-release` says `ID=sphenisca` (SpheniscaOS), `hosts/<hostname>.lua` if you add one, and `hosts/default.lua` (all of them, as before) everywhere else.
+  - Per-machine files the installer never replaces: `~/.config/hypr/local.lua` (extra Hyprland lines, loaded last), `~/.config/waybar/local.sh` (one extra bar module), and anything listed in `~/.config/piercing-dots.keep`, one path per line relative to your home folder (for example `.config/hypr/hyprpaper.conf`).
+  - Quick toggles in every WM except GNOME: `Super+Alt+D` do not disturb (the bar shows `DND`), `Super+Alt+M` night light.
+  - The window managers never put a machine to sleep: no idle suspend, no suspend keys or menu entries. GNOME does suspend when idle, on purpose, for tablets.
 - `resources/.scripts/` – installed to `~/.scripts`:
   - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it. On SpheniscaOS (`ID=sphenisca`) it installs nothing, and the settings menu hides Update System, Software Manager, Update PiercingXX Rice, Update Mirrors and Clean System.
   - `PiercingXX-Settings-Menu/` – the TUI settings menu and its helper scripts.

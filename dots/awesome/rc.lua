@@ -293,6 +293,12 @@ globalkeys = gears.table.join(
     awful.key({ }, "XF86MonBrightnessDown", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/brightness.sh dec") end,
           {description = "brightness down", group = "media"}),
 
+    -- Quick toggles: do not Disturb, night light (Moon)
+    awful.key({ modkey, "Mod1" }, "d", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/quick-toggle.sh dnd") end,
+          {description = "do not disturb", group = "toggles"}),
+    awful.key({ modkey, "Mod1" }, "m", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/quick-toggle.sh night") end,
+          {description = "night light", group = "toggles"}),
+
     -- Standard program
     awful.key({ modkey, "Shift" }, "w", awesome.restart,
               {description = "reload awesome", group = "awesome"}),
