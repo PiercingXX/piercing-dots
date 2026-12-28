@@ -22,6 +22,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/tog
 hl.bind("Print", hl.dsp.exec_cmd([[~/.scripts/Control-Scripts/wm-screenshot.sh region]]))
 hl.bind(shiftMod .. " + Print", hl.dsp.exec_cmd([[~/.scripts/Control-Scripts/wm-screenshot.sh window]]))
 hl.bind(mainMod .. " + X", hl.dsp.layout("togglesplit"))
+hl.bind(mainMod .. " + ALT + C", require("hyprland/centered"))
 
 -- Clipboard History
 hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd([[bash ~/.scripts/Control-Scripts/wm-clipboard-menu.sh]]))

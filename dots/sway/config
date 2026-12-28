@@ -64,6 +64,7 @@ exec bash -lc 'if command -v swaync >/dev/null 2>&1; then pgrep -x swaync >/dev/
 exec bash ~/.scripts/Control-Scripts/workspace-notify.sh
 exec bash ~/.scripts/Control-Scripts/battery-notify.sh
 exec bash ~/.scripts/Control-Scripts/network-notify.sh
+exec bash ~/.scripts/Control-Scripts/crash-notify.sh
 exec bash ~/.scripts/Control-Scripts/bluetooth-notify.sh
 exec gnome-keyring-daemon --start --components=secrets
 exec systemctl --user start plasma-polkit-agent

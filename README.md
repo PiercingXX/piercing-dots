@@ -19,6 +19,8 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 - **Settings Menu (TUI)** – hit `Super + S` and you're in a bash-driven settings menu. No GUI required.
 - **Cheat Sheet** – `Super + /` opens the keybind cheat sheet in your browser.
 - **Terminals That Come Back** – `Super + T` opens tmux. `Super + Shift + T` (or `tt` in a shell) opens one Kitty window for every tmux session that isn't on screen, also after a reboot: windows, folders and Claude Code conversations are restored. `tt host` does it for a server over ssh; list servers in `~/.config/piercingxx/remotes.conf` as `TMUX_HOSTS="host1 host2"` to include them every time.
+- **SSH That Comes Back** – after a dropped connection `ssh host` resets the terminal and reconnects by itself (Ctrl-C stops it).
+- **Crash Alerts** – a notification when an app crashes or the computer runs out of memory. Programs in terminals are left out; add your own exceptions to `~/.config/piercingxx/crash-ignore`, one name per line.
 - **Claude Code Alerts** – run `~/.scripts/Useful-Scripts/setup-claude-alerts.sh` once per machine (servers too). When Claude finishes or needs you, you get a notification and an amber dot on its tmux window. `--remove` undoes it.
 
 ---

@@ -187,6 +187,7 @@ def autostart() -> None:
         "bash ~/.scripts/Control-Scripts/battery-notify.sh",
         "bash ~/.scripts/Control-Scripts/workspace-notify.sh",
         "bash ~/.scripts/Control-Scripts/network-notify.sh",
+        "bash ~/.scripts/Control-Scripts/crash-notify.sh",
         "bash ~/.scripts/Control-Scripts/bluetooth-notify.sh",
         "bash -lc 'sleep 20 && ~/.scripts/Control-Scripts/update-notify.sh'",
         "gnome-keyring-daemon --start --components=secrets",

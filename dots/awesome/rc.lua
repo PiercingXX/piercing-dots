@@ -237,7 +237,7 @@ awful.spawn.with_shell("touchpad_dev=$(xinput list --name-only | grep -i touchpa
 awful.spawn.once("command -v libinput-gestures >/dev/null && (pgrep -f 'libinput-gestures' || libinput-gestures)")
 
 -- Status notification daemons (single-instance, safe across awesome restarts)
-for _, daemon in ipairs({ "battery-notify.sh", "network-notify.sh", "bluetooth-notify.sh" }) do
+for _, daemon in ipairs({ "battery-notify.sh", "network-notify.sh", "crash-notify.sh", "bluetooth-notify.sh" }) do
   awful.spawn.with_shell("bash ~/.scripts/Control-Scripts/" .. daemon)
 end
 

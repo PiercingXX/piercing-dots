@@ -90,6 +90,7 @@ exec --no-startup-id bash ~/.scripts/Control-Scripts/wm-clipboard-daemon.sh
 exec --no-startup-id bash ~/.scripts/Control-Scripts/workspace-notify.sh
 exec --no-startup-id bash ~/.scripts/Control-Scripts/battery-notify.sh
 exec --no-startup-id bash ~/.scripts/Control-Scripts/network-notify.sh
+exec --no-startup-id bash ~/.scripts/Control-Scripts/crash-notify.sh
 exec --no-startup-id bash ~/.scripts/Control-Scripts/bluetooth-notify.sh
 
 # Docker

@@ -23,6 +23,7 @@ fi']])
     hl.exec_cmd([[bash ~/.scripts/Control-Scripts/battery-notify.sh]])
     hl.exec_cmd([[bash ~/.scripts/Control-Scripts/workspace-notify.sh]])
     hl.exec_cmd([[bash ~/.scripts/Control-Scripts/network-notify.sh]])
+    hl.exec_cmd([[bash ~/.scripts/Control-Scripts/crash-notify.sh]])
     hl.exec_cmd([[bash ~/.scripts/Control-Scripts/bluetooth-notify.sh]])
     hl.exec_cmd([[bash -lc 'sleep 20 && ~/.scripts/Control-Scripts/update-notify.sh']])
 

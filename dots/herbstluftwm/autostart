@@ -62,7 +62,7 @@ pkill -f 'workspace-notify.sh --wm herbstluftwm' >/dev/null 2>&1 || true
 bash "$HOME/.scripts/Control-Scripts/workspace-notify.sh" --wm herbstluftwm >/dev/null 2>&1 &
 
 # Status notifications (single-instance daemons; safe on reload)
-for d in battery-notify.sh network-notify.sh bluetooth-notify.sh; do
+for d in battery-notify.sh network-notify.sh crash-notify.sh bluetooth-notify.sh; do
 	bash "$HOME/.scripts/Control-Scripts/$d" >/dev/null 2>&1 &
 done
 bash "$HOME/.scripts/Control-Scripts/wm-clipboard-daemon.sh" >/dev/null 2>&1 &

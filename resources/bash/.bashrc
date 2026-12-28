@@ -221,6 +221,12 @@ fi
 # Functions
 #######################################################
 
+# ssh that comes back by itself after a dropped connection ("command ssh" is the
+# plain one)
+if [ -r "$HOME/.scripts/Control-Scripts/ssh-reconnect.sh" ]; then
+    . "$HOME/.scripts/Control-Scripts/ssh-reconnect.sh"
+fi
+
 # Desktop session launchers (alias form for maximum shell compatibility)
 # start-* names so the aliases don't shadow the real sway/i3/... binaries
 # SHLVL=0: started from a console shell, terminals inside the session would

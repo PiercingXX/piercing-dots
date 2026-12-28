@@ -88,7 +88,7 @@ bring_back() {
             setsid -f env -u TMUX -u TMUX_PANE kitty tmux attach-session -t "=$name" >/dev/null 2>&1
         else
             printf -v quoted '%q' "=$name"
-            setsid -f kitty ssh -t -- "$host" \
+            setsid -f kitty "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/ssh-reconnect.sh" -t -- "$host" \
                 "PATH=\$PATH:/usr/local/bin:/opt/homebrew/bin tmux attach-session -t $quoted" >/dev/null 2>&1
         fi
         ((++opened))

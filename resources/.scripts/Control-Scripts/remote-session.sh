@@ -101,4 +101,9 @@ case "$layout" in
     *) die "Unknown layout: $layout (monitor|shell|ollama)" ;;
 esac
 
-exec ssh "${SSH_OPTS[@]}" -t "$remote" "$remote_cmd"
+# Attaching again is safe, so these come back when the connection drops. Not
+# ollama: its command starts over and would throw the chat away.
+if [ "$layout" = ollama ]; then
+    exec ssh "${SSH_OPTS[@]}" -t "$remote" "$remote_cmd"
+fi
+exec "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/ssh-reconnect.sh" "${SSH_OPTS[@]}" -t "$remote" "$remote_cmd"
