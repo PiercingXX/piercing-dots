@@ -121,8 +121,8 @@
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td><code>🐧 + W</code></td><td>Open Kitty terminal</td></tr>
-      <tr><td><code>🐧 + T</code></td><td>Open Herdr (<a href="#herdr-shortcuts">its shortcuts</a>)</td></tr>
-      <tr><td><code>🐧 + Shift + T</code></td><td>Open Kitty with tmux</td></tr>
+      <tr><td><code>🐧 + T</code></td><td>Open Kitty with tmux (<a href="#tmux-shortcuts">its shortcuts</a>)</td></tr>
+      <tr><td><code>🐧 + Shift + T</code></td><td>Open Herdr (<a href="#herdr-shortcuts">its shortcuts</a>)</td></tr>
       <tr><td><code>Ctrl + Shift + V</code></td><td>Paste in Kitty; over ssh, a copied picture is sent to the server and its path pasted</td></tr>
       <tr><td><code>🐧 + Z</code></td><td>Open Yazi</td></tr>
       <tr><td><code>🐧 + Shift + Z</code></td><td>Open Nautilus</td></tr>
@@ -552,6 +552,7 @@
     <table>
       <tr><th>Shortcut</th><th>Command</th><th>Action</th></tr>
       <tr><td>-</td><td>tmux new-session -s name</td><td>Create new session</td></tr>
+      <tr><td>-</td><td>tmux new -A -s name</td><td>Open a session, or create it; add ssh -t host in front from another device</td></tr>
       <tr><td>-</td><td>tmux list-sessions</td><td>List all sessions</td></tr>
       <tr><td>-</td><td>tmux attach -t name</td><td>Attach to session by name</td></tr>
       <tr><td>Prefix o</td><td>-</td><td>Open session picker (tmux-sessionx)</td></tr>
@@ -599,7 +600,7 @@
     <h3>Open It</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>🐧 + T</td><td>Open Herdr, or return to the running one</td></tr>
+      <tr><td>🐧 + Shift + T</td><td>Open Herdr, or return to the running one</td></tr>
       <tr><td>hd</td><td>Same, from any shell (alias for herdr)</td></tr>
     </table>
 

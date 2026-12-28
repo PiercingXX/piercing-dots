@@ -21,10 +21,10 @@ super + w
     kitty
 
 super + t
-    kitty herdr
+    kitty tmux
 
 super + shift + t
-    kitty tmux
+    kitty herdr
 
 super + shift + z
     nautilus --new-window

@@ -39,8 +39,8 @@ hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd([[kitty -o allow_remote_contr
 
 -- Applications
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd([[kitty herdr]]))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd([[kitty tmux]]))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd([[kitty tmux]]))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd([[kitty herdr]]))
 hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd([[nautilus --new-window]]))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd([[kitty yazi]]))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(browser .. [[ || flatpak run net.waterfox.waterfox]]))

@@ -118,8 +118,8 @@ bindsym $mod+q kill
 bindsym $mod+space exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 
 bindsym $mod+w exec kitty # Open kitty
-bindsym $mod+t exec kitty herdr # Open Herdr inside kitty
-bindsym $mod+Shift+t exec kitty tmux # Open tmux inside kitty
+bindsym $mod+t exec kitty tmux # Open tmux inside kitty
+bindsym $mod+Shift+t exec kitty herdr # Open Herdr inside kitty
 bindsym Mod1+Tab exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 bindsym $mod+Shift+z exec nautilus --new-window # Open nautilus
 bindsym $mod+z exec kitty yazi # Open yazi
