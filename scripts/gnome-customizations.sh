@@ -238,9 +238,9 @@ gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/s
 gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/ command "kitty -- tmux"
 gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/ binding '<Super>t'
 
-# 25 Herdr
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ name 'Herdr'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ command "kitty -- herdr"
+# 25 Bring back all tmux terminals
+gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ name 'Tmux terminals'
+gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ command "sh -c '~/.scripts/Control-Scripts/tmux-windows.sh'"
 gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ binding '<Shift><Super>t'
 
 ######################

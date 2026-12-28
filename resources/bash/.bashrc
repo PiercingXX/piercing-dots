@@ -115,6 +115,8 @@ ff() {
         command fastfetch "$@"
     fi
 }
+# Bring back all tmux terminals (Super+Shift+T); tt HOST for a server's
+alias tt='$HOME/.scripts/Control-Scripts/tmux-windows.sh'
 alias c='clear'
 alias cls='clear'
 alias da='date "+%Y-%m-%d %A %T %Z"'
@@ -211,7 +213,6 @@ alias treed='tree -CAFd'
 alias logs='sudo find /var/log -type f -exec file {} \; | grep text | cut -d" " -f1 | sed -e"s/:$//g" | grep -v "[0-9]$" | xargs tail -f'
 
 # Applications
-alias hd='herdr'
 if command -v synology-drive >/dev/null 2>&1; then
     alias sd='QT_QPA_PLATFORM=xcb synology-drive > /dev/null 2>&1 &'
 fi
@@ -527,8 +528,8 @@ fi
 [[ -r "$HOME/.config/grok/shell.bash" ]] && source "$HOME/.config/grok/shell.bash"
 
 # fastfetch only in the first interactive shell of a terminal, not in tmux,
-# Herdr, nvim's :terminal, or nested shells
-if [[ $iatest -gt 0 && ${SHLVL:-1} -le 1 && -z ${TMUX:-} && -z ${HERDR_ENV:-} && -z ${NVIM:-} ]] && command -v fastfetch &>/dev/null; then
+# nvim's :terminal, or nested shells
+if [[ $iatest -gt 0 && ${SHLVL:-1} -le 1 && -z ${TMUX:-} && -z ${NVIM:-} ]] && command -v fastfetch &>/dev/null; then
     ff
 fi
 

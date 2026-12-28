@@ -24,7 +24,7 @@ super + t
     kitty tmux
 
 super + shift + t
-    kitty herdr
+    ~/.scripts/Control-Scripts/tmux-windows.sh
 
 super + shift + z
     nautilus --new-window

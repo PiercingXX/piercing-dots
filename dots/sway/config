@@ -192,7 +192,7 @@ bindsym $mainMod+space exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 bindsym $mainMod+q kill
 bindsym $mainMod+w exec $terminal
 bindsym $mainMod+t exec $terminal tmux new -A -s main
-bindsym $mainMod+Shift+t exec $terminal herdr
+bindsym $mainMod+Shift+t exec ~/.scripts/Control-Scripts/tmux-windows.sh
 
 bindsym Mod1+Tab exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 bindsym $mainMod+Shift+z exec nautilus --new-window

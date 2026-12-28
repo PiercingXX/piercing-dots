@@ -102,23 +102,13 @@ preview_changes() {
 
 # Copy everything install.sh overwrites into a timestamped backup
 backup_current() {
-    local ts dest name file
+    local ts dest name
     ts=$(date +%Y%m%d-%H%M%S)
     dest="$BACKUP_ROOT/rice-$ts"
     mkdir -p "$dest/config"
     for path in "$CLONE_DIR"/dots/*; do
         name=$(basename "$path")
         [ -e "$HOME/.config/$name" ] || continue
-        # Herdr keeps sessions, sockets and logs beside its config: take only
-        # what the rice ships, so a restore can't roll back live sessions
-        if [ "$name" = herdr ]; then
-            while IFS= read -r file; do
-                [ -f "$HOME/.config/herdr/$file" ] || continue
-                mkdir -p "$dest/config/herdr/$(dirname "$file")"
-                cp -a "$HOME/.config/herdr/$file" "$dest/config/herdr/$file"
-            done < <(cd "$path" && find . -type f)
-            continue
-        fi
         cp -a "$HOME/.config/$name" "$dest/config/" 2>/dev/null
     done
     [ -d "$HOME/.scripts" ] && cp -a "$HOME/.scripts" "$dest/scripts"

@@ -75,8 +75,8 @@
 <body>
   <div class="container">
   <h1 id="top">PiercingXX Shortcuts</h1>
-    <p>Quick reference for PiercingXX keyboard shortcuts.</p>
-  <p><a href="#yazi-shortcuts">Yazi Shortcuts</a> | <a href="#nvim-shortcuts">Neovim Shortcuts</a> | <a href="#tmux-shortcuts">Tmux Shortcuts</a> | <a href="#herdr-shortcuts">Herdr Shortcuts</a></p>
+    <p>Quick reference for PiercingXX keyboard shortcuts. 🐧 is the Super key. This first part is Hyprland; <a href="#other-wms">what differs elsewhere</a> is at the end.</p>
+  <p><a href="#yazi-shortcuts">Yazi Shortcuts</a> | <a href="#nvim-shortcuts">Neovim Shortcuts</a> | <a href="#tmux-shortcuts">Tmux Shortcuts</a> | <a href="#kitty-shortcuts">Kitty Shortcuts</a> | <a href="#other-wms">Other Window Managers</a></p>
     
     <h2>Cheat Sheet</h2>
     <table>
@@ -91,6 +91,7 @@
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td><code>🐧 + Q</code></td><td>Close active window</td></tr>
+      <tr><td><code>🐧 + Shift + Q</code></td><td>Force-kill active window</td></tr>
       <tr><td><code>🐧 + F</code></td><td>Toggle floating mode</td></tr>
       <tr><td><code>🐧 + Shift + F</code></td><td>Toggle fullscreen</td></tr>
       <tr><td><code>🐧 + X</code></td><td>Toggle split layout</td></tr>
@@ -101,8 +102,8 @@
       <tr><td><code>Print</code></td><td>Screenshot region</td></tr>
       <tr><td><code>Shift + Print</code></td><td>Screenshot window</td></tr>
       <tr><td><code>🐧 + Left Drag</code></td><td>Move window with mouse</td></tr>
-      <tr><td><code>🐧 + Ctrl Drag</code></td><td>Move window with keyboard modifier</td></tr>
-      <tr><td><code>🐧 + Alt Drag</code></td><td>Resize window with keyboard modifier</td></tr>
+      <tr><td><code>🐧 + Ctrl (hold)</code></td><td>Move window with the pointer, no button</td></tr>
+      <tr><td><code>🐧 + Alt (hold)</code></td><td>Resize window with the pointer, no button</td></tr>
     </table>
     <h2>Navigation</h2>
     <table>
@@ -114,16 +115,16 @@
       <tr><td><code>🐧 + Shift + ← / → / ↑ / ↓</code></td><td>Move window with arrow keys</td></tr>
       <tr><td><code>🐧 + Alt + ← / → / ↑ / ↓</code></td><td>Resize window with arrow keys</td></tr>
       <tr><td><code>🐧 + 1-0</code></td><td>Switch workspace 1-10</td></tr>
-      <tr><td><code>🐧 + Shift + 1-0</code></td><td>Move active window to workspace 1-10</td></tr>
-      <tr><td><code>🐧 + Alt + 1-0</code></td><td>Move active window to workspace 1-10 silently</td></tr>
+      <tr><td><code>🐧 + Shift + 1-0</code></td><td>Move active window to workspace 1-10 and follow it</td></tr>
+      <tr><td><code>🐧 + Alt + 1-0</code></td><td>Send active window to workspace 1-10 and stay here</td></tr>
     </table>
     <h2>Applications</h2>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td><code>🐧 + W</code></td><td>Open Kitty terminal</td></tr>
       <tr><td><code>🐧 + T</code></td><td>Open Kitty with tmux (<a href="#tmux-shortcuts">its shortcuts</a>)</td></tr>
-      <tr><td><code>🐧 + Shift + T</code></td><td>Open Herdr (<a href="#herdr-shortcuts">its shortcuts</a>)</td></tr>
-      <tr><td><code>Ctrl + Shift + V</code></td><td>Paste in Kitty; over ssh, a copied picture is sent to the server and its path pasted</td></tr>
+      <tr><td><code>🐧 + Shift + T</code></td><td>Bring back all my tmux terminals, one Kitty window each (also <b>tt</b> in a shell)</td></tr>
+      <tr><td><code>Ctrl + Shift + V</code></td><td>Paste in Kitty, pictures too (<a href="#kitty-shortcuts">more</a>)</td></tr>
       <tr><td><code>🐧 + Z</code></td><td>Open Yazi</td></tr>
       <tr><td><code>🐧 + Shift + Z</code></td><td>Open Nautilus</td></tr>
       <tr><td><code>🐧 + C</code></td><td>Open Waterfox</td></tr>
@@ -145,7 +146,7 @@
       <tr><td><code>🐧 + I</code></td><td>Open inventory directory</td></tr>
       <tr><td><code>🐧 + M</code></td><td>Open server monitor</td></tr>
       <tr><td><code>🐧 + Shift + M</code></td><td>Open remote server monitor</td></tr>
-      <tr><td><code>🐧 + Shift + H</code></td><td>Open clipboard history</td></tr>
+      <tr><td><code>🐧 + Shift + Y</code></td><td>Open clipboard history</td></tr>
       <tr><td><code>🐧 + O</code></td><td>Toggle audio output</td></tr>
     </table>
     <h2>Local AI</h2>
@@ -161,7 +162,7 @@
       <tr><td><code>🐧 + grave</code></td><td>Lock screen</td></tr>
       <tr><td><code>🐧 + Shift + grave</code></td><td>Suspend system</td></tr>
       <tr><td><code>Ctrl + Alt + Shift + K</code></td><td>Shutdown</td></tr>
-      <tr><td><code>Ctrl + Shift + Alt + 🐧 + Delete</code></td><td>Power off</td></tr>
+      <tr><td><code>Ctrl + Shift + Alt + Delete</code></td><td>Power off</td></tr>
     </table>
     <h2>Media And Brightness</h2>
     <table>
@@ -175,31 +176,53 @@
       <tr><td><code>XF86AudioMicMute</code></td><td>Mute microphone</td></tr>
       <tr><td><code>Brightness Down Key</code></td><td>Decrease brightness</td></tr>
       <tr><td><code>Brightness Up Key</code></td><td>Increase brightness</td></tr>
+      <tr><td><code>Rotation Lock Key</code></td><td>Toggle screen rotation lock</td></tr>
+      <tr><td><code>XF86ScreenSaver</code></td><td>Toggle on-screen keyboard</td></tr>
     </table>
-    <h2>Touch Gestures</h2>
+    <h2>Touchpad Gestures</h2>
     <table>
       <tr><th>Gesture</th><th>Action</th></tr>
-      <tr><td><code>3-finger horizontal swipe</code></td><td>Switch workspaces</td></tr>
-      <tr><td><code>3-finger swipe up</code></td><td>Open app launcher</td></tr>
-      <tr><td><code>4-finger swipe down</code></td><td>Close active window</td></tr>
+      <tr><td><code>3 fingers left / right</code></td><td>Switch workspaces</td></tr>
+      <tr><td><code>3 fingers up</code></td><td>Open app launcher</td></tr>
+      <tr><td><code>4 fingers down</code></td><td>Close active window</td></tr>
+    </table>
+    <h2>Touchscreen Gestures</h2>
+    <table>
+      <tr><th>Gesture</th><th>Action</th></tr>
+      <tr><td><code>In from left / right edge</code></td><td>Previous / next workspace</td></tr>
+      <tr><td><code>Up from bottom edge</code></td><td>On-screen keyboard</td></tr>
+      <tr><td><code>Down from top edge</code></td><td>Notification center</td></tr>
+      <tr><td><code>3 fingers left / right</code></td><td>Next / previous workspace</td></tr>
+      <tr><td><code>3 fingers up</code></td><td>Open app launcher</td></tr>
+      <tr><td><code>3 fingers down</code></td><td>On-screen keyboard</td></tr>
+      <tr><td><code>4 fingers down</code></td><td>Close active window</td></tr>
     </table>
 
     <h1 id="yazi-shortcuts">Yazi Shortcuts</h1>
     <p>Quick reference for Yazi file manager keyboard shortcuts. <a href="#top">Back to top</a></p>
     <h3>Navigation</h3>
-    <p>Relative Line Numbers work with 'J' and 'K'</p>
+    <p>Relative line numbers: type a number, then j or k.</p>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>k / Up</td><td>Move cursor up</td></tr>
       <tr><td>j / Down</td><td>Move cursor down</td></tr>
-      <tr><td>l / Right</td><td>Enter hovered directory</td></tr>
+      <tr><td>l</td><td>Enter directory, or open file</td></tr>
+      <tr><td>Right</td><td>Enter hovered directory</td></tr>
+      <tr><td>1-9, then j / k</td><td>Jump that many lines down / up</td></tr>
+      <tr><td>H / L</td><td>Back / forward in history</td></tr>
       <tr><td>h / Left</td><td>Go to parent directory</td></tr>
       <tr><td>K</td><td>Seek up 5 units in preview</td></tr>
       <tr><td>J</td><td>Seek down 5 units in preview</td></tr>
       <tr><td>gg</td><td>Move cursor to top</td></tr>
       <tr><td>G</td><td>Move cursor to bottom</td></tr>
-      <tr><td>z</td><td>Jump to directory (zoxide)</td></tr>
-      <tr><td>Z</td><td>Jump/reveal with fzf</td></tr>
+      <tr><td>Ctrl + u / Shift + PageUp</td><td>Half page up</td></tr>
+      <tr><td>Shift + PageDown</td><td>Half page down</td></tr>
+      <tr><td>Ctrl + b / Ctrl + f</td><td>Full page up / down (also PageUp / PageDown)</td></tr>
+      <tr><td>z</td><td>Find a file or directory with fzf</td></tr>
+      <tr><td>Z</td><td>Jump to a visited directory (zoxide)</td></tr>
+      <tr><td>g h / g c / g d</td><td>Go to ~ / ~/.config / ~/Downloads</td></tr>
+      <tr><td>g Space</td><td>Go to a directory you type</td></tr>
+      <tr><td>g f</td><td>Follow hovered symlink</td></tr>
     </table>
     <h3>File Operations</h3>
     <table>
@@ -224,6 +247,9 @@
       <tr><td>-</td><td>Symlink absolute path of yanked files</td></tr>
       <tr><td>_</td><td>Symlink relative path of yanked files</td></tr>
       <tr><td>Ctrl + -</td><td>Hardlink yanked files</td></tr>
+      <tr><td>Ctrl + y</td><td>Copy selected files to the system clipboard</td></tr>
+      <tr><td>c m</td><td>Change permissions (chmod)</td></tr>
+      <tr><td>Ctrl + d</td><td>Diff selected file with hovered file</td></tr>
     </table>
     <h3>Selection</h3>
     <table>
@@ -274,12 +300,22 @@
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>t</td><td>New tab (CWD)</td></tr>
-      <tr><td>0-9</td><td>Switch to n-th tab</td></tr>
       <tr><td>[</td><td>Previous tab</td></tr>
       <tr><td>]</td><td>Next tab</td></tr>
       <tr><td>{</td><td>Swap with previous tab</td></tr>
       <tr><td>}</td><td>Swap with next tab</td></tr>
-      <tr><td>Ctrl + c</td><td>Close current tab</td></tr>
+    </table>
+    <h3>Info &amp; Quit</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>m s / m p / m b</td><td>Show size / permissions / created time beside files</td></tr>
+      <tr><td>m m / m o / m n</td><td>Show modified time / owner / nothing</td></tr>
+      <tr><td>w</td><td>Task manager</td></tr>
+      <tr><td>M</td><td>Mount manager</td></tr>
+      <tr><td>~ or F1</td><td>Help</td></tr>
+      <tr><td>q</td><td>Quit, and the shell moves to this directory</td></tr>
+      <tr><td>Q</td><td>Quit, the shell stays where it was</td></tr>
+      <tr><td>Ctrl + z</td><td>Suspend</td></tr>
     </table>
     <h3>Bookmarks</h3>
     <table>
@@ -304,7 +340,7 @@
 
 
     <h1 id="nvim-shortcuts">Neovim Shortcuts</h1>
-    <p>Quick reference for default Neovim keyboard shortcuts. <a href="#top">Back to top</a></p>
+    <p>Neovim defaults and my own keybinds. &lt;leader&gt; is Space. <a href="#top">Back to top</a></p>
     <h3>Normal Mode: Cursor Movement</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
@@ -342,12 +378,12 @@
       <tr><td>cc / C</td><td>Change line</td></tr>
       <tr><td>cw / c$ / ce</td><td>Change word / to end / to end of word</td></tr>
       <tr><td>dd / D</td><td>Delete line / to end of line</td></tr>
-      <tr><td>yy / Y</td><td>Yank (copy) line</td></tr>
-      <tr><td>p / P</td><td>Paste after / before</td></tr>
+      <tr><td>yy / Y</td><td>Yank (copy) line / to end of line</td></tr>
+      <tr><td>p / P</td><td>Paste after / before (y and p use the system clipboard)</td></tr>
       <tr><td>xp</td><td>Transpose characters</td></tr>
       <tr><td>Ctrl+a / Ctrl+x</td><td>Increment / decrement number</td></tr>
-      <tr><td><Alt+Shift+j></td><td><Plug>(VM-Add-Cursor-Down)</td><td>MultiCursor add below (J)</td></tr>
-      <tr><td><Alt+Shift+k></td><td><Plug>(VM-Add-Cursor-Up)</td><td>MultiCursor add above (K)</td></tr>
+      <tr><td>gcc / gc</td><td>Comment line / selection or motion</td></tr>
+      <tr><td>Alt+Shift+j / Alt+Shift+k</td><td>Add a cursor below / above (also Down / Up)</td></tr>
     </table>
     <h3>Visual Mode</h3>
     <table>
@@ -357,27 +393,61 @@
       <tr><td>&gt; / &lt;</td><td>Indent / de-indent selection</td></tr>
       <tr><td>Esc / Ctrl+c</td><td>Exit visual mode</td></tr>
     </table>
-    <h3>Custom Keybinds</h3>
+    <h3>My Keybinds: Files &amp; Tabs</h3>
     <table>
-      <tr><th>Shortcut</th><th>Action</th><th>Context</th></tr>
-      <tr><td>&lt;leader&gt;qq</td><td>Quit Neovim</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;ss</td><td>Save file</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;tt</td><td>Open terminal</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;cc</td><td>Compile/run code (project-specific)</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;rn</td><td>Rename symbol (LSP)</td><td>Custom/LSP</td></tr>
-      <tr><td>&lt;leader&gt;d</td><td>Show diagnostics</td><td>Custom/LSP</td></tr>
-      <tr><td>&lt;leader&gt;h</td><td>Show hover doc</td><td>Custom/LSP</td></tr>
-      <tr><td>&lt;leader&gt;v</td><td>Paste from system clipboard</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;y</td><td>Yank to system clipboard</td><td>Custom</td></tr>
-      <tr><td>&lt;leader&gt;z</td><td>Open Yazi in CWD</td><td>Custom</td></tr>
-            <!-- Markdown Preview -->
-      <tr><td>&lt;leader&gt;mp</td><td>Markdown preview</td><td>Markdown Preview</td></tr>
-      <tr><td>&lt;leader&gt;td</td><td>Todo Floating Window</td><td>Custom</td></tr>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>&lt;leader&gt;w</td><td>Write (save) file</td></tr>
+      <tr><td>&lt;leader&gt;q</td><td>Quit</td></tr>
+      <tr><td>&lt;leader&gt;o</td><td>Write and reload config</td></tr>
+      <tr><td>&lt;leader&gt;L / &lt;leader&gt;H</td><td>Next / previous tab</td></tr>
+      <tr><td>&lt;leader&gt;z</td><td>Yazi in this file's directory</td></tr>
+      <tr><td>&lt;leader&gt;Z</td><td>Yazi in a new tab, in the working directory</td></tr>
+      <tr><td>&lt;leader&gt;-</td><td>Yazi at the current file</td></tr>
+      <tr><td>&lt;leader&gt;cw</td><td>Yazi in the working directory</td></tr>
+      <tr><td>Ctrl+Up</td><td>Resume last Yazi session</td></tr>
     </table>
-
-
-
-
+    <h3>My Keybinds: Editing</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>&lt;leader&gt;F</td><td>Format buffer</td></tr>
+      <tr><td>&lt;leader&gt;ll</td><td>Toggle spell check</td></tr>
+      <tr><td>Ctrl+t</td><td>Insert current time (normal and insert mode)</td></tr>
+      <tr><td>&lt;leader&gt;yg</td><td>Copy selection to clipboard (visual mode)</td></tr>
+      <tr><td>&lt;leader&gt;m</td><td>Split or join code block</td></tr>
+      <tr><td>&lt;leader&gt;j / &lt;leader&gt;s</td><td>Join / split code block</td></tr>
+      <tr><td>&lt;leader&gt;ma</td><td>Cursor on every occurrence</td></tr>
+      <tr><td>&lt;leader&gt;mh</td><td>Show multicursor mappings</td></tr>
+      <tr><td>Ctrl+f / Ctrl+n / Ctrl+l</td><td>Complete file name / word / line (insert mode)</td></tr>
+    </table>
+    <h3>My Keybinds: Notes</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>&lt;leader&gt;n</td><td>Today's note in a new tab</td></tr>
+      <tr><td>&lt;leader&gt;td</td><td>To-do list in a floating window</td></tr>
+      <tr><td>&lt;leader&gt;a</td><td>Toggle task checkbox (Markdown)</td></tr>
+      <tr><td>&lt;leader&gt;mp</td><td>Markdown preview (Glow)</td></tr>
+      <tr><td>&lt;leader&gt;zz</td><td>Zen mode</td></tr>
+    </table>
+    <h3>My Keybinds: Help &amp; Messages</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>&lt;leader&gt;?</td><td>Show all keymaps</td></tr>
+      <tr><td>&lt;leader&gt;un</td><td>Dismiss notifications</td></tr>
+      <tr><td>&lt;leader&gt;nn</td><td>Notification history</td></tr>
+      <tr><td>&lt;leader&gt;mt / &lt;leader&gt;mH</td><td>Motion hints: toggle / hide</td></tr>
+    </table>
+    <h3>Jump &amp; Select</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>s</td><td>Jump to text on screen (Flash)</td></tr>
+      <tr><td>S</td><td>Select a code block by label (Flash)</td></tr>
+      <tr><td>r / R</td><td>Act on a distant spot / search code blocks (after d, y, c; R in visual too)</td></tr>
+      <tr><td>Ctrl+s</td><td>Toggle Flash while searching with /</td></tr>
+      <tr><td>gnn</td><td>Start selecting by syntax</td></tr>
+      <tr><td>grn / grm</td><td>Grow / shrink that selection (visual mode)</td></tr>
+      <tr><td>af / if</td><td>Around / inside function (after d, y, c, v)</td></tr>
+      <tr><td>ac / ic</td><td>Around / inside class (after d, y, c, v)</td></tr>
+    </table>
     <h3>Registers &amp; Marks</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
@@ -394,7 +464,6 @@
       <tr><td>q</td><td>Stop recording macro</td></tr>
       <tr><td>@a / @@</td><td>Run macro in register a / rerun last macro</td></tr>
     </table>
-    <!-- Commenting is not a default Neovim feature; requires plugin like 'tpope/vim-commentary' -->
     <!-- Cut, Copy & Paste are covered in Editing and Visual Mode above -->
     <h3>Indenting</h3>
     <table>
@@ -432,7 +501,7 @@
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>:e file</td><td>Edit file</td></tr>
       <tr><td>:ls</td><td>List buffers</td></tr>
-      <tr><td>:bN / :bn / :bp</td><td>Next / previous buffer</td></tr>
+      <tr><td>:bn / :bp</td><td>Next / previous buffer</td></tr>
       <tr><td>:bd</td><td>Delete buffer</td></tr>
       <tr><td>:sp / :vsp</td><td>Horizontal / vertical split</td></tr>
       <tr><td>Ctrl+ws / Ctrl+wv</td><td>Split window horizontally / vertically</td></tr>
@@ -460,239 +529,276 @@
     </table>
     <h3>Telescope</h3>
     <table>
-      <tr><th>Shortcut</th><th>Action</th><th>Context/Plugin</th></tr>
-      <tr><td>&lt;leader&gt;ff</td><td>Find files</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fg</td><td>Live grep</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fb</td><td>Buffers</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fh</td><td>Help tags</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fo</td><td>Old files</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fr</td><td>Recent files</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fd</td><td>Dotfiles</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fm</td><td>Marks</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fk</td><td>Keymaps</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fc</td><td>Commands</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;fs</td><td>Grep string under cursor</td><td>Telescope</td></tr>
-      <tr><td>&lt;leader&gt;ft</td><td>File browser</td><td>Telescope</td></tr>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>&lt;leader&gt;jk</td><td>Find files</td></tr>
+      <tr><td>&lt;leader&gt;fg</td><td>Search text in files (live grep)</td></tr>
+      <tr><td>&lt;leader&gt;fb</td><td>Open buffers</td></tr>
+      <tr><td>&lt;leader&gt;fd</td><td>Diagnostics</td></tr>
+      <tr><td>&lt;leader&gt;ds / &lt;leader&gt;ws</td><td>Symbols in document / workspace</td></tr>
+      <tr><td>&lt;leader&gt;fz</td><td>Visited directories (zoxide)</td></tr>
+      <tr><td>&lt;leader&gt;fv</td><td>Help tags</td></tr>
     </table>
     <h3>LSP</h3>
     <table>
-      <!-- LSP -->
-      <tr><td>gd</td><td>Go to definition</td><td>LSP</td></tr>
-      <tr><td>gD</td><td>Go to declaration</td><td>LSP</td></tr>
-      <tr><td>gi</td><td>Go to implementation</td><td>LSP</td></tr>
-      <tr><td>gr</td><td>Go to references</td><td>LSP</td></tr>
-      <tr><td>K</td><td>Hover documentation</td><td>LSP</td></tr>
-      <tr><td>&lt;leader&gt;rn</td><td>Rename symbol</td><td>LSP</td></tr>
-      <tr><td>&lt;leader&gt;ca</td><td>Code action</td><td>LSP</td></tr>
-      <tr><td>[d / ]d</td><td>Previous/next diagnostic</td><td>LSP</td></tr>
-      <tr><td>&lt;leader&gt;f</td><td>Format buffer</td><td>LSP</td></tr>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>K</td><td>Hover documentation</td></tr>
+      <tr><td>Ctrl+]</td><td>Go to definition (Ctrl+t is taken: go back with Ctrl+o)</td></tr>
+      <tr><td>gri / grt</td><td>Go to implementation / type definition</td></tr>
+      <tr><td>grr</td><td>References</td></tr>
+      <tr><td>grn</td><td>Rename symbol</td></tr>
+      <tr><td>gra</td><td>Code action</td></tr>
+      <tr><td>gO</td><td>Symbols in document</td></tr>
+      <tr><td>&lt;leader&gt;e</td><td>Show diagnostic in a float</td></tr>
+      <tr><td>[d / ]d</td><td>Previous / next diagnostic (also [e / ]e)</td></tr>
     </table>
+
     <h1 id="tmux-shortcuts">Tmux Shortcuts</h1>
-    <p>Quick reference for Tmux terminal multiplexer keyboard shortcuts. Prefix: <code>Ctrl+Space</code> <a href="#top">Back to top</a></p>
-    
-    <h3>Prefix Key & General</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Ctrl+Space</td><td>Tmux prefix key (in an ssh pane it goes to the remote tmux)</td></tr>
-      <tr><td>Ctrl+b</td><td>Local tmux prefix while in an ssh pane</td></tr>
-      <tr><td>Prefix r</td><td>Reload tmux config</td></tr>
-      <tr><td>Prefix m</td><td>Toggle mouse</td></tr>
-      <tr><td>Prefix [ / ]</td><td>Enter copy mode / paste buffer</td></tr>
-      <tr><td>Prefix :</td><td>Open command prompt</td></tr>
-      <tr><td>Prefix ?</td><td>Show all keybindings</td></tr>
-    </table>
-
-    <h3>Pane Navigation (Vim Keys)</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix k</td><td>Select pane above</td></tr>
-      <tr><td>Prefix j</td><td>Select pane below</td></tr>
-      <tr><td>Prefix h</td><td>Select pane left</td></tr>
-      <tr><td>Prefix l</td><td>Select pane right</td></tr>
-    </table>
-
-    <h3>Pane Resizing (Vim Keys)</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix K</td><td>Resize pane up (2 units)</td></tr>
-      <tr><td>Prefix J</td><td>Resize pane down (2 units)</td></tr>
-      <tr><td>Prefix H</td><td>Resize pane left (2 units)</td></tr>
-      <tr><td>Prefix L</td><td>Resize pane right (2 units)</td></tr>
-    </table>
-
-    <h3>Pane Management</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix v</td><td>Split pane horizontally</td></tr>
-      <tr><td>Prefix s</td><td>Split pane vertically</td></tr>
-      <tr><td>Prefix x</td><td>Kill current pane</td></tr>
-      <tr><td>Prefix z</td><td>Toggle pane zoom (fullscreen)</td></tr>
-      <tr><td>Prefix !</td><td>Break pane into new window</td></tr>
-    </table>
-
-    <h3>Window Management</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix n</td><td>Create new window</td></tr>
-      <tr><td>Prefix 0-9</td><td>Select window by number</td></tr>
-      <tr><td>Prefix ,</td><td>Rename current window</td></tr>
-      <tr><td>Prefix X</td><td>Kill current window</td></tr>
-    </table>
-
-    <h3>Window Navigation</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix Ctrl+h</td><td>Select previous window</td></tr>
-      <tr><td>Prefix Ctrl+l</td><td>Select next window</td></tr>
-      <tr><td>Prefix P</td><td>Previous window</td></tr>
-      <tr><td>Prefix N</td><td>Next window</td></tr>
-    </table>
-
-    <h3>Session Management</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Command</th><th>Action</th></tr>
-      <tr><td>-</td><td>tmux new-session -s name</td><td>Create new session</td></tr>
-      <tr><td>-</td><td>tmux new -A -s name</td><td>Open a session, or create it; add ssh -t host in front from another device</td></tr>
-      <tr><td>-</td><td>tmux list-sessions</td><td>List all sessions</td></tr>
-      <tr><td>-</td><td>tmux attach -t name</td><td>Attach to session by name</td></tr>
-      <tr><td>Prefix o</td><td>-</td><td>Open session picker (tmux-sessionx)</td></tr>
-      <tr><td>Prefix R</td><td>-</td><td>Rename current session</td></tr>
-      <tr><td>Prefix $</td><td>-</td><td>Rename current session (default)</td></tr>
-      <tr><td>Prefix d</td><td>-</td><td>Detach from session</td></tr>
-      <tr><td>Prefix q</td><td>-</td><td>Kill current session</td></tr>
-    </table>
-
-    <h3>Copy Mode (Vi Keys)</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix [</td><td>Enter copy mode</td></tr>
-      <tr><td>Prefix /</td><td>Enter copy mode and search backward</td></tr>
-      <tr><td>v</td><td>Begin selection</td></tr>
-      <tr><td>V</td><td>Select entire line</td></tr>
-      <tr><td>Ctrl+v</td><td>Rectangle toggle (block selection)</td></tr>
-      <tr><td>y</td><td>Copy selection (system clipboard via wl-copy)</td></tr>
-      <tr><td>Y</td><td>Copy selection to system clipboard and cancel</td></tr>
-      <tr><td>/ or ?</td><td>Search forward / backward in copy mode</td></tr>
-      <tr><td>n / N</td><td>Next / previous search result</td></tr>
-      <tr><td>q or Esc</td><td>Exit copy mode</td></tr>
-    </table>
-
-    <h3>Plugin Shortcuts</h3>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th><th>Plugin</th></tr>
-      <tr><td>Prefix p</td><td>Toggle floating pane</td><td>tmux-floax</td></tr>
-      <tr><td>Prefix o</td><td>Open session picker</td><td>tmux-sessionx</td></tr>
-      <tr><td>Prefix Ctrl+y</td><td>New window in session picker</td><td>tmux-sessionx</td></tr>
-      <tr><td>Prefix Ctrl+s</td><td>Save session (resurrect)</td><td>tmux-resurrect</td></tr>
-      <tr><td>Prefix Ctrl+r</td><td>Restore session (resurrect)</td><td>tmux-resurrect</td></tr>
-    </table>
-
-    <h3>Configuration</h3>
-    <table>
-      <tr><th>File</th><th>Description</th></tr>
-      <tr><td>~/.tmux.conf</td><td>Tmux configuration file</td></tr>
-      <tr><td>~/.tmux/plugins/tpm</td><td>Tmux Plugin Manager directory</td></tr>
-    </table>
-
-    <h1 id="herdr-shortcuts">Herdr Shortcuts</h1>
-    <p>The tmux binds in Herdr. A space is a tmux session, a tab is a window. Prefix: <code>Ctrl+Space</code>. A capital letter means Shift. <a href="#top">Back to top</a></p>
+    <p>Prefix: <b>Ctrl+Space</b>. A capital letter means Shift. <a href="#top">Back to top</a></p>
 
     <h3>Open It</h3>
+    <p>To include servers every time, put TMUX_HOSTS="host1 host2" in ~/.config/piercingxx/remotes.conf.</p>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>🐧 + Shift + T</td><td>Open Herdr, or return to the running one</td></tr>
-      <tr><td>hd</td><td>Same, from any shell (alias for herdr)</td></tr>
+      <tr><td>🐧 + T</td><td>Open Kitty with tmux</td></tr>
+      <tr><td>🐧 + Shift + T</td><td>Bring back every tmux terminal that is not open, one Kitty window each; also after a reboot</td></tr>
+      <tr><td>tt</td><td>Same, from any shell</td></tr>
+      <tr><td>tt host</td><td>Same, for the sessions on an ssh server</td></tr>
     </table>
-
-    <h3>General</h3>
+    <h3>Prefix Key &amp; General</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix twice</td><td>Send Ctrl+Space to the pane</td></tr>
-      <tr><td>Prefix ?</td><td>Show all keys</td></tr>
-      <tr><td>Prefix r</td><td>Reload config</td></tr>
-      <tr><td>Prefix S</td><td>Settings</td></tr>
-      <tr><td>Prefix b</td><td>Show / hide the sidebar</td></tr>
-      <tr><td>Prefix d</td><td>Detach, everything keeps running</td></tr>
+      <tr><td>Ctrl+Space</td><td>Prefix (in an ssh pane it goes to the tmux on the server)</td></tr>
+      <tr><td>Ctrl+b</td><td>Prefix of the local tmux while in an ssh pane</td></tr>
+      <tr><td>Prefix twice</td><td>Send Ctrl+Space to the program</td></tr>
+      <tr><td>Prefix r</td><td>Reload tmux config</td></tr>
+      <tr><td>Prefix m</td><td>Toggle mouse</td></tr>
+      <tr><td>Prefix :</td><td>Command prompt</td></tr>
+      <tr><td>Prefix ?</td><td>Show all keybinds</td></tr>
     </table>
-
     <h3>Panes</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>Prefix h / j / k / l</td><td>Go left / down / up / right</td></tr>
-      <tr><td>Prefix H / J / K / L</td><td>Resize one step</td></tr>
-      <tr><td>Prefix m</td><td>Resize mode: h j k l, Esc to leave</td></tr>
+      <tr><td>Prefix H / J / K / L</td><td>Resize (2 units)</td></tr>
       <tr><td>Prefix v / s</td><td>Split beside / below</td></tr>
-      <tr><td>Prefix z</td><td>Zoom</td></tr>
-      <tr><td>Prefix ;</td><td>Back to the last pane, in any space</td></tr>
-      <tr><td>Prefix Tab / Shift+Tab</td><td>Next / previous pane</td></tr>
-      <tr><td>Prefix x</td><td>Close pane</td></tr>
-      <tr><td>Prefix .</td><td>Name pane</td></tr>
-      <tr><td>Prefix p</td><td>Floating shell; Ctrl+d closes it</td></tr>
+      <tr><td>Prefix ;</td><td>Last pane</td></tr>
+      <tr><td>Prefix z</td><td>Toggle zoom (fullscreen)</td></tr>
+      <tr><td>Prefix { / }</td><td>Swap with previous / next pane</td></tr>
+      <tr><td>Prefix !</td><td>Break pane into a new window</td></tr>
+      <tr><td>Prefix p</td><td>Toggle floating pane</td></tr>
+      <tr><td>Prefix M</td><td>Floating pane menu</td></tr>
+      <tr><td>Prefix x</td><td>Kill pane</td></tr>
     </table>
-
-    <h3>Tabs</h3>
+    <h3>Windows</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix n</td><td>New tab</td></tr>
-      <tr><td>Prefix 1-9</td><td>Go to tab</td></tr>
-      <tr><td>Prefix N / P, Ctrl+l / Ctrl+h</td><td>Next / previous tab</td></tr>
-      <tr><td>Prefix Alt+h / Alt+l</td><td>Move tab left / right</td></tr>
-      <tr><td>Prefix ,</td><td>Rename tab</td></tr>
-      <tr><td>Prefix X</td><td>Close tab</td></tr>
+      <tr><td>Prefix n or c</td><td>New window</td></tr>
+      <tr><td>Prefix 0-9</td><td>Go to window</td></tr>
+      <tr><td>Prefix N / P</td><td>Next / previous window (also Ctrl+l / Ctrl+h)</td></tr>
+      <tr><td>Prefix ,</td><td>Rename window</td></tr>
+      <tr><td>Prefix X</td><td>Kill window</td></tr>
     </table>
-
-    <h3>Spaces &amp; Agents</h3>
+    <h3>Sessions</h3>
+    <p>After a reboot, windows, panes, folders and Claude conversations come back.</p>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>Prefix o</td><td>Go to any pane; / searches</td></tr>
-      <tr><td>Prefix w</td><td>Move through the sidebar: j k, Enter</td></tr>
-      <tr><td>Prefix Ctrl+j / Ctrl+k</td><td>Next / previous space</td></tr>
-      <tr><td>Prefix Alt+1-9</td><td>Go to space</td></tr>
-      <tr><td>Prefix c</td><td>New space</td></tr>
-      <tr><td>Prefix g</td><td>New git worktree space</td></tr>
-      <tr><td>Prefix G</td><td>Delete this git worktree; asks first</td></tr>
-      <tr><td>Prefix R</td><td>Rename space</td></tr>
-      <tr><td>Prefix q</td><td>Close space</td></tr>
-      <tr><td>Prefix a</td><td>Go to the agent that just notified you</td></tr>
-      <tr><td>Prefix A / Ctrl+a</td><td>Next / previous agent</td></tr>
+      <tr><td>Prefix o</td><td>Session picker; Ctrl+y in it makes a new window</td></tr>
+      <tr><td>Prefix w</td><td>Tree of all sessions and windows</td></tr>
+      <tr><td>Prefix ( / )</td><td>Previous / next session</td></tr>
+      <tr><td>Prefix R or $</td><td>Rename session</td></tr>
+      <tr><td>Prefix d</td><td>Detach, everything keeps running</td></tr>
+      <tr><td>Prefix q</td><td>Kill session</td></tr>
+      <tr><td>Prefix Ctrl+s</td><td>Save all sessions now (automatic every 15 minutes)</td></tr>
+      <tr><td>Prefix Ctrl+r</td><td>Restore saved sessions (automatic when tmux starts)</td></tr>
     </table>
-
-    <h3>Copy Mode</h3>
+    <h3>Alerts</h3>
+    <p>Claude alerts need setup-claude-alerts.sh (in ~/.scripts/Useful-Scripts) run once on each machine, servers too.</p>
+    <table>
+      <tr><th>Sign</th><th>Meaning</th></tr>
+      <tr><td>Amber dot on a window</td><td>Something in it wants you: Claude finished or asks, or a program rang the bell</td></tr>
+      <tr><td>Amber dot in the Kitty title</td><td>Same, somewhere in that session</td></tr>
+      <tr><td>Go to the window</td><td>Clears its dot</td></tr>
+    </table>
+    <h3>Copy</h3>
+    <p>Copies go to the clipboard of the computer you sit at, also over ssh.</p>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Drag, double or triple click</td><td>Copy text, word or line</td></tr>
       <tr><td>Prefix [</td><td>Enter copy mode</td></tr>
-      <tr><td>Prefix /</td><td>Same; press / again to search</td></tr>
-      <tr><td>h j k l, w b e, { }</td><td>Move</td></tr>
+      <tr><td>Prefix /</td><td>Enter copy mode and search backward</td></tr>
       <tr><td>v / V</td><td>Select characters / lines</td></tr>
-      <tr><td>y or Enter</td><td>Copy and leave</td></tr>
-      <tr><td>q or Esc</td><td>Leave</td></tr>
-      <tr><td>Prefix e</td><td>Open the whole scrollback in $EDITOR</td></tr>
+      <tr><td>Ctrl+v</td><td>Toggle block selection</td></tr>
+      <tr><td>y, Y or Enter</td><td>Copy and leave</td></tr>
+      <tr><td>/ or ?</td><td>Search forward / backward</td></tr>
+      <tr><td>n / N</td><td>Next / previous search result</td></tr>
+      <tr><td>q or Esc</td><td>Leave copy mode</td></tr>
+      <tr><td>Prefix ]</td><td>Paste tmux buffer</td></tr>
+      <tr><td>Prefix Space</td><td>Copy a path, URL or hash by its letters (thumbs)</td></tr>
+      <tr><td>Prefix y / Y</td><td>Copy command line / working directory</td></tr>
     </table>
-
+    <h3>Plugins</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix u</td><td>Open a URL from the screen</td></tr>
+      <tr><td>Prefix F</td><td>tmux-fzf menu</td></tr>
+      <tr><td>Prefix I / U</td><td>Install / update plugins</td></tr>
+      <tr><td>Prefix Alt+u</td><td>Remove unused plugins</td></tr>
+    </table>
     <h3>Commands</h3>
     <table>
       <tr><th>Command</th><th>Action</th></tr>
-      <tr><td>hd status</td><td>Versions, and whether the server is running</td></tr>
-      <tr><td>hd config check</td><td>Check config.toml for mistakes</td></tr>
-      <tr><td>hd server reload-config</td><td>Reload the config from a shell</td></tr>
-      <tr><td>hd server stop</td><td>Quit Herdr and everything running in it</td></tr>
-      <tr><td>hd --session name</td><td>Open or create a separate session</td></tr>
-      <tr><td>hd session list</td><td>List sessions</td></tr>
-      <tr><td>hd integration status</td><td>Which agents have the Herdr hook</td></tr>
-      <tr><td>hd integration install claude</td><td>Add it, so that agent resumes after a restart</td></tr>
+      <tr><td>tmux new -A -s name</td><td>Open a session, or create it</td></tr>
+      <tr><td>ssh -t host tmux new -A -s name</td><td>Same, on a server</td></tr>
+      <tr><td>tmux ls</td><td>List sessions</td></tr>
+      <tr><td>tmux attach -t name</td><td>Attach to a session</td></tr>
+    </table>
+    <h3>Configuration</h3>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td>~/.tmux.conf</td><td>Tmux configuration file</td></tr>
+      <tr><td>~/.config/tmux/scripts</td><td>Alerts, titles and Claude restore</td></tr>
+      <tr><td>~/.tmux/plugins/tpm</td><td>Tmux Plugin Manager directory</td></tr>
     </table>
 
-    <h3>SSH Machines</h3>
-    <p>No tmux needed: the machine runs its own Herdr and shows up in this sidebar.</p>
+    <h1 id="kitty-shortcuts">Kitty Shortcuts</h1>
+    <p>The terminal itself. <a href="#top">Back to top</a></p>
+    <h3>Copy &amp; Paste</h3>
     <table>
-      <tr><th>Command</th><th>Action</th></tr>
-      <tr><td>hd machine add host</td><td>Add a machine; offers to install Herdr on it</td></tr>
-      <tr><td>hd machine list</td><td>List machines and their ids</td></tr>
-      <tr><td>hd machine status</td><td>Check which ones answer</td></tr>
-      <tr><td>hd machine reconnect host</td><td>Log in again after an auth error</td></tr>
-      <tr><td>hd machine disable / enable id</td><td>Hide or bring back</td></tr>
-      <tr><td>hd machine remove id</td><td>Forget it; its sessions keep running</td></tr>
-      <tr><td>hd --remote host</td><td>Open just that machine</td></tr>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Highlight text</td><td>Copies it (in tmux: drag)</td></tr>
+      <tr><td>Ctrl+Shift+V</td><td>Paste. Over ssh, a copied picture is sent to the server and its path pasted</td></tr>
+      <tr><td>Shift+Insert or Ctrl+Shift+S</td><td>Paste the highlighted text</td></tr>
+      <tr><td>Shift+Enter</td><td>New line in Claude Code</td></tr>
+    </table>
+    <h3>Scroll</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Ctrl+Shift+K / J</td><td>Line up / down</td></tr>
+      <tr><td>Ctrl+Shift+PageUp / PageDown</td><td>Page up / down</td></tr>
+      <tr><td>Ctrl+Shift+Home / End</td><td>Top / bottom</td></tr>
+      <tr><td>Ctrl+Shift+H</td><td>Open scrollback in a pager</td></tr>
+    </table>
+    <h3>Tabs</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Ctrl+Shift+T</td><td>New tab</td></tr>
+      <tr><td>Ctrl+Shift+Q</td><td>Close tab</td></tr>
+      <tr><td>Ctrl+Shift+Right / Left</td><td>Next / previous tab</td></tr>
+      <tr><td>Ctrl+Shift+. / ,</td><td>Move tab forward / backward</td></tr>
+    </table>
+    <h3>Panes</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Ctrl+Shift+Enter</td><td>New pane</td></tr>
+      <tr><td>Ctrl+Shift+] / [</td><td>Next / previous pane</td></tr>
+      <tr><td>Ctrl+Shift+1-0</td><td>Go to pane 1-10</td></tr>
+      <tr><td>Ctrl+Shift+F / B</td><td>Move pane forward / backward</td></tr>
+      <tr><td>Ctrl+Shift+`</td><td>Move pane to the top</td></tr>
+      <tr><td>Ctrl+Shift+L</td><td>Next layout</td></tr>
+    </table>
+    <h3>Font Size</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Ctrl+Shift+Up / Down</td><td>Bigger / smaller</td></tr>
+      <tr><td>Ctrl+Shift+Backspace</td><td>Reset</td></tr>
+    </table>
+
+    <h1 id="other-wms">Other Window Managers</h1>
+    <p>Only what differs from the first part. <a href="#top">Back to top</a></p>
+    <h3>GNOME</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + F</td><td>Toggle fullscreen</td></tr>
+      <tr><td>🐧 + Shift + F</td><td>Toggle floating</td></tr>
+      <tr><td>🐧 + Tab</td><td>All apps</td></tr>
+      <tr><td>🐧 + Shift + V</td><td>Open VS Code</td></tr>
+      <tr><td>🐧 + Shift + C</td><td>Open calculator</td></tr>
+    </table>
+    <h3>Sway</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + \</td><td>Back to the last workspace</td></tr>
+      <tr><td>🐧 + , / .</td><td>Previous / next workspace</td></tr>
+      <tr><td>🐧 + Ctrl + 1-0</td><td>Move window to workspace and follow it (Shift + 1-0 stays)</td></tr>
+      <tr><td>🐧 + ; / '</td><td>Next window opens below / beside</td></tr>
+      <tr><td>🐧 + - / =</td><td>Send to / show scratchpad</td></tr>
+      <tr><td>🐧 + Ctrl + Shift + H / J / K / L</td><td>Resize in small steps (also arrows)</td></tr>
+      <tr><td>🐧 + T</td><td>Open tmux session "main"</td></tr>
+      <tr><td>Ctrl + Shift + Alt + 🐧 + Delete</td><td>Power off</td></tr>
+    </table>
+    <h3>i3</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + Up / Down</td><td>Volume</td></tr>
+      <tr><td>🐧 + Right / Left</td><td>Brightness</td></tr>
+      <tr><td>🐧 + Ctrl + M</td><td>Mute</td></tr>
+      <tr><td>🐧 + R</td><td>Resize mode</td></tr>
+      <tr><td>🐧 + Ctrl + 1-0</td><td>Move window to workspace and follow it</td></tr>
+      <tr><td>🐧 + Shift + C / R / E</td><td>Reload / restart / exit i3</td></tr>
+      <tr><td>🐧 + Shift + B</td><td>Refresh the bar</td></tr>
+      <tr><td>🐧 + Print</td><td>Screenshot everything</td></tr>
+      <tr><td>🐧 + Shift + Print</td><td>Screenshot selection</td></tr>
+      <tr><td>🐧 + Ctrl + Print</td><td>Screenshot everything after a delay</td></tr>
+      <tr><td>🐧 + Ctrl + Shift + Print</td><td>Screenshot selection after a delay</td></tr>
+      <tr><td>F7</td><td>Toggle touchpad</td></tr>
+    </table>
+    <h3>bspwm &amp; herbstluftwm</h3>
+    <p>bspwm has no keys for resizing, the topbar, the layout or Alt + 1-0.</p>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + .</td><td>Emoji picker</td></tr>
+      <tr><td>🐧 + Shift + R</td><td>Reload keybinds (sxhkd)</td></tr>
+      <tr><td>Ctrl + Shift + Alt + 🐧 + Delete</td><td>Power off</td></tr>
+      <tr><td>🐧 + X</td><td>Next layout (herbstluftwm)</td></tr>
+      <tr><td>🐧 + R</td><td>Toggle topbar (herbstluftwm)</td></tr>
+      <tr><td>🐧 + Ctrl + H / J / K / L</td><td>Grow window; with Shift, shrink (herbstluftwm)</td></tr>
+      <tr><td>🐧 + Ctrl + R / N / 0</td><td>Rotate the screens (herbstluftwm)</td></tr>
+      <tr><td>🐧 + Return</td><td>Open Kitty (herbstluftwm)</td></tr>
+      <tr><td>🐧 + Shift + C</td><td>Quit herbstluftwm</td></tr>
+    </table>
+    <h3>Qtile</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + R</td><td>Restart Qtile</td></tr>
+      <tr><td>🐧 + X</td><td>Next layout</td></tr>
+      <tr><td>🐧 + Ctrl + H</td><td>Open clipboard history</td></tr>
+      <tr><td>🐧 + Left Drag / Right Drag</td><td>Move / resize window</td></tr>
+      <tr><td>🐧 + Ctrl + Shift + Delete</td><td>Power off</td></tr>
+    </table>
+    <h3>Awesome</h3>
+    <p>Has its own set. H / J / K / L (with Shift: move) and Shift + 1-9 work as in the first part.</p>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Return</td><td>Open terminal</td></tr>
+      <tr><td>🐧 + W</td><td>Open browser</td></tr>
+      <tr><td>🐧 + D</td><td>App launcher (rofi)</td></tr>
+      <tr><td>🐧 + T / Shift + T</td><td>Tmux / bring back all tmux terminals</td></tr>
+      <tr><td>🐧 + Z / V</td><td>Yazi / Neovim</td></tr>
+      <tr><td>🐧 + B / G</td><td>Obsidian / GIMP</td></tr>
+      <tr><td>🐧 + ,</td><td>OpenCode</td></tr>
+      <tr><td>🐧 + M</td><td>Settings Menu</td></tr>
+      <tr><td>🐧 + N / Shift + N</td><td>Notes</td></tr>
+      <tr><td>🐧 + I</td><td>Inventory</td></tr>
+      <tr><td>🐧 + Shift + S</td><td>pavucontrol</td></tr>
+      <tr><td>🐧 + Shift + Q</td><td>Close window</td></tr>
+      <tr><td>🐧 + Ctrl + F</td><td>Toggle fullscreen</td></tr>
+      <tr><td>🐧 + Ctrl + O</td><td>Toggle floating</td></tr>
+      <tr><td>🐧 + R</td><td>Maximize</td></tr>
+      <tr><td>🐧 + X / Shift + X</td><td>Next / previous layout</td></tr>
+      <tr><td>🐧 + Left / Right</td><td>Previous / next tag</td></tr>
+      <tr><td>🐧 + 1-9</td><td>Go to tag</td></tr>
+      <tr><td>🐧 + Ctrl + 1-9</td><td>Show or hide a tag too</td></tr>
+      <tr><td>🐧 + Tab</td><td>Next screen</td></tr>
+      <tr><td>🐧 + Ctrl + S</td><td>Move window to other screen</td></tr>
+      <tr><td>🐧 + Ctrl + J / H</td><td>Maximize height / width only</td></tr>
+      <tr><td>🐧 + Shift + Return</td><td>Make window the master</td></tr>
+      <tr><td>🐧 + Ctrl + arrows</td><td>Resize floating window</td></tr>
+      <tr><td>🐧 + Shift + arrows</td><td>Move floating window</td></tr>
+      <tr><td>🐧 + Shift + W</td><td>Restart Awesome</td></tr>
+      <tr><td>🐧 + Shift + Escape</td><td>Quit Awesome</td></tr>
     </table>
 
     <div class="footer">

@@ -18,6 +18,8 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 - **Waybar / Kitty / Neovim / Yazi / GIMP** – heavily customized into minimal but fully functional powerhouses. Neovim is set up to replace VS Code and Obsidian; GIMP gets a minimalist layout with classic shortcuts.
 - **Settings Menu (TUI)** – hit `Super + S` and you're in a bash-driven settings menu. No GUI required.
 - **Cheat Sheet** – `Super + /` opens the keybind cheat sheet in your browser.
+- **Terminals That Come Back** – `Super + T` opens tmux. `Super + Shift + T` (or `tt` in a shell) opens one Kitty window for every tmux session that isn't on screen, also after a reboot: windows, folders and Claude Code conversations are restored. `tt host` does it for a server over ssh; list servers in `~/.config/piercingxx/remotes.conf` as `TMUX_HOSTS="host1 host2"` to include them every time.
+- **Claude Code Alerts** – run `~/.scripts/Useful-Scripts/setup-claude-alerts.sh` once per machine (servers too). When Claude finishes or needs you, you get a notification and an amber dot on its tmux window. `--remove` undoes it.
 
 ---
 
@@ -25,12 +27,11 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 
 - `install.sh` – deploys everything: dots, scripts, fonts/cursors, backgrounds, greetd config, keyboard layout (Colemak), GNOME customizations.
 - `dots/` – configs copied into `~/.config` (Hyprland, kitty, nvim, yazi, waybar, eww, GIMP, and more).
-  - `herdr/` – [Herdr](https://herdr.dev) in the terminal: graphite colors and the tmux binds, on `Super + Shift + T` or `hd` (tmux is `Super + T`). Herdr keeps its sessions and logs in the same `~/.config/herdr`, so only `config.toml` is backed up. On a Mac, copy `config.toml` to `~/.config/herdr/`.
   - `hypr/hyprland/hosts/` – machine-specific Hyprland lines (the LG monitors, the rotated DSI-1 panel and its touchscreen, Synology Drive, the headset sink, EasyEffects, Docker Desktop, `hyprpm reload`). `host.lua` loads `hosts/sphenisca.lua` (none of them) when `/etc/os-release` says `ID=sphenisca` (SpheniscaOS), `hosts/<hostname>.lua` if you add one, and `hosts/default.lua` (all of them, as before) everywhere else.
 - `resources/.scripts/` – installed to `~/.scripts`:
   - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it. On SpheniscaOS (`ID=sphenisca`) it installs nothing, and the settings menu hides Update System, Software Manager, Update PiercingXX Rice, Update Mirrors and Clean System.
   - `PiercingXX-Settings-Menu/` – the TUI settings menu and its helper scripts.
-  - `Control-Scripts/` – volume/brightness/notification daemons, screenshots, clipboard, `start-wm` session launcher (`start-*` wrappers), `remote-session.sh`, `update-count.sh`, the keybind cheat sheet.
+  - `Control-Scripts/` – volume/brightness/notification daemons, screenshots, clipboard, `start-wm` session launcher (`start-*` wrappers), `remote-session.sh`, `tmux-windows.sh`, `update-count.sh`, the keybind cheat sheet.
   - `Note-Scripts/` – `open_daily_note.sh` and `inventory.sh` (notes root: `PIERCINGXX_NOTES_ROOT`).
 - `resources/` – backgrounds, bash config, tmux config, fzf, greetd, cursors.
 - `scripts/` – standalone setup scripts:

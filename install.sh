@@ -250,10 +250,6 @@ dot_is_skipped() {
     return 1
 }
 
-# These apps also keep live data (sessions, sockets, logs) in ~/.config/<name>.
-# Back up only the files this repo ships for them.
-DOTS_SHIPPED_ONLY=(herdr)
-
 # Back up everything this run will overwrite into one tarball
 backup_existing() {
     local backup_dir="$home_dir/.local/state/piercingxx/backups"
@@ -266,16 +262,10 @@ backup_existing() {
     [ -e "$home_dir/.bashrc" ] && targets+=(".bashrc")
     [ -e "$home_dir/.tmux.conf" ] && targets+=(".tmux.conf")
     [ -e "$home_dir/.config/fastfetch" ] && targets+=(".config/fastfetch")
-    local dot_path name file
+    local dot_path name
     for dot_path in dots/*; do
         name="$(basename "$dot_path")"
         dot_is_skipped "$name" && continue
-        if [[ " ${DOTS_SHIPPED_ONLY[*]} " == *" $name "* ]]; then
-            while IFS= read -r file; do
-                [ -e "$home_dir/.config/${file#dots/}" ] && targets+=(".config/${file#dots/}")
-            done < <(find "$dot_path" -type f)
-            continue
-        fi
         [ -e "$home_dir/.config/$name" ] && targets+=(".config/$name")
     done
     [ ${#targets[@]} -gt 0 ] || return 0
