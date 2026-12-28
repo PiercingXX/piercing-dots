@@ -25,6 +25,7 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 
 - `install.sh` – deploys everything: dots, scripts, fonts/cursors, backgrounds, greetd config, keyboard layout (Colemak), GNOME customizations.
 - `dots/` – configs copied into `~/.config` (Hyprland, kitty, nvim, yazi, waybar, eww, GIMP, and more).
+  - `herdr/` – [Herdr](https://herdr.dev) in the terminal: graphite colors and the tmux binds, on `Super + T` or `hd` (tmux is `Super + Shift + T`). Herdr keeps its sessions and logs in the same `~/.config/herdr`, so only `config.toml` is backed up. On a Mac, copy `config.toml` to `~/.config/herdr/`.
   - `hypr/hyprland/hosts/` – machine-specific Hyprland lines (the LG monitors, the rotated DSI-1 panel and its touchscreen, Synology Drive, the headset sink, EasyEffects, Docker Desktop, `hyprpm reload`). `host.lua` loads `hosts/sphenisca.lua` (none of them) when `/etc/os-release` says `ID=sphenisca` (SpheniscaOS), `hosts/<hostname>.lua` if you add one, and `hosts/default.lua` (all of them, as before) everywhere else.
 - `resources/.scripts/` – installed to `~/.scripts`:
   - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it. On SpheniscaOS (`ID=sphenisca`) it installs nothing, and the settings menu hides Update System, Software Manager, Update PiercingXX Rice, Update Mirrors and Clean System.

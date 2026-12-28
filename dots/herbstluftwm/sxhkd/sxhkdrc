@@ -21,6 +21,9 @@ super + w
     kitty
 
 super + t
+    kitty herdr
+
+super + shift + t
     kitty tmux
 
 super + shift + z

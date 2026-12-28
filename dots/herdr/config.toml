@@ -1,0 +1,134 @@
+# GitHub.com/PiercingXX
+#
+# Herdr in the terminal: graphite, with the tmux keybinds. Linux and macOS.
+# Keyboard first; the mouse works but nothing needs it.
+# Every bind: Ctrl+Space ?    Reload after an edit: Ctrl+Space r
+
+onboarding = false
+
+# ── Keys (same as .tmux.conf wherever Herdr has the action) ─────────────────
+[keys]
+prefix = "ctrl+space"               # twice sends it on to the pane
+
+# Panes
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+resize_mode = "prefix+m"            # then h j k l as often as you like, Esc to leave
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+split_vertical = "prefix+v"
+split_horizontal = "prefix+s"
+close_pane = "prefix+x"
+zoom = "prefix+z"
+last_pane = "prefix+;"               # back to where you just were, any space
+cycle_pane_next = "prefix+tab"
+cycle_pane_previous = "prefix+shift+tab"
+rename_pane = "prefix+."
+copy_mode = ["prefix+[", "prefix+/"]
+edit_scrollback = "prefix+e"        # the whole scrollback in $EDITOR
+
+# Tabs (tmux windows)
+new_tab = "prefix+n"
+close_tab = "prefix+shift+x"
+previous_tab = ["prefix+shift+p", "prefix+ctrl+h"]
+next_tab = ["prefix+shift+n", "prefix+ctrl+l"]
+switch_tab = "prefix+1..9"
+move_tab_previous = "prefix+alt+h"
+move_tab_next = "prefix+alt+l"
+rename_tab = "prefix+comma"
+
+# Spaces (tmux sessions) and the machines they are on
+goto = "prefix+o"                   # find any pane by name, / to search
+workspace_picker = "prefix+w"       # move through the sidebar, j k and Enter
+navigate_workspace_down = ["j", "down"]
+navigate_workspace_up = ["k", "up"]
+navigate_pane_down = "ctrl+j"
+navigate_pane_up = "ctrl+k"
+new_workspace = "prefix+c"
+rename_workspace = "prefix+shift+r"
+close_workspace = "prefix+q"
+switch_workspace = "prefix+alt+1..9"
+previous_workspace = "prefix+ctrl+k"
+next_workspace = "prefix+ctrl+j"
+new_worktree = "prefix+g"
+remove_worktree = "prefix+shift+g"  # asks first
+
+# Agents
+open_notification_target = "prefix+a"   # go to whoever just asked for you
+next_agent = "prefix+shift+a"           # walk the agents, neediest first
+previous_agent = "prefix+ctrl+a"
+
+# Herdr itself
+detach = "prefix+d"
+reload_config = "prefix+r"
+settings = "prefix+shift+s"
+toggle_sidebar = "prefix+b"
+help = "prefix+?"
+
+# Floating shell in the current folder; Ctrl+D closes it
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "floating shell"
+width = "80%"
+height = "80%"
+
+# ── Graphite ────────────────────────────────────────────────────────────────
+# Grey is furniture. Color is state: amber needs you, mint is done.
+[theme]
+name = "vesper"
+
+[theme.custom]
+accent = "#ffffff"                  # active outline, same as Hyprland's
+panel_bg = "reset"                  # kitty's own background shows through
+sidebar_bg = "reset"
+active_row_bg = "#29292c"
+selection_bg = "#4e4e50"
+surface0 = "#29292c"
+surface1 = "#4e4e50"
+surface_dim = "#414141"             # divider lines, same as Hyprland's inactive border
+overlay0 = "#717173"
+overlay1 = "#a0a0a2"
+text = "#e7e7e8"
+subtext0 = "#a0a0a2"
+mauve = "#a0a0a2"                   # branch names
+red = "#fdba74"                     # needs you
+peach = "#fdba74"
+teal = "#61ffca"                    # done
+blue = "#61ffca"                    # done, in notifications
+yellow = "#e7e7e8"                  # working
+green = "#717173"                   # idle
+
+# ── Layout ──────────────────────────────────────────────────────────────────
+[ui]
+prompt_new_tab_name = false
+prompt_new_workspace_name = true
+status_indicators = "symbols"
+agent_panel_sort = "priority"
+pane_scrollbars = false
+mouse_capture = true                # false turns the mouse off, wheel included
+tab_bar_right = [
+  { type = "zoom" },
+  # Tailscale name, same as the tmux status bar; the hostname without that script
+  { type = "command", command = "sh ~/.config/tmux/scripts/machine-name.sh 2>/dev/null || uname -n", interval_seconds = 300, timeout_seconds = 5 },
+  { type = "datetime", format = "%H:%M" },
+]
+tab_bar_right_separator = " · "
+
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "workspace", "tab"],
+  [{ token = "machine", fg = "#fdba74", rules = [{ equals = "Local", hide = true }] }, "agent"],
+]
+
+[ui.toast]
+delivery = "terminal"               # a desktop notification through kitty
