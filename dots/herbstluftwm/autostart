@@ -23,39 +23,60 @@ hc set smart_frame_surroundings on
 hc set mouse_recenter_gap 0
 hc set focus_follows_mouse on
 
-# Basic fallback binds. Most launcher/workflow binds are handled by sxhkd.
+# New windows sit side by side
+hc set default_frame_layout horizontal
+# and get the focus
+hc rule focus=on
+
+# A frame left without windows closes, so the others use the whole screen
+tidy=(and % compare tags.focus.curframe_wcount = 0 % remove)
+
+# Window keys, same as Hyprland. App and script keys are in sxhkd/sxhkdrc.
 hc keybind Mod4-Return spawn kitty
-hc keybind Mod4-Shift-q close
 hc keybind Mod4-Shift-r reload
 hc keybind Mod4-Shift-c quit
-hc keybind Mod4-f fullscreen toggle
-hc keybind Mod4-Shift-f floating toggle
+hc keybind Mod4-q or , and % compare tags.focus.curframe_wcount = 0 % remove , close_and_remove
+hc keybind Mod4-Shift-q spawn bash "$HOME/.scripts/Control-Scripts/wm-window.sh" kill
+hc keybind Mod4-Shift-f fullscreen toggle
+hc keybind Mod4-f chain , set_attr clients.focus.floating toggle , "${tidy[@]}"
+hc keybind Mod4-x cycle_layout 1 horizontal vertical
+hc keybind Mod4-Mod1-c spawn bash "$HOME/.scripts/Control-Scripts/wm-window.sh" center
+hc keybind Mod4-r spawn bash "$HOME/.scripts/Control-Scripts/toggle-topbar.sh"
 
-# Focus movement.
-for key in h j k l; do
-	case "$key" in
-		h) dir="left" ;;
-		j) dir="down" ;;
-		k) dir="up" ;;
-		l) dir="right" ;;
-	esac
+# Vim keys or arrows: focus, Shift moves the window, Alt moves the edge the way
+# the key points. Windows that share a frame get a frame each first, otherwise
+# there is nothing to resize.
+for bind in h:left:right j:down:up k:up:down l:right:left \
+	Left:left:right Down:down:up Up:up:down Right:right:left; do
+	IFS=: read -r key dir back <<< "$bind"
 	hc keybind "Mod4-$key" focus "$dir"
-	hc keybind "Mod4-Shift-$key" shift "$dir"
-	hc keybind "Mod4-Control-$key" resize "$dir" +0.05
-	hc keybind "Mod4-Control-Shift-$key" resize "$dir" -0.05
+	hc keybind "Mod4-Shift-$key" substitute WIN clients.focus.winid chain , shift "$dir" \
+		, focus --level=frame "$back" , "${tidy[@]}" , jumpto WIN
+	hc keybind "Mod4-Mod1-$key" chain \
+		, and . compare tags.focus.curframe_wcount gt 1 . split explode \
+		, or . resize "$dir" +0.03 . resize "$back" -0.03
 done
 
-# Workspaces.
-for i in 1 2 3 4 5 6 7 8 9 0; do
+hc mousebind Mod4-Button1 move
+hc mousebind Mod4-Button3 resize
+
+# Workspaces: go there / Shift takes the window along / Alt sends it and stays
+if hc rename default 1 >/dev/null 2>&1; then
+	hc set_attr tags.by-name.1.tiling.root.algorithm horizontal
+fi
+for i in 1 2 3 4 5 6 7 8 9 10; do
 	hc add "$i" >/dev/null 2>&1 || true
-	hc keybind "Mod4-$i" use "$i"
-	hc keybind "Mod4-Shift-$i" move "$i"
+	hc keybind "Mod4-$((i % 10))" use "$i"
+	hc keybind "Mod4-Shift-$((i % 10))" chain , move "$i" , "${tidy[@]}" , use "$i"
+	hc keybind "Mod4-Mod1-$((i % 10))" chain , move "$i" , "${tidy[@]}"
 done
 
 hc use 1
 
+# Before sxhkd, which reads the layout when it starts
+setxkbmap -layout us -variant colemak -option caps:backspace 2>/dev/null || true
 pkill -x sxhkd >/dev/null 2>&1 || true
-sxhkd -c "$HOME/.config/herbstluftwm/sxhkd/sxhkdrc" &
+sxhkd -c "$HOME/.config/sxhkd/sxhkdrc" "$HOME/.config/herbstluftwm/sxhkd/sxhkdrc" &
 
 # Restart the workspace bubble daemon so it follows the reloaded config
 pkill -f 'workspace-notify.sh --wm herbstluftwm' >/dev/null 2>&1 || true
@@ -93,7 +114,9 @@ nm-applet &
 
 xrdb "$HOME/.Xresources" &
 xsetroot -cursor_name left_ptr &
-setxkbmap -layout us -variant colemak -option caps:backspace 2>/dev/null
+
+# A tap on Super opens the launcher
+python3 "$HOME/.scripts/Control-Scripts/super-tap.py" &
 command -v libinput-gestures >/dev/null 2>&1 && (pgrep -f "libinput-gestures" >/dev/null 2>&1 || libinput-gestures >/dev/null 2>&1 &)
 
 touchpad_dev=$(xinput list --name-only | grep -i touchpad | head -n1 || true)

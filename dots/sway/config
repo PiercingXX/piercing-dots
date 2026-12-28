@@ -189,10 +189,12 @@ floating_modifier $mod normal
 
 # Essentials
 bindsym --release Super_L exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
+bindsym --release Super_R exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 bindsym $mainMod+space exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
 bindsym $mainMod+q kill
+bindsym $mainMod+Shift+q exec bash ~/.scripts/Control-Scripts/wm-window.sh kill
 bindsym $mainMod+w exec $terminal
-bindsym $mainMod+t exec $terminal tmux new -A -s main
+bindsym $mainMod+t exec $terminal tmux
 bindsym $mainMod+Shift+t exec ~/.scripts/Control-Scripts/tmux-windows.sh
 
 bindsym Mod1+Tab exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
@@ -201,12 +203,13 @@ bindsym $mainMod+z exec $terminal $filemanager
 bindsym $mainMod+Shift+s exec pavucontrol
 bindsym $mainMod+Mod1+s exec XDG_CURRENT_DESKTOP="gnome" gnome-control-center
 bindsym $mainMod+s exec $terminal ~/.scripts/PiercingXX-Settings-Menu/settings-menu.sh
-bindsym $mainMod+Shift+f fullscreen
+bindsym $mainMod+Shift+f fullscreen toggle
 bindsym $mainMod+f floating toggle
 bindsym $mainMod+r exec bash ~/.scripts/Control-Scripts/toggle-topbar.sh
 bindsym Print exec bash ~/.scripts/Control-Scripts/wm-screenshot.sh region
 bindsym Shift+Print exec bash ~/.scripts/Control-Scripts/wm-screenshot.sh window
 bindsym $mainMod+x layout toggle split
+bindsym $mainMod+Mod1+c exec bash ~/.scripts/Control-Scripts/wm-window.sh center
 
 # Notes and To-Do Lists
 bindsym $mainMod+n exec $terminal ~/.scripts/Note-Scripts/open_daily_note.sh --split
@@ -231,7 +234,7 @@ bindsym $mainMod+Mod1+v exec code
 bindsym $mainMod+b exec obsidian || flatpak run md.obsidian.Obsidian
 bindsym $mainMod+g exec gimp || flatpak run org.gimp.GIMP
 bindsym Ctrl+Mod1+Delete exec $terminal flatpak run io.missioncenter.MissionCenter
-bindsym Ctrl+Mod1+Shift+k exec sudo shutdown -h now
+bindsym Ctrl+Mod1+Shift+k exec [ "$(uname)" = FreeBSD ] && sudo shutdown -p now || sudo shutdown -h now
 
 # Audio Output/Input Manager
 bindsym $mainMod+o exec ~/.scripts/PiercingXX-Settings-Menu/audio-input-manager.sh --toggle-output
@@ -252,26 +255,39 @@ bindsym $mainMod+Mod1+a exec $terminal ~/.scripts/Control-Scripts/launch-ollama-
 
 # Session
 bindsym $mainMod+grave exec bash ~/.scripts/Control-Scripts/wm-lock.sh
-bindsym Ctrl+Shift+Mod1+$mainMod+Delete exec systemctl poweroff || loginctl poweroff
+bindsym Ctrl+Shift+Mod1+Delete exec systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now
 
 # Workspace navigation
-# Move focus with vim keys
+# Move focus with vim keys or arrows
 bindsym $mainMod+$left focus left
+bindsym $mainMod+Left focus left
 bindsym $mainMod+$down focus down
+bindsym $mainMod+Down focus down
 bindsym $mainMod+$up focus up
+bindsym $mainMod+Up focus up
 bindsym $mainMod+$right focus right
+bindsym $mainMod+Right focus right
 
-# Move window with vim keys
+# Move window with vim keys or arrows
 bindsym $mainMod+Shift+$left move left
+bindsym $mainMod+Shift+Left move left
 bindsym $mainMod+Shift+$down move down
+bindsym $mainMod+Shift+Down move down
 bindsym $mainMod+Shift+$up move up
+bindsym $mainMod+Shift+Up move up
 bindsym $mainMod+Shift+$right move right
+bindsym $mainMod+Shift+Right move right
 
-# Resize window with vim keys
-bindsym $mainMod+Mod1+$left resize shrink width 100px
-bindsym $mainMod+Mod1+$down resize grow height 100px
-bindsym $mainMod+Mod1+$up resize shrink height 100px
-bindsym $mainMod+Mod1+$right resize grow width 100px
+# Resize window with vim keys or arrows: the edge moves the way the key points
+bindsym $mainMod+Mod1+$left exec swaymsg resize grow left 100 px || swaymsg resize shrink right 100 px
+bindsym $mainMod+Mod1+Left exec swaymsg resize grow left 100 px || swaymsg resize shrink right 100 px
+bindsym $mainMod+Mod1+$down exec swaymsg resize grow down 100 px || swaymsg resize shrink up 100 px
+bindsym $mainMod+Mod1+Down exec swaymsg resize grow down 100 px || swaymsg resize shrink up 100 px
+bindsym $mainMod+Mod1+$up exec swaymsg resize grow up 100 px || swaymsg resize shrink down 100 px
+bindsym $mainMod+Mod1+Up exec swaymsg resize grow up 100 px || swaymsg resize shrink down 100 px
+bindsym $mainMod+Mod1+$right exec swaymsg resize grow right 100 px || swaymsg resize shrink left 100 px
+bindsym $mainMod+Mod1+Right exec swaymsg resize grow right 100 px || swaymsg resize shrink left 100 px
+
 #-------------#
 # Workspaces: #
 #-------------#
@@ -287,19 +303,19 @@ bindsym $mod+8 workspace number 8
 bindsym $mod+9 workspace number 9
 bindsym $mod+0 workspace number 10
 
-# Move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace number 1
-bindsym $mod+Shift+2 move container to workspace number 2
-bindsym $mod+Shift+3 move container to workspace number 3
-bindsym $mod+Shift+4 move container to workspace number 4
-bindsym $mod+Shift+5 move container to workspace number 5
-bindsym $mod+Shift+6 move container to workspace number 6
-bindsym $mod+Shift+7 move container to workspace number 7
-bindsym $mod+Shift+8 move container to workspace number 8
-bindsym $mod+Shift+9 move container to workspace number 9
-bindsym $mod+Shift+0 move container to workspace number 10
+# Move focused container to workspace and follow it
+bindsym $mod+Shift+1 move container to workspace number 1, workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2, workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3, workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4, workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5, workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6, workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7, workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8, workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9, workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10, workspace number 10
 
-# Move focused container to workspace (without following, Hypr ALT parity)
+# Move focused container to workspace and stay here
 bindsym $mod+Mod1+1 move container to workspace number 1
 bindsym $mod+Mod1+2 move container to workspace number 2
 bindsym $mod+Mod1+3 move container to workspace number 3
@@ -310,18 +326,6 @@ bindsym $mod+Mod1+7 move container to workspace number 7
 bindsym $mod+Mod1+8 move container to workspace number 8
 bindsym $mod+Mod1+9 move container to workspace number 9
 bindsym $mod+Mod1+0 move container to workspace number 10
-
-# Move focused container to workspace (and follow)
-bindsym $mod+Ctrl+1 move container to workspace number 1, workspace 1
-bindsym $mod+Ctrl+2 move container to workspace number 2, workspace 2
-bindsym $mod+Ctrl+3 move container to workspace number 3, workspace 3
-bindsym $mod+Ctrl+4 move container to workspace number 4, workspace 4
-bindsym $mod+Ctrl+5 move container to workspace number 5, workspace 5
-bindsym $mod+Ctrl+6 move container to workspace number 6, workspace 6
-bindsym $mod+Ctrl+7 move container to workspace number 7, workspace 7
-bindsym $mod+Ctrl+8 move container to workspace number 8, workspace 8
-bindsym $mod+Ctrl+9 move container to workspace number 9, workspace 9
-bindsym $mod+Ctrl+0 move container to workspace number 10, workspace 10
 
 #---------------#
 # Layout stuff: #
@@ -335,31 +339,18 @@ bindsym $mod+apostrophe splith
 bindsym $mod+minus move scratchpad
 bindsym $mod+equal scratchpad show
 
-#----------------------#
-# Resizing containers: #
-#----------------------#
-# Better resize with Shift+Ctrl+hjkl
-bindsym Shift+Ctrl+h resize shrink width 5 px or 5 ppt
-bindsym Shift+Ctrl+k resize grow height 5 px or 5 ppt
-bindsym Shift+Ctrl+j resize shrink height 5 px or 5 ppt
-bindsym Shift+Ctrl+l resize grow width 5 px or 5 ppt
-bindsym Shift+Ctrl+Left resize shrink width 5 px or 5 ppt
-bindsym Shift+Ctrl+Up resize grow height 5 px or 5 ppt
-bindsym Shift+Ctrl+Down resize shrink height 5 px or 5 ppt
-bindsym Shift+Ctrl+Right resize grow width 5 px or 5 ppt
-
 #-------------------------------------------------#
 # Control volume, monitor brightness, media       #
 #-------------------------------------------------#
-bindsym XF86AudioRaiseVolume exec ~/.scripts/Control-Scripts/volume.sh inc
-bindsym XF86AudioLowerVolume exec ~/.scripts/Control-Scripts/volume.sh dec
-bindsym XF86AudioMute exec ~/.scripts/Control-Scripts/volume.sh mute
-bindsym XF86AudioMicMute exec ~/.scripts/Control-Scripts/mic-toggle-notify.sh
-bindsym XF86MonBrightnessUp exec ~/.scripts/Control-Scripts/brightness.sh inc
-bindsym XF86MonBrightnessDown exec ~/.scripts/Control-Scripts/brightness.sh dec
-bindsym XF86AudioPlay exec playerctl play-pause
-bindsym XF86AudioNext exec playerctl next
-bindsym XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioRaiseVolume exec ~/.scripts/Control-Scripts/volume.sh inc
+bindsym --locked XF86AudioLowerVolume exec ~/.scripts/Control-Scripts/volume.sh dec
+bindsym --locked XF86AudioMute exec ~/.scripts/Control-Scripts/volume.sh mute
+bindsym --locked XF86AudioMicMute exec ~/.scripts/Control-Scripts/mic-toggle-notify.sh
+bindsym --locked XF86MonBrightnessUp exec ~/.scripts/Control-Scripts/brightness.sh inc
+bindsym --locked XF86MonBrightnessDown exec ~/.scripts/Control-Scripts/brightness.sh dec
+bindsym --locked XF86AudioPlay exec playerctl --all-players play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
 
 # Touchpad gestures
 bindgesture swipe:3:left workspace next

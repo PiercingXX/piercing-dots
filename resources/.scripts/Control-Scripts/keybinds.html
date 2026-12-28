@@ -88,7 +88,7 @@
       <tr><td><code>🐧 + P</code></td><td>Flash current time notification</td></tr>
       <tr><td><code>🐧 + Shift + P</code></td><td>Show monthly calendar notification</td></tr>
     </table>
-    <h2>Quick Toggles <small>(not in GNOME)</small></h2>
+    <h2>Quick Toggles</h2>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td><code>🐧 + Alt + D</code></td><td>Do not <b>D</b>isturb: notifications wait in the panel (the bar shows DND)</td></tr>
@@ -102,7 +102,7 @@
       <tr><td><code>🐧 + F</code></td><td>Toggle floating mode</td></tr>
       <tr><td><code>🐧 + Shift + F</code></td><td>Toggle fullscreen</td></tr>
       <tr><td><code>🐧 + X</code></td><td>Toggle split layout</td></tr>
-      <tr><td><code>🐧 + Alt + C</code></td><td><b>C</b>enter a window that is alone on an ultrawide (Hyprland)</td></tr>
+      <tr><td><code>🐧 + Alt + C</code></td><td><b>C</b>enter a window that is alone on an ultrawide</td></tr>
       <tr><td><code>🐧 + S</code></td><td>Open PiercingXX Settings Menu</td></tr>
       <tr><td><code>🐧 + Shift + S</code></td><td>Open pavucontrol</td></tr>
       <tr><td><code>🐧 + Alt + S</code></td><td>Open GNOME Settings</td></tr>
@@ -712,15 +712,15 @@
     </table>
 
     <h1 id="other-wms">Other Window Managers</h1>
-    <p>Only what differs from the first part. <a href="#top">Back to top</a></p>
+    <p>They use the same keys as the first part. Here is only what is extra or missing. <a href="#top">Back to top</a></p>
     <h3>GNOME</h3>
+    <p>Missing: force-kill, centering, clipboard history, Alt + H / J / K / L (use the adjust mode) and Alt + 1-0.</p>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>🐧 + F</td><td>Toggle fullscreen</td></tr>
-      <tr><td>🐧 + Shift + F</td><td>Toggle floating</td></tr>
       <tr><td>🐧 + Tab</td><td>All apps</td></tr>
-      <tr><td>🐧 + Shift + V</td><td>Open VS Code</td></tr>
       <tr><td>🐧 + Shift + C</td><td>Open calculator</td></tr>
+      <tr><td>🐧 + Return</td><td>Adjust mode: Shift + H / J / K / L resizes, Return keeps, Escape cancels</td></tr>
+      <tr><td>Print</td><td>GNOME's own screenshot tool</td></tr>
     </table>
     <h3>Sway</h3>
     <table>
@@ -728,22 +728,13 @@
       <tr><td>🐧 + Space</td><td>App launcher</td></tr>
       <tr><td>🐧 + \</td><td>Back to the last workspace</td></tr>
       <tr><td>🐧 + , / .</td><td>Previous / next workspace</td></tr>
-      <tr><td>🐧 + Ctrl + 1-0</td><td>Move window to workspace and follow it (Shift + 1-0 stays)</td></tr>
       <tr><td>🐧 + ; / '</td><td>Next window opens below / beside</td></tr>
       <tr><td>🐧 + - / =</td><td>Send to / show scratchpad</td></tr>
-      <tr><td>🐧 + Ctrl + Shift + H / J / K / L</td><td>Resize in small steps (also arrows)</td></tr>
-      <tr><td>🐧 + T</td><td>Open tmux session "main"</td></tr>
-      <tr><td>Ctrl + Shift + Alt + 🐧 + Delete</td><td>Power off</td></tr>
     </table>
     <h3>i3</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>🐧 + Space</td><td>App launcher</td></tr>
-      <tr><td>🐧 + Up / Down</td><td>Volume</td></tr>
-      <tr><td>🐧 + Right / Left</td><td>Brightness</td></tr>
-      <tr><td>🐧 + Ctrl + M</td><td>Mute</td></tr>
-      <tr><td>🐧 + R</td><td>Resize mode</td></tr>
-      <tr><td>🐧 + Ctrl + 1-0</td><td>Move window to workspace and follow it</td></tr>
       <tr><td>🐧 + Shift + C / R / E</td><td>Reload / restart / exit i3</td></tr>
       <tr><td>🐧 + Shift + B</td><td>Refresh the bar</td></tr>
       <tr><td>🐧 + Print</td><td>Screenshot everything</td></tr>
@@ -752,61 +743,42 @@
       <tr><td>🐧 + Ctrl + Shift + Print</td><td>Screenshot selection after a delay</td></tr>
       <tr><td>F7</td><td>Toggle touchpad</td></tr>
     </table>
-    <h3>bspwm &amp; herbstluftwm</h3>
-    <p>bspwm has no keys for resizing, the topbar, the layout or Alt + 1-0.</p>
+    <h3>bspwm</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
       <tr><td>🐧 + Space</td><td>App launcher</td></tr>
       <tr><td>🐧 + .</td><td>Emoji picker</td></tr>
       <tr><td>🐧 + Shift + R</td><td>Reload keybinds (sxhkd)</td></tr>
-      <tr><td>Ctrl + Shift + Alt + 🐧 + Delete</td><td>Power off</td></tr>
-      <tr><td>🐧 + X</td><td>Next layout (herbstluftwm)</td></tr>
-      <tr><td>🐧 + R</td><td>Toggle topbar (herbstluftwm)</td></tr>
-      <tr><td>🐧 + Ctrl + H / J / K / L</td><td>Grow window; with Shift, shrink (herbstluftwm)</td></tr>
-      <tr><td>🐧 + Ctrl + R / N / 0</td><td>Rotate the screens (herbstluftwm)</td></tr>
-      <tr><td>🐧 + Return</td><td>Open Kitty (herbstluftwm)</td></tr>
-      <tr><td>🐧 + Shift + C</td><td>Quit herbstluftwm</td></tr>
+    </table>
+    <h3>herbstluftwm</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + .</td><td>Emoji picker</td></tr>
+      <tr><td>🐧 + Return</td><td>Open Kitty</td></tr>
+      <tr><td>🐧 + Ctrl + R / N / 0</td><td>Rotate the screens left / right / back</td></tr>
+      <tr><td>🐧 + Shift + R</td><td>Reload</td></tr>
+      <tr><td>🐧 + Shift + C</td><td>Quit</td></tr>
+    </table>
+    <h3>dwm</h3>
+    <p>Keys are compiled in: change <code>~/.config/dwm/config.h</code> and build again.</p>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + .</td><td>Emoji picker</td></tr>
+      <tr><td>🐧 + Shift + C</td><td>Quit</td></tr>
+    </table>
+    <h3>Awesome</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>🐧 + Space</td><td>App launcher</td></tr>
+      <tr><td>🐧 + .</td><td>Emoji picker</td></tr>
+      <tr><td>🐧 + Shift + R / C</td><td>Restart / quit</td></tr>
     </table>
     <h3>Qtile</h3>
     <table>
       <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>🐧 + R</td><td>Restart Qtile</td></tr>
-      <tr><td>🐧 + X</td><td>Next layout</td></tr>
-      <tr><td>🐧 + Ctrl + H</td><td>Open clipboard history</td></tr>
-      <tr><td>🐧 + Left Drag / Right Drag</td><td>Move / resize window</td></tr>
-      <tr><td>🐧 + Ctrl + Shift + Delete</td><td>Power off</td></tr>
-    </table>
-    <h3>Awesome</h3>
-    <p>Has its own set. H / J / K / L (with Shift: move) and Shift + 1-9 work as in the first part.</p>
-    <table>
-      <tr><th>Shortcut</th><th>Action</th></tr>
-      <tr><td>🐧 + Return</td><td>Open terminal</td></tr>
-      <tr><td>🐧 + W</td><td>Open browser</td></tr>
-      <tr><td>🐧 + D</td><td>App launcher (rofi)</td></tr>
-      <tr><td>🐧 + T / Shift + T</td><td>Tmux / bring back all tmux terminals</td></tr>
-      <tr><td>🐧 + Z / V</td><td>Yazi / Neovim</td></tr>
-      <tr><td>🐧 + B / G</td><td>Obsidian / GIMP</td></tr>
-      <tr><td>🐧 + ,</td><td>OpenCode</td></tr>
-      <tr><td>🐧 + M</td><td>Settings Menu</td></tr>
-      <tr><td>🐧 + N / Shift + N</td><td>Notes</td></tr>
-      <tr><td>🐧 + I</td><td>Inventory</td></tr>
-      <tr><td>🐧 + Shift + S</td><td>pavucontrol</td></tr>
-      <tr><td>🐧 + Shift + Q</td><td>Close window</td></tr>
-      <tr><td>🐧 + Ctrl + F</td><td>Toggle fullscreen</td></tr>
-      <tr><td>🐧 + Ctrl + O</td><td>Toggle floating</td></tr>
-      <tr><td>🐧 + R</td><td>Maximize</td></tr>
-      <tr><td>🐧 + X / Shift + X</td><td>Next / previous layout</td></tr>
-      <tr><td>🐧 + Left / Right</td><td>Previous / next tag</td></tr>
-      <tr><td>🐧 + 1-9</td><td>Go to tag</td></tr>
-      <tr><td>🐧 + Ctrl + 1-9</td><td>Show or hide a tag too</td></tr>
-      <tr><td>🐧 + Tab</td><td>Next screen</td></tr>
-      <tr><td>🐧 + Ctrl + S</td><td>Move window to other screen</td></tr>
-      <tr><td>🐧 + Ctrl + J / H</td><td>Maximize height / width only</td></tr>
-      <tr><td>🐧 + Shift + Return</td><td>Make window the master</td></tr>
-      <tr><td>🐧 + Ctrl + arrows</td><td>Resize floating window</td></tr>
-      <tr><td>🐧 + Shift + arrows</td><td>Move floating window</td></tr>
-      <tr><td>🐧 + Shift + W</td><td>Restart Awesome</td></tr>
-      <tr><td>🐧 + Shift + Escape</td><td>Quit Awesome</td></tr>
+      <tr><td>🐧 + Shift + R / C</td><td>Reload / quit</td></tr>
     </table>
 
     <div class="footer">

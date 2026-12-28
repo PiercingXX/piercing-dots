@@ -1,6 +1,7 @@
 # ╔═══════════════════════════════════════════════════════════════════════════╗
 # ║                           SXHKD Configuration                            ║
-# ║                    Hotkey daemon for terminal session                     ║
+# ║      Apps and scripts, same keys as Hyprland (bspwm, hlwm, dwm, awesome) ║
+# ║  Window keys: bspwm/sxhkdrc, herbstluftwm/autostart, dwm/config.h, rc.lua ║
 # ╚═══════════════════════════════════════════════════════════════════════════╝
 
 # ┌───────────────────────────────────────────────────────────────────────────┐
@@ -13,9 +14,6 @@ super + space
 
 alt + Tab
     bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
-
-super + q
-    bspc node -c || herbstclient close || i3-msg kill || awesome-client 'client.focus:kill()'
 
 super + w
     kitty
@@ -56,12 +54,6 @@ shift + Print
 # PiercingXX Settings Menu (Super + s)
 super + s
     kitty ~/.scripts/PiercingXX-Settings-Menu/settings-menu.sh
-
-super + shift + f
-    bspc node -t fullscreen
-
-super + f
-    bspc node -t floating
 
 # Daily Notes
 super + n
@@ -113,13 +105,22 @@ ctrl + alt + Delete
     kitty flatpak run io.missioncenter.MissionCenter
 
 ctrl + alt + shift + k
-    sudo shutdown -h now
+    [ "$(uname)" = FreeBSD ] && sudo shutdown -p now || sudo shutdown -h now
 
 # Clipboard History
 super + shift + y
     bash ~/.scripts/Control-Scripts/wm-clipboard-menu.sh
 
-# Volume controls (XF86 keys + fallback bindings)
+# Media, volume and microphone keys
+XF86AudioPlay
+    playerctl --all-players play-pause
+
+XF86AudioNext
+    playerctl next
+
+XF86AudioPrev
+    playerctl previous
+
 XF86AudioRaiseVolume
     ~/.scripts/Control-Scripts/volume.sh inc
 
@@ -174,44 +175,8 @@ super + alt + a
 super + grave
     bash ~/.scripts/Control-Scripts/wm-lock.sh
 
-ctrl + shift + alt + super + Delete
-    systemctl poweroff || loginctl poweroff
-
-# Workspace navigation (vim keys)
-super + h
-    bspc node -f west
-
-super + j
-    bspc node -f south
-
-super + k
-    bspc node -f north
-
-super + l
-    bspc node -f east
-
-super + shift + h
-    bspc node -s west
-
-super + shift + j
-    bspc node -s south
-
-super + shift + k
-    bspc node -s north
-
-super + shift + l
-    bspc node -s east
-
-# Workspaces
-super + {1-9,0}
-    bspc desktop -f '^{1-9,10}'
-
-super + shift + {1-9,0}
-    bspc node -d '^{1-9,10}'
-
-# Reload sxhkd config (Super + Shift + r)
-super + shift + r
-    pkill -USR1 -x sxhkd
+ctrl + shift + alt + Delete
+    systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now
 
 # ┌───────────────────────────────────────────────────────────────────────────┐
 # │                              Custom Bindings                              │

@@ -68,6 +68,8 @@ bar {
 	position top
 	status_command i3blocks -c ~/.config/i3blocks/config
 	tray_output primary
+	# $mod+r hides and shows the bar; holding $mod must not
+	modifier none
 }
 
 # Core components (authentication, notification)
@@ -76,6 +78,9 @@ exec --no-startup-id gnome-keyring-daemon --start --components=secrets
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 exec --no-startup-id dbus-update-activation-environment --all
 exec --no-startup-id sh -c 'vars="DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE I3SOCK"; if [ -d /run/systemd/system ]; then dbus-update-activation-environment --systemd $vars; fi'
+
+# A tap on Super opens the launcher
+exec --no-startup-id python3 ~/.scripts/Control-Scripts/super-tap.py
 
 # Compositor
 exec --no-startup-id picom -b
@@ -112,8 +117,9 @@ client.background       #000000
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
-# kill focused window
+# Close focused window; with Shift, force it to quit
 bindsym $mod+q kill
+bindsym $mod+Shift+q kill client
 
 # Launcher
 bindsym $mod+space exec bash ~/.scripts/Control-Scripts/wm-app-launcher.sh
@@ -129,7 +135,11 @@ bindsym $mod+Mod1+s exec XDG_CURRENT_DESKTOP="gnome" gnome-control-center # Laun
 bindsym $mod+s exec kitty ~/.scripts/PiercingXX-Settings-Menu/settings-menu.sh # Open settings menu
 bindsym Print exec bash ~/.scripts/Control-Scripts/wm-screenshot.sh region # Screenshot a region
 bindsym Shift+Print exec bash ~/.scripts/Control-Scripts/wm-screenshot.sh window # Screenshot a window
-bindsym $mod+x layout toggle split # Toggle split mode
+# Toggle split mode
+bindsym $mod+x layout toggle split
+# Hide or show the bar
+bindsym $mod+r bar mode toggle
+bindsym $mod+Mod1+c exec bash ~/.scripts/Control-Scripts/wm-window.sh center # Center a lone window on an ultrawide
 
 # Applications
 bindsym $mod+c exec waterfox || flatpak run net.waterfox.waterfox # Internet Browser
@@ -140,7 +150,7 @@ bindsym $mod+Mod1+v exec code # Visual Studio Code
 bindsym $mod+b exec obsidian || flatpak run md.obsidian.Obsidian # Obsidian
 bindsym $mod+g exec gimp || flatpak run org.gimp.GIMP
 bindsym Control+Mod1+Delete exec kitty flatpak run io.missioncenter.MissionCenter
-bindsym Control+Mod1+Shift+k exec sudo shutdown -h now
+bindsym Control+Mod1+Shift+k exec [ "$(uname)" = FreeBSD ] && sudo shutdown -p now || sudo shutdown -h now
 
 # Notes and To-Do Lists
 bindsym $mod+n exec kitty ~/.scripts/Note-Scripts/open_daily_note.sh --split
@@ -185,12 +195,8 @@ bindsym F7 exec bash ~/.scripts/Control-Scripts/wm-toggle-touchpad.sh
 
 #Session
 bindsym $mod+grave exec bash ~/.scripts/Control-Scripts/wm-lock.sh # Lock screen
-bindsym Control+Shift+Mod1+Delete exec systemctl poweroff || loginctl poweroff # Power off
+bindsym Control+Shift+Mod1+Delete exec systemctl poweroff || loginctl poweroff || sudo -n shutdown -p now # Power off
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
-
-
-
-
 
 ###---Audio controls---###
 bindsym $mod+p exec ~/.scripts/Control-Scripts/notify-time.sh
@@ -200,40 +206,52 @@ bindsym $mod+shift+p exec ~/.scripts/Control-Scripts/notify-calendar.sh
 bindsym $mod+Mod1+d exec bash ~/.scripts/Control-Scripts/quick-toggle.sh dnd
 bindsym $mod+Mod1+m exec bash ~/.scripts/Control-Scripts/quick-toggle.sh night
 
-bindsym $mod+Up exec ~/.scripts/Control-Scripts/volume.sh inc
-bindsym $mod+Down exec ~/.scripts/Control-Scripts/volume.sh dec
-bindsym $mod+Control+m exec ~/.scripts/Control-Scripts/volume.sh mute
+bindsym XF86AudioPlay exec playerctl --all-players play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
 bindsym XF86AudioRaiseVolume exec ~/.scripts/Control-Scripts/volume.sh inc
 bindsym XF86AudioLowerVolume exec ~/.scripts/Control-Scripts/volume.sh dec
 bindsym XF86AudioMute exec ~/.scripts/Control-Scripts/volume.sh mute
 bindsym XF86AudioMicMute exec ~/.scripts/Control-Scripts/mic-toggle-notify.sh
 
 ###---Brightness---###
-bindsym $mod+Right exec ~/.scripts/Control-Scripts/brightness.sh inc
-bindsym $mod+Left exec ~/.scripts/Control-Scripts/brightness.sh dec
 bindsym XF86MonBrightnessUp exec ~/.scripts/Control-Scripts/brightness.sh inc
 bindsym XF86MonBrightnessDown exec ~/.scripts/Control-Scripts/brightness.sh dec
 
-bindsym $mod+Shift+f fullscreen toggle # Toggle fullscreen mode
-bindsym $mod+f floating toggle # Toggle floating mode
+# Toggle fullscreen mode
+bindsym $mod+Shift+f fullscreen toggle
+# Toggle floating mode
+bindsym $mod+f floating toggle
 
-# Move focus:
+# Move focus with vim keys or arrows
 bindsym $mod+h focus left
+bindsym $mod+Left focus left
 bindsym $mod+j focus down
+bindsym $mod+Down focus down
 bindsym $mod+k focus up
+bindsym $mod+Up focus up
 bindsym $mod+l focus right
+bindsym $mod+Right focus right
 
-# Move focused window
+# Move window with vim keys or arrows
 bindsym $mod+Shift+h move left
+bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+j move down
+bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+k move up
+bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Right move right
 
-# Resize window with vim keys
-bindsym $mod+Mod1+h resize shrink width 100 px or 5 ppt
-bindsym $mod+Mod1+j resize grow height 100 px or 5 ppt
-bindsym $mod+Mod1+k resize shrink height 100 px or 5 ppt
-bindsym $mod+Mod1+l resize grow width 100 px or 5 ppt
+# Resize window with vim keys or arrows: the edge moves the way the key points
+bindsym $mod+Mod1+h exec i3-msg resize grow left 100 px || i3-msg resize shrink right 100 px
+bindsym $mod+Mod1+Left exec i3-msg resize grow left 100 px || i3-msg resize shrink right 100 px
+bindsym $mod+Mod1+j exec i3-msg resize grow down 100 px || i3-msg resize shrink up 100 px
+bindsym $mod+Mod1+Down exec i3-msg resize grow down 100 px || i3-msg resize shrink up 100 px
+bindsym $mod+Mod1+k exec i3-msg resize grow up 100 px || i3-msg resize shrink down 100 px
+bindsym $mod+Mod1+Up exec i3-msg resize grow up 100 px || i3-msg resize shrink down 100 px
+bindsym $mod+Mod1+l exec i3-msg resize grow right 100 px || i3-msg resize shrink left 100 px
+bindsym $mod+Mod1+Right exec i3-msg resize grow right 100 px || i3-msg resize shrink left 100 px
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
@@ -260,7 +278,7 @@ bindsym $mod+8 workspace $ws8
 bindsym $mod+9 workspace $ws9
 bindsym $mod+0 workspace $ws10
 
-# move focused container to workspace
+# move focused container to workspace and follow it
 bindsym $mod+Shift+1 move container to workspace $ws1; workspace $ws1
 bindsym $mod+Shift+2 move container to workspace $ws2; workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3; workspace $ws3
@@ -272,33 +290,14 @@ bindsym $mod+Shift+8 move container to workspace $ws8; workspace $ws8
 bindsym $mod+Shift+9 move container to workspace $ws9; workspace $ws9
 bindsym $mod+Shift+0 move container to workspace $ws10; workspace $ws10
 
-# move focused window and swap to that screen
-bindsym $mod+Control+1 move container to workspace $ws1; workspace $ws1
-bindsym $mod+Control+2 move container to workspace $ws2; workspace $ws2
-bindsym $mod+Control+3 move container to workspace $ws3; workspace $ws3
-bindsym $mod+Control+4 move container to workspace $ws4; workspace $ws4
-bindsym $mod+Control+5 move container to workspace $ws5; workspace $ws5
-bindsym $mod+Control+6 move container to workspace $ws6; workspace $ws6
-bindsym $mod+Control+7 move container to workspace $ws7; workspace $ws7
-bindsym $mod+Control+8 move container to workspace $ws8; workspace $ws8
-bindsym $mod+Control+9 move container to workspace $ws9; workspace $ws9
-bindsym $mod+Control+0 move container to workspace $ws10; workspace $ws10
-
-# resize window (you can also use the mouse for that)
-mode "resize" {
-		# These bindings trigger as soon as you enter the resize mode
-
-		# Pressing left will shrink the window’s width.
-		# Pressing right will grow the window’s width.
-		# Pressing up will shrink the window’s height.
-		# Pressing down will grow the window’s height.
-	bindsym Left resize shrink width 10 px or 5 ppt
-	bindsym Down resize grow height 10 px or 5 ppt
-	bindsym Up resize shrink height 10 px or 5 ppt
-	bindsym Right resize grow width 10 px or 5 ppt
-		# back to normal: Enter or Escape or $mod+r
-		bindsym Return mode "default"
-		bindsym Escape mode "default"
-		bindsym $mod+r mode "default"
-}
-bindsym $mod+r mode "resize"
+# move focused container to workspace and stay here
+bindsym $mod+Mod1+1 move container to workspace $ws1
+bindsym $mod+Mod1+2 move container to workspace $ws2
+bindsym $mod+Mod1+3 move container to workspace $ws3
+bindsym $mod+Mod1+4 move container to workspace $ws4
+bindsym $mod+Mod1+5 move container to workspace $ws5
+bindsym $mod+Mod1+6 move container to workspace $ws6
+bindsym $mod+Mod1+7 move container to workspace $ws7
+bindsym $mod+Mod1+8 move container to workspace $ws8
+bindsym $mod+Mod1+9 move container to workspace $ws9
+bindsym $mod+Mod1+0 move container to workspace $ws10

@@ -13,10 +13,8 @@ local beautiful = require("beautiful")
 -- Notification library
 local naughty = require("naughty")
 local menubar = require("menubar")
-local hotkeys_popup = require("awful.hotkeys_popup")
--- Enable hotkeys help widget for VIM and other apps
--- when client with a matching name is opened:
-require("awful.hotkeys_popup.keys")
+-- Tiling like Hyprland
+local dwindle = require("dwindle")
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
@@ -71,11 +69,9 @@ end
 
     -- Table of layouts to cover with awful.layout.inc, order matters.
     awful.layout.layouts = {
+      dwindle,
       awful.layout.suit.tile,
-      awful.layout.suit.tile.left,
-      awful.layout.suit.tile.bottom,
-      awful.layout.suit.tile.top,
-      awful.layout.suit.spiral,
+      awful.layout.suit.max,
     }
 -- }}}
 
@@ -146,11 +142,7 @@ local function set_wallpaper(s)
 end
 
 for s in screen do
-  if s.index == 2 then
-    s.tag = awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[4])
-  else
-    s.tag = awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[1])
-  end
+  awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, s, awful.layout.layouts[1])
 end
 
 -- Re-set wallpaper when a screen's geometry changes (e.g. different resolution)
@@ -167,7 +159,6 @@ awful.screen.connect_for_each_screen(function(s)
     -- We need one layoutbox per screen.
     s.mylayoutbox = awful.widget.layoutbox(s)
     s.mylayoutbox:buttons(gears.table.join(
-    awful.layout.suit.floating,
                            awful.button({ }, 1, function () awful.layout.inc( 1) end),
                            awful.button({ }, 3, function () awful.layout.inc(-1) end),
                            awful.button({ }, 4, function () awful.layout.inc( 1) end),
@@ -229,7 +220,13 @@ mykeyboardlayout = awful.widget.keyboardlayout({
         { layout = "us", variant = "colemak" }
     }
 })
-awful.spawn.once("setxkbmap -layout us -variant colemak")
+-- App and script keys are in sxhkd/sxhkdrc, shared with bspwm, herbstluftwm and
+-- dwm. sxhkd reads the layout when it starts, so set that first and give
+-- awesome a moment to let go of the keys in their old places.
+awful.spawn.with_shell("setxkbmap -layout us -variant colemak -option caps:backspace; sleep 1; pkill -x sxhkd; exec sxhkd -c ~/.config/sxhkd/sxhkdrc")
+-- A tap on Super opens the launcher
+awful.spawn.with_shell("exec python3 ~/.scripts/Control-Scripts/super-tap.py")
+awful.spawn.with_shell("bash ~/.scripts/Control-Scripts/wm-clipboard-daemon.sh")
 awful.spawn.with_shell("pgrep -x pipewire >/dev/null 2>&1 || (command -v pipewire >/dev/null 2>&1 && pipewire >/dev/null 2>&1 &)")
 awful.spawn.with_shell("pgrep -x wireplumber >/dev/null 2>&1 || (command -v wireplumber >/dev/null 2>&1 && wireplumber >/dev/null 2>&1 &)")
 awful.spawn.with_shell("pgrep -x pipewire-pulse >/dev/null 2>&1 || (command -v pipewire-pulse >/dev/null 2>&1 && pipewire-pulse >/dev/null 2>&1 &)")
@@ -246,302 +243,83 @@ local function notify_workspace_change()
 end
 
 
+-- Window keys, same as Hyprland. App and script keys are in sxhkd/sxhkdrc.
+local function key(mods, name, description, group, action)
+  return awful.key(mods, name, action, { description = description, group = group })
+end
+
 globalkeys = gears.table.join(
-    -- Focus on tags
-    awful.key({ modkey         }, "Right",  awful.tag.viewnext,
-              {description = "view next", group = "tag"}),
-    awful.key({ modkey         }, "Left",   awful.tag.viewprev,
-              {description = "view previous", group = "tag"}),
-
-    -- Master and column manipulation
-    awful.key({ modkey, "Control" }, "m",     function () awful.tag.incnmaster( 1, nil, true) end,
-              {description = "increase the number of master clients", group = "layout"}),
-    awful.key({ modkey, "Control", "Shift" }, "m",     function () awful.tag.incnmaster(-1, nil, true) end,
-              {description = "decrease the number of master clients", group = "layout"}),
-    awful.key({ modkey, "Control" }, "n",     function () awful.tag.incncol( 1, nil, true)    end,
-              {description = "increase the number of columns", group = "layout"}),
-    awful.key({ modkey, "Control", "Shift" }, "n",     function () awful.tag.incncol(-1, nil, true)    end,
-              {description = "decrease the number of columns", group = "layout"}),
-
-    -- Swap layout
-    awful.key({ modkey,           }, "space", function () awful.layout.inc( 1)                end,
-              {description = "select next", group = "layout"}),
-    awful.key({ modkey, "Shift"   }, "space", function () awful.layout.inc(-1)                end,
-              {description = "select previous", group = "layout"}),
-    awful.key({ modkey,           }, "x", function () awful.layout.inc( 1)                    end,
-          {description = "cycle layout", group = "layout"}),
-    awful.key({ modkey, "Shift"   }, "x", function () awful.layout.inc(-1)                    end,
-          {description = "cycle layout backwards", group = "layout"}),
-
-    -- Focus screen
-    awful.key({ modkey }, "Tab", function () awful.screen.focus_relative( 1) end,
-              {description = "focus the next screen", group = "screen"}),
-    awful.key({ modkey, "Shift" }, "Tab", function () awful.screen.focus_relative(-1) end,
-              {description = "focus the previous screen", group = "screen"}),
-
-    -- Media / brightness (with notifications)
-    awful.key({ }, "XF86AudioRaiseVolume", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/volume.sh inc") end,
-          {description = "volume up", group = "media"}),
-    awful.key({ }, "XF86AudioLowerVolume", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/volume.sh dec") end,
-          {description = "volume down", group = "media"}),
-    awful.key({ }, "XF86AudioMute", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/volume.sh mute") end,
-          {description = "mute", group = "media"}),
-    awful.key({ }, "XF86AudioMicMute", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/mic-toggle-notify.sh") end,
-          {description = "mute microphone", group = "media"}),
-    awful.key({ }, "XF86MonBrightnessUp", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/brightness.sh inc") end,
-          {description = "brightness up", group = "media"}),
-    awful.key({ }, "XF86MonBrightnessDown", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/brightness.sh dec") end,
-          {description = "brightness down", group = "media"}),
-
-    -- Quick toggles: do not Disturb, night light (Moon)
-    awful.key({ modkey, "Mod1" }, "d", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/quick-toggle.sh dnd") end,
-          {description = "do not disturb", group = "toggles"}),
-    awful.key({ modkey, "Mod1" }, "m", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/quick-toggle.sh night") end,
-          {description = "night light", group = "toggles"}),
-
-    -- Standard program
-    awful.key({ modkey, "Shift" }, "w", awesome.restart,
-              {description = "reload awesome", group = "awesome"}),
-    awful.key({ modkey, "Shift"   }, "Escape", awesome.quit,
-              {description = "quit awesome", group = "awesome"}),
-    awful.key({ modkey, "Shift" }, "p",
-              function ()
-                  awful.prompt.run {
-                    prompt       = "Run Lua code: ",
-                    textbox      = awful.screen.focused().mypromptbox.widget,
-                    exe_callback = awful.util.eval,
-                    history_path = awful.util.get_cache_dir() .. "/history_eval"
-                  }
-              end,
-              {description = "lua execute prompt", group = "awesome"}),
-
-          -- App keybinds
-          awful.key({ modkey }, "Return", function () awful.spawn(terminal) end,
-                {description = "open terminal", group = "launcher"}),
-          awful.key({ modkey }, "d", function () awful.spawn("rofi -show drun") end,
-                {description = "open app launcher", group = "launcher"}),
-          awful.key({ modkey }, "w", function () awful.spawn.with_shell("waterfox || flatpak run net.waterfox.waterfox") end,
-                {description = "open browser", group = "launcher"}),
-          awful.key({ modkey }, "t", function () awful.spawn("kitty tmux") end,
-                {description = "open tmux", group = "launcher"}),
-          awful.key({ modkey, "Shift" }, "t", function () awful.spawn.with_shell("~/.scripts/Control-Scripts/tmux-windows.sh") end,
-                {description = "bring back all tmux terminals", group = "launcher"}),
-          awful.key({ modkey }, "z", function () awful.spawn("kitty yazi") end,
-                {description = "open file manager", group = "launcher"}),
-          awful.key({ modkey, "Shift" }, "s", function () awful.spawn("pavucontrol") end,
-                {description = "open volume controls", group = "launcher"}),
-          awful.key({ modkey }, "v", function () awful.spawn("kitty nvim") end,
-                {description = "open editor", group = "launcher"}),
-          awful.key({ modkey }, "b", function () awful.spawn.with_shell("obsidian || flatpak run md.obsidian.Obsidian") end,
-                {description = "open Obsidian", group = "launcher"}),
-          awful.key({ modkey }, "g", function () awful.spawn.with_shell("gimp || flatpak run org.gimp.GIMP") end,
-                {description = "open GIMP", group = "launcher"}),
-          awful.key({ modkey }, "comma", function () awful.spawn("opencode-desktop") end,
-                {description = "open OpenCode Desktop", group = "launcher"}),
-
-    -- Script Keybinds
-          awful.key({ modkey }, "m", function () awful.spawn.with_shell("kitty ~/.scripts/PiercingXX-Settings-Menu/settings-menu.sh") end, {description = "Open PiercingXX settings menu", group = "scripts"}),
-          awful.key({ modkey }, "n", function () awful.spawn.with_shell("kitty ~/.scripts/Note-Scripts/open_daily_note.sh --split") end, {description = "Open daily note to edit", group = "scripts"}),
-          awful.key({ modkey, "Shift" }, "n", function () awful.spawn.with_shell("kitty ~/.scripts/Note-Scripts/open_daily_note.sh --view") end, {description = "Open daily note to view only", group = "scripts"}),
-          awful.key({ modkey }, "i", function () awful.spawn.with_shell("kitty ~/.scripts/Note-Scripts/inventory.sh") end, {description = "Open inventory script", group = "scripts"})
-
+    key({ modkey }, "x", "switch side by side / stacked", "layout", dwindle.togglesplit),
+    key({ modkey, "Mod1" }, "c", "center a window that is alone on an ultrawide", "layout", dwindle.togglecenter),
+    key({ modkey }, "r", "show or hide the top bar", "layout", function()
+        for s in screen do s.mywibox.visible = not s.mywibox.visible end
+    end),
+    key({ modkey, "Shift" }, "r", "restart awesome", "awesome", awesome.restart),
+    key({ modkey, "Shift" }, "c", "quit awesome", "awesome", function() awesome.quit() end)
 )
+
+-- Vim keys or arrows: focus, Shift moves the window, Alt moves its edge.
+-- Focus and move go on to the next monitor.
+for name, dir in pairs({ h = "left", j = "down", k = "up", l = "right",
+                         Left = "left", Down = "down", Up = "up", Right = "right" }) do
+    globalkeys = gears.table.join(globalkeys,
+        key({ modkey }, name, "focus " .. dir, "window", function()
+            awful.client.focus.global_bydirection(dir)
+            if client.focus then client.focus:raise() end
+        end),
+        key({ modkey, "Shift" }, name, "move " .. dir, "window", function()
+            local c = client.focus
+            if not c then return end
+            if c.floating then
+                local step = { left = { -100, 0 }, right = { 100, 0 }, up = { 0, -100 }, down = { 0, 100 } }
+                c:relative_move(step[dir][1], step[dir][2], 0, 0)
+            else
+                awful.client.swap.global_bydirection(dir)
+            end
+        end),
+        key({ modkey, "Mod1" }, name, "resize " .. dir, "window", function() dwindle.resize(dir) end)
+    )
+end
 
 clientkeys = gears.table.join(
-    -- Handling window states
-    awful.key({ modkey, "Control" }, "f",
-        function (c)
-            c.fullscreen = not c.fullscreen
-            c:raise()
-        end,
-        {description = "toggle fullscreen", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "q",      function (c) c:kill()                         end,
-              {description = "close", group = "client"}),
-    awful.key({ modkey, "Control" }, "o",  awful.client.floating.toggle                     ,
-              {description = "toggle floating", group = "client"}),
-
-    -- Layout control
-    awful.key({ modkey, "Shift" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
-              {description = "move to master", group = "client"}),
-    awful.key({ modkey, "Control" }, "s",      function (c) c:move_to_screen()               end,
-              {description = "move to screen", group = "client"}),
-
-    -- Resize windows
-    awful.key({ modkey, "Control" }, "Up", function (c)
-      if c.floating then
-        c:relative_move( 0, 0, 0, -10)
-      else
-        awful.client.incwfact(0.025)
-      end
-    end,
-    {description = "Floating Resize Vertical -", group = "client"}),
-    awful.key({ modkey, "Control" }, "Down", function (c)
-      if c.floating then
-        c:relative_move( 0, 0, 0,  10)
-      else
-        awful.client.incwfact(-0.025)
-      end
-    end,
-    {description = "Floating Resize Vertical +", group = "client"}),
-    awful.key({ modkey, "Control" }, "Left", function (c)
-      if c.floating then
-        c:relative_move( 0, 0, -10, 0)
-      else
-        awful.tag.incmwfact(-0.025)
-      end
-    end,
-    {description = "Floating Resize Horizontal -", group = "client"}),
-    awful.key({ modkey, "Control" }, "Right", function (c)
-      if c.floating then
-        c:relative_move( 0, 0,  10, 0)
-      else
-        awful.tag.incmwfact(0.025)
-      end
-    end,
-    {description = "Floating Resize Horizontal +", group = "client"}),
-
-    -- Moving floating windows
-    awful.key({ modkey, "Shift"   }, "Down", function (c)
-      c:relative_move(  0,  10,   0,   0) end,
-    {description = "Floating Move Down", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "Up", function (c)
-      c:relative_move(  0, -10,   0,   0) end,
-    {description = "Floating Move Up", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "Left", function (c)
-      c:relative_move(-10,   0,   0,   0) end,
-    {description = "Floating Move Left", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "Right", function (c)
-      c:relative_move( 10,   0,   0,   0) end,
-    {description = "Floating Move Right", group = "client"}),
-
-    -- Maximize unmaximize
-    awful.key({ modkey,           }, "r",
-        function (c)
-            c.maximized = not c.maximized
-            c:raise()
-        end ,
-        {description = "(un)maximize", group = "client"}),
-    awful.key({ modkey, "Control" }, "k",
-        function (c)
-            c.maximized_vertical = not c.maximized_vertical
-            c:raise()
-        end ,
-        {description = "(un)maximize vertically", group = "client"}),
-    awful.key({ modkey, "Control" }, "j",
-        function (c)
-            c.maximized_vertical = not c.maximized_vertical
-            c:raise()
-        end ,
-        {description = "(un)maximize vertically", group = "client"}),
-    awful.key({ modkey, "Control"   }, "l",
-        function (c)
-            c.maximized_horizontal = not c.maximized_horizontal
-            c:raise()
-        end ,
-        {description = "(un)maximize horizontally", group = "client"}),
-    awful.key({ modkey, "Control"   }, "h",
-        function (c)
-            c.maximized_horizontal = not c.maximized_horizontal
-            c:raise()
-        end ,
-        {description = "(un)maximize horizontally", group = "client"}),
-
-    -- Moving window focus works between desktops
-    awful.key({ modkey,           }, "j", function (c)
-      awful.client.focus.global_bydirection("down")
-      c:lower()
-    end,
-    {description = "focus next window up", group = "client"}),
-    awful.key({ modkey,           }, "k", function (c)
-      awful.client.focus.global_bydirection("up")
-      c:lower()
-    end,
-    {description = "focus next window down", group = "client"}),
-    awful.key({ modkey,           }, "l", function (c)
-      awful.client.focus.global_bydirection("right")
-      c:lower()
-    end,
-    {description = "focus next window right", group = "client"}),
-    awful.key({ modkey,           }, "h", function (c)
-      awful.client.focus.global_bydirection("left")
-      c:lower()
-    end,
-    {description = "focus next window left", group = "client"}),
-
-    -- Moving windows between positions works between desktops
-    awful.key({ modkey, "Shift"   }, "h", function (c)
-      awful.client.swap.global_bydirection("left")
-      c:raise()
-    end,
-    {description = "swap with left client", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "l", function (c)
-      awful.client.swap.global_bydirection("right")
-      c:raise()
-    end,
-    {description = "swap with right client", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "j", function (c)
-      awful.client.swap.global_bydirection("down")
-      c:raise()
-    end,
-    {description = "swap with down client", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "k", function (c)
-      awful.client.swap.global_bydirection("up")
-      c:raise()
-    end,
-    {description = "swap with up client", group = "client"})
-
+    key({ modkey }, "q", "close", "window", function(c) c:kill() end),
+    key({ modkey, "Shift" }, "q", "force quit", "window", function()
+        awful.spawn.with_shell("bash ~/.scripts/Control-Scripts/wm-window.sh kill")
+    end),
+    key({ modkey }, "f", "float or tile", "window", awful.client.floating.toggle),
+    key({ modkey, "Shift" }, "f", "fullscreen", "window", function(c)
+        c.fullscreen = not c.fullscreen
+        c:raise()
+    end)
 )
 
--- Bind all key numbers to tags.
--- Be careful: we use keycodes to make it work on any keyboard layout.
--- This should map on the top row of your keyboard, usually 1 to 9.
-for i = 1, 9 do
+-- Workspaces: go there / Shift takes the window along / Alt sends it and stays.
+-- Keycodes 10 to 19 are the number row, whatever the layout.
+for i = 1, 10 do
+    local code = "#" .. i + 9
     globalkeys = gears.table.join(globalkeys,
-        -- View tag only.
-        awful.key({ modkey }, "#" .. i + 9,
-                  function ()
-                        local screen = awful.screen.focused()
-                        local tag = screen.tags[i]
-                        if tag then
-                           tag:view_only()
-                 notify_workspace_change()
-                        end
-                  end,
-                  {description = "view tag #"..i, group = "tag"}),
-        -- Toggle tag display.
-        awful.key({ modkey, "Control" }, "#" .. i + 9,
-                  function ()
-                      local screen = awful.screen.focused()
-                      local tag = screen.tags[i]
-                      if tag then
-                         awful.tag.viewtoggle(tag)
-                      end
-                  end,
-                  {description = "toggle tag #" .. i, group = "tag"}),
-        -- Move client to tag.
-        awful.key({ modkey, "Shift" }, "#" .. i + 9,
-                  function ()
-                      if client.focus then
-                          local tag = client.focus.screen.tags[i]
-                          if tag then
-                              client.focus:move_to_tag(tag)
-                    tag:view_only()
-              notify_workspace_change()
-                          end
-                     end
-                  end,
-                  {description = "move focused client to tag #"..i, group = "tag"}),
-        -- Toggle tag on focused client.
-        awful.key({ modkey, "Control", "Shift" }, "#" .. i + 9,
-                  function ()
-                      if client.focus then
-                          local tag = client.focus.screen.tags[i]
-                          if tag then
-                              client.focus:toggle_tag(tag)
-                          end
-                      end
-                  end,
-                  {description = "toggle focused client on tag #" .. i, group = "tag"})
+        key({ modkey }, code, "workspace " .. i, "workspace", function()
+            local tag = awful.screen.focused().tags[i]
+            if tag then
+                tag:view_only()
+                notify_workspace_change()
+            end
+        end),
+        key({ modkey, "Shift" }, code, "take the window to " .. i, "workspace", function()
+            local c = client.focus
+            local tag = c and c.screen.tags[i]
+            if tag then
+                c:move_to_tag(tag)
+                tag:view_only()
+                c:emit_signal("request::activate", "key.move", { raise = true })
+                notify_workspace_change()
+            end
+        end),
+        key({ modkey, "Mod1" }, code, "send the window to " .. i, "workspace", function()
+            local c = client.focus
+            local tag = c and c.screen.tags[i]
+            if tag then c:move_to_tag(tag) end
+        end)
     )
 end
 
@@ -601,10 +379,10 @@ awful.rules.rules = {
     },
 
     { rule = { class = "Thunderbird" },
-      properties = { screen = 2, tag = "4" }
+      properties = { screen = math.min(2, screen.count()), tag = "4" }
     },
     { rule = { class = "discord" },
-      properties = { screen = 2, tag = "3" }
+      properties = { screen = math.min(2, screen.count()), tag = "3" }
     },
     { rule = { class = "mpv" },
       properties = { screen = 1, fullscreen = true }
@@ -615,9 +393,8 @@ awful.rules.rules = {
 -- {{{ Signals
 -- Signal function to execute when a new client appears.
 client.connect_signal("manage", function (c)
-    -- Set the windows at the slave,
-    -- i.e. put it at the end of others instead of setting it master.
-    -- if not awesome.startup then awful.client.setslave(c) end
+    -- New windows go after the others
+    if not awesome.startup then awful.client.setslave(c) end
 
     if awesome.startup
       and not c.size_hints.user_position

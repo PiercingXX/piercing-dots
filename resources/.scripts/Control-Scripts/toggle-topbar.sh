@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
 # GitHub.com/PiercingXX
-# Toggle the top bar (waybar on Wayland, polybar or waybar on X11).
+# Toggle the top bar (waybar on Wayland, polybar or waybar on X11, GNOME's own
+# with the Just Perfection extension).
 # --startup restores the last on/off state at login.
 
 set -e
+
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+    *:GNOME:*)
+        [ "${1:-}" = "--startup" ] && exit 0
+        panel=/org/gnome/shell/extensions/just-perfection/panel
+        if [ "$(dconf read "$panel")" = false ]; then
+            dconf write "$panel" true
+        else
+            dconf write "$panel" false
+        fi
+        exit 0 ;;
+esac
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_FILE="$STATE_DIR/topbar/state"

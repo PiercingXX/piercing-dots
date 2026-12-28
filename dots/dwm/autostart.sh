@@ -1,7 +1,12 @@
 #!/bin/sh
 
+# Before sxhkd, which reads the layout when it starts
+setxkbmap -layout us -variant colemak -option caps:backspace 2>/dev/null
 pkill -x sxhkd >/dev/null 2>&1 || true
 sxhkd -c "$HOME/.config/sxhkd/sxhkdrc" &
+
+# A tap on Super opens the launcher
+python3 "$HOME/.scripts/Control-Scripts/super-tap.py" &
 
 pkill -x picom >/dev/null 2>&1 || true
 picom -b --experimental-backends &
@@ -11,7 +16,6 @@ nm-applet &
 
 xrdb "$HOME/.Xresources" &
 xsetroot -cursor_name left_ptr &
-setxkbmap -layout us -variant colemak -option caps:backspace 2>/dev/null
 
 if command -v feh >/dev/null 2>&1; then
 	feh --bg-scale --no-fehbg "$HOME/.config/wall.png" &

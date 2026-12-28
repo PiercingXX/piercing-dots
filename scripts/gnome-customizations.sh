@@ -101,6 +101,9 @@ gset org.gnome.shell.keybindings switch-to-application-9 "@as []"
 #############################
 ### Workspace Keybindings ###
 #############################
+# Ten workspaces that are always there, for Super+1 to 0
+gset org.gnome.mutter dynamic-workspaces false
+gset org.gnome.desktop.wm.preferences num-workspaces 10
 gset org.gnome.desktop.wm.keybindings switch-to-workspace-1 "['<Super>1']"
 gset org.gnome.desktop.wm.keybindings switch-to-workspace-2 "['<Super>2']"
 gset org.gnome.desktop.wm.keybindings switch-to-workspace-3 "['<Super>3']"
@@ -125,123 +128,82 @@ gset org.gnome.desktop.wm.keybindings move-to-workspace-10 "['<Shift><Super>0']"
 ##########################
 ### Custom Keybindings ###
 ##########################
+# The keys follow dots/hypr/hyprland/keybinds.lua as far as GNOME allows
 gset org.gnome.desktop.wm.keybindings close "['<Super>Q']"
+gset org.gnome.desktop.wm.keybindings toggle-fullscreen "['<Shift><Super>f']"
 gset org.gnome.shell.keybindings toggle-application-view "['<Super>Tab']"
 gset org.gnome.settings-daemon.plugins.media-keys screensaver "['<Super>grave']"
-gset org.gnome.settings-daemon.plugins.media-keys home "['<Shift><Super>z']"
 gset org.gnome.settings-daemon.plugins.media-keys calculator "['<Shift><Super>c']"
-gset org.gnome.desktop.wm.keybindings toggle-fullscreen "['<Super>f']"
-gset org.gnome.desktop.wm.keybindings switch-applications "['<Alt>Tab']"
-gset org.gnome.desktop.wm.keybindings switch-applications-backward "['<Shift><Alt>Tab']"
+# Alt+Tab opens the launcher below, Super+P shows the time
+gset org.gnome.desktop.wm.keybindings switch-applications "@as []"
+gset org.gnome.desktop.wm.keybindings switch-applications-backward "@as []"
+gset org.gnome.desktop.wm.keybindings switch-windows "@as []"
+gset org.gnome.desktop.wm.keybindings switch-windows-backward "@as []"
+gset org.gnome.mutter.keybindings switch-monitor "['XF86Display']"
+# GNOME's own screenshot tool: pick an area, or the focused window
+gset org.gnome.shell.keybindings show-screenshot-ui "['Print']"
+gset org.gnome.shell.keybindings screenshot-window "['<Shift>Print', '<Alt>Print']"
+gset org.gnome.shell.keybindings screenshot "@as []"
 
-ALL_CUSTOM_PATHS="['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom10/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom11/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom12/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom13/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom14/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom15/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom16/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom17/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom18/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom19/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom20/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom21/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom22/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom23/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/']"
-gset org.gnome.settings-daemon.plugins.media-keys custom-keybindings "$ALL_CUSTOM_PATHS"
+MEDIA_KEYS=org.gnome.settings-daemon.plugins.media-keys
+CUSTOM_PATH=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
+custom_paths=()
 
-# 0 Waterfox
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Waterfox'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ command "flatpak run net.waterfox.waterfox"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ binding '<Super>c'
-# 1 Kitty
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/ name 'kitty'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/ command 'kitty'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/ binding '<Super>W'
-# 2 Yazi
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ name 'Yazi'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ command "kitty -- yazi"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ binding '<Super>z'
-# 3 Neovim
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ name 'Neovim'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command "kitty -- nvim"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ binding '<Super>V'
-# 4 Mission Center
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ name 'Mission Center'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ command "flatpak run io.missioncenter.MissionCenter"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ binding '<Control><Alt>Delete'
-# 5 Obsidian
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ name 'Obsidian'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ command "flatpak run md.obsidian.Obsidian"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ binding '<Super>b'
-# 6 VScode
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ name 'VScode'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'code'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ binding '<Shift><Super>V'
-# 7 GIMP
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ name 'Gimp'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ command "flatpak run org.gimp.GIMP"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ binding '<Super>g'
-# 8 Discord
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/ name 'Discord'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/ command "flatpak run com.discordapp.Discord"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/ binding '<Super>d'
-# 9 Run Local AI (Skippy)
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/ name 'AI Skippy'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/ command "kitty bash -c \"~/.scripts/Control-Scripts/launch-ollama-remote.sh --skippy\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/ binding '<Super>a'
-# 10 Shutdown
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom10/ name 'Shutdown'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom10/ command 'systemctl poweroff'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom10/ binding '<Control><Alt><Shift>k'
-# 11 Open Daily Notes
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom11/ name 'View Daily Notes'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom11/ command "kitty bash -c \"~/.scripts/Note-Scripts/open_daily_note.sh --view\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom11/ binding '<Shift><Super>n'
-# 12 Open Daily Notes
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom12/ name 'View Todo'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom12/ command "kitty bash -c \"~/.scripts/Note-Scripts/open_daily_note.sh --todo\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom12/ binding '<Alt><Super>n'
-# 13 Open Yazi in Daily Notes Directory
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom13/ name 'Open Notes To Edit'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom13/ command "kitty bash -c \"~/.scripts/Note-Scripts/open_daily_note.sh --split\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom13/ binding '<Super>n'
-# 14 Audio Output Switcher
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom14/ name 'Audio Output Switcher'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom14/ command "bash ~/.scripts/PiercingXX-Settings-Menu/audio-input-manager.sh --toggle-output"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom14/ binding '<Super>o'
-# 15 Open Inventory Directory
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom15/ name 'Open Inventory Directory'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom15/ command "kitty bash -c \"~/.scripts/Note-Scripts/inventory.sh\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom15/ binding '<Super>i'
-# 16 Settings TUI Menu
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom16/ name 'Settings Menu'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom16/ command "kitty bash -c \"~/.scripts/PiercingXX-Settings-Menu/settings-menu.sh\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom16/ binding '<Super>s'
-# 17 Cheat Sheet
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom17/ name 'Cheat Sheet'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom17/ command "kitty w3m ~/.scripts/Control-Scripts/keybinds.html"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom17/ binding '<Super>slash'
-# 18 Monitor Server
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom18/ name 'Server Monitor'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom18/ command "kitty -o allow_remote_control=yes bash -c \"~/.scripts/Control-Scripts/launch-server-monitor.sh -monitor\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom18/ binding '<Super>M'
-# 19 Remote Monitor
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom19/ name 'Server Log'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom19/ command "kitty bash -c \"~/.scripts/Control-Scripts/launch-server-monitor.sh -log\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom19/ binding '<Shift><Super>M'
-# 20 AI GPT-OSS
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom20/ name 'AI GPT-OSS'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom20/ command "kitty bash -c \"~/.scripts/Control-Scripts/launch-ollama-remote.sh --gpt\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom20/ binding '<Shift><Super>a'
-# 21 AI Gemma
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom21/ name 'AI Gemma'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom21/ command "kitty bash -c \"~/.scripts/Control-Scripts/launch-ollama-remote.sh --gemma\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom21/ binding '<Alt><Super>a'
-# 22 Open Yazi in Daily Notes Directory
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom22/ name 'Open Notes Directory'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom22/ command "kitty bash -c \"~/.scripts/Note-Scripts/open_daily_note.sh --directory\""
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom22/ binding '<Shift><Alt><Super>n'
-# 23 GNOME Control Center
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom23/ name 'GNOME Control Center'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom23/ command 'XDG_CURRENT_DESKTOP="gnome" gnome-control-center'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom23/ binding '<Alt><Super>s'
-# 24 Tmux
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/ name 'Tmux'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/ command "kitty -- tmux"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom24/ binding '<Super>t'
+# key BINDING NAME COMMAND : COMMAND runs in bash and must not contain single quotes
+key() {
+    local path="$CUSTOM_PATH/custom${#custom_paths[@]}/" command="bash -c '$3'"
+    command=${command//\\/\\\\}
+    command=${command//\"/\\\"}
+    gset "$MEDIA_KEYS.custom-keybinding:$path" name "\"$2\""
+    gset "$MEDIA_KEYS.custom-keybinding:$path" command "\"$command\""
+    gset "$MEDIA_KEYS.custom-keybinding:$path" binding "'$1'"
+    custom_paths+=("'$path'")
+}
 
-# 25 Bring back all tmux terminals
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ name 'Tmux terminals'
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ command "sh -c '~/.scripts/Control-Scripts/tmux-windows.sh'"
-gset org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom25/ binding '<Shift><Super>t'
+CONTROL="~/.scripts/Control-Scripts"
+SETTINGS="~/.scripts/PiercingXX-Settings-Menu"
+NOTES="~/.scripts/Note-Scripts"
+MONITOR="kitty -o allow_remote_control=yes -o close_on_child_death=yes $CONTROL/launch-server-monitor.sh"
+
+key '<Alt>Tab'             'Launcher'              "$CONTROL/wm-app-launcher.sh"
+key '<Super>r'             'Top bar on/off'        "$CONTROL/toggle-topbar.sh"
+key '<Super>s'             'Settings Menu'         "kitty $SETTINGS/settings-menu.sh"
+key '<Shift><Super>s'      'Audio Mixer'           "pavucontrol"
+key '<Alt><Super>s'        'GNOME Control Center'  "gnome-control-center"
+key '<Super>n'             'Open Notes To Edit'    "kitty $NOTES/open_daily_note.sh --split"
+key '<Shift><Super>n'      'View Daily Notes'      "kitty $NOTES/open_daily_note.sh --view"
+key '<Alt><Super>n'        'View Todo'             "kitty $NOTES/open_daily_note.sh --todo"
+key '<Shift><Alt><Super>n' 'Open Notes Directory'  "kitty $NOTES/open_daily_note.sh --directory"
+key '<Super>i'             'Inventory'             "kitty $NOTES/inventory.sh"
+key '<Super>m'             'Server Monitor'        "$MONITOR -monitor"
+key '<Shift><Super>m'      'Server Remote'         "$MONITOR -remote"
+key '<Super>w'             'Kitty'                 "kitty"
+key '<Super>t'             'Tmux'                  "kitty tmux"
+key '<Shift><Super>t'      'Tmux terminals'        "$CONTROL/tmux-windows.sh"
+key '<Super>z'             'Yazi'                  "kitty yazi"
+key '<Shift><Super>z'      'Files'                 "nautilus --new-window"
+key '<Super>c'             'Waterfox'              "waterfox || flatpak run net.waterfox.waterfox"
+key '<Super>d'             'Discord'               "discord || flatpak run com.discordapp.Discord"
+key '<Super>v'             'Neovim'                "kitty nvim"
+key '<Shift><Super>v'      'OpenCode'              "opencode-desktop"
+key '<Alt><Super>v'        'VS Code'               "code"
+key '<Super>b'             'Obsidian'              "obsidian || flatpak run md.obsidian.Obsidian"
+key '<Super>g'             'GIMP'                  "gimp || flatpak run org.gimp.GIMP"
+key '<Super>a'             'AI Skippy remote'      "kitty $CONTROL/launch-skippy-remote.sh"
+key '<Shift><Super>a'      'AI Skippy'             "kitty $CONTROL/launch-ollama-remote.sh --skippy"
+key '<Alt><Super>a'        'AI Gemma'              "kitty $CONTROL/launch-ollama-remote.sh --gemma"
+key '<Super>slash'         'Cheat Sheet'           "xdg-open \$HOME/.scripts/Control-Scripts/keybinds.html"
+key '<Super>o'             'Audio Output Switcher' "$SETTINGS/audio-input-manager.sh --toggle-output"
+key '<Super>p'             'Time'                  "$CONTROL/notify-time.sh"
+key '<Shift><Super>p'      'Calendar'              "$CONTROL/notify-calendar.sh"
+key '<Alt><Super>d'        'Do Not Disturb'        "$CONTROL/quick-toggle.sh dnd"
+key '<Alt><Super>m'        'Night Light'           "$CONTROL/quick-toggle.sh night"
+key '<Control><Alt>Delete'        'Mission Center' "flatpak run io.missioncenter.MissionCenter"
+key '<Control><Alt><Shift>k'      'Shutdown'       "systemctl poweroff || loginctl poweroff"
+key '<Control><Alt><Shift>Delete' 'Power off'      "systemctl poweroff || loginctl poweroff"
+
+gset "$MEDIA_KEYS" custom-keybindings "[$(IFS=,; echo "${custom_paths[*]}")]"
+
 
 ######################
 ### Customizations ###
@@ -338,7 +300,17 @@ gset org.gnome.shell favorite-apps "['net.waterfox.waterfox.desktop', 'waterfox.
 
 # Pop Shell
 if ext_installed pop-shell@system76.com; then
-    ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell toggle-floating "['<Shift><Super>f']"
+    ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell toggle-floating "['<Super>f']"
+    # Super+/ is the cheat sheet
+    ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell activate-launcher "@as []"
+    # Super+Shift+HJKL or arrows move the window, to the next monitor too
+    for side in left right up down; do
+        case "$side" in left) k=h ;; right) k=l ;; up) k=k ;; down) k=j ;; esac
+        ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell "tile-move-$side-global" "['<Shift><Super>$k', '<Shift><Super>${side^}']"
+        ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell "pop-monitor-$side" "@as []"
+    done
+    ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell pop-workspace-up "@as []"
+    ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell pop-workspace-down "@as []"
     dconf write /org/gnome/shell/extensions/pop-shell/hint-color-rgba "'rgb(255,255,255)'"
     ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell stacking-with-mouse false
     ext_gset pop-shell@system76.com org.gnome.shell.extensions.pop-shell active-hint-border-radius 'uint32 7'

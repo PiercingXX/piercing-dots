@@ -1,0 +1,81 @@
+# GitHub.com/PiercingXX
+# bspwm window keys, same as Hyprland. bspwmrc loads this next to
+# ~/.config/sxhkd/sxhkdrc, which has the app and script keys.
+
+# Close; with Shift, force it to quit
+super + q
+    bspc node -c
+
+super + shift + q
+    bspc node -k
+
+super + shift + f
+    bspc node -t '~fullscreen'
+
+super + f
+    bspc node -t '~floating'
+
+# Side by side <-> on top of each other
+super + x
+    bspc node @parent -y next
+
+# Center a lone window on an ultrawide
+super + alt + c
+    bash ~/.scripts/Control-Scripts/wm-window.sh center
+
+# Hide or show the bar
+super + r
+    bash ~/.scripts/Control-Scripts/toggle-topbar.sh
+
+# Focus: vim keys or arrows, on to the next monitor at the edge
+super + {h,Left}
+    bspc node -f west || bspc monitor -f west
+
+super + {j,Down}
+    bspc node -f south || bspc monitor -f south
+
+super + {k,Up}
+    bspc node -f north || bspc monitor -f north
+
+super + {l,Right}
+    bspc node -f east || bspc monitor -f east
+
+# Move the window
+super + shift + {h,Left}
+    bspc node -s west || bspc node -m west --follow
+
+super + shift + {j,Down}
+    bspc node -s south || bspc node -m south --follow
+
+super + shift + {k,Up}
+    bspc node -s north || bspc node -m north --follow
+
+super + shift + {l,Right}
+    bspc node -s east || bspc node -m east --follow
+
+# Resize: the edge moves the way the key points
+super + alt + {h,Left}
+    bspc node -z left -100 0 || bspc node -z right -100 0
+
+super + alt + {j,Down}
+    bspc node -z bottom 0 100 || bspc node -z top 0 100
+
+super + alt + {k,Up}
+    bspc node -z top 0 -100 || bspc node -z bottom 0 -100
+
+super + alt + {l,Right}
+    bspc node -z right 100 0 || bspc node -z left 100 0
+
+# Workspaces: go there / take the window along / send the window and stay
+super + {1-9,0}
+    bspc desktop -f '^{1-9,10}'
+
+super + shift + {1-9,0}
+    bspc node -d '^{1-9,10}' --follow
+
+super + alt + {1-9,0}
+    bspc node -d '^{1-9,10}'
+
+# Reload the keys
+super + shift + r
+    pkill -USR1 -x sxhkd

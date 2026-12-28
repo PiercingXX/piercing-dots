@@ -2,7 +2,7 @@
 # GitHub.com/PiercingXX
 # Quick toggles, bound in the WM configs:
 #   Super+Alt+D  dnd     do not disturb (swaync, dunst, mako or GNOME)
-#   Super+Alt+M  night   night light (hyprsunset, wlsunset or redshift)
+#   Super+Alt+M  night   night light (hyprsunset, wlsunset, redshift or GNOME)
 # Usage: quick-toggle.sh dnd|night [toggle|on|off|get]
 #        quick-toggle.sh bar      one line for Waybar: what is switched on
 # "get" prints true or false. Nothing here survives logging out.
@@ -11,6 +11,7 @@
 . "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/common.sh"
 
 NIGHT_TEMP=2200   # matches dots/hypr/hyprsunset.conf
+GNOME_NIGHT=org.gnome.settings-daemon.plugins.color
 RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 
 say_state() { notify_replace "toggle-$1" low 2000 "$2" "$3" "${4:-}"; }
@@ -25,10 +26,10 @@ refresh_bar() { pkill -RTMIN+9 -x waybar 2>/dev/null || true; }
 
 # --- do not disturb ---------------------------------------------------------
 dnd_backend() {
-    if pgrep -x swaync >/dev/null 2>&1; then echo swaync
+    if [ "$(detect_wm)" = gnome ]; then echo gnome
+    elif pgrep -x swaync >/dev/null 2>&1; then echo swaync
     elif pgrep -x dunst >/dev/null 2>&1; then echo dunst
     elif pgrep -x mako >/dev/null 2>&1; then echo mako
-    elif [ "$(detect_wm)" = gnome ]; then echo gnome
     fi
 }
 
@@ -79,7 +80,8 @@ on_this_display() {
 }
 
 night_backend() {
-    if [ "$(detect_wm)" = hyprland ] && command_exists hyprsunset; then echo hyprsunset
+    if [ "$(detect_wm)" = gnome ]; then echo gnome
+    elif [ "$(detect_wm)" = hyprland ] && command_exists hyprsunset; then echo hyprsunset
     elif is_wayland && command_exists wlsunset; then echo wlsunset
     elif ! is_wayland && command_exists redshift; then echo redshift
     fi
@@ -129,6 +131,7 @@ night_get() {
             esac ;;
         wlsunset) [ -n "$(on_this_display wlsunset)" ] && echo true || echo false ;;
         redshift) [ -e "$RUN_DIR/pxx-night" ] && echo true || echo false ;;
+        gnome)    gsettings get "$GNOME_NIGHT" night-light-enabled ;;
         *)        echo false ;;
     esac
 }
@@ -160,6 +163,7 @@ night_set() {
                 redshift -x >/dev/null 2>&1
                 rm -f "$RUN_DIR/pxx-night"
             fi ;;
+        gnome) gsettings set "$GNOME_NIGHT" night-light-enabled "$on" ;;
         *) missing night "Night light" "Needs hyprsunset, wlsunset or redshift." ;;
     esac
     if [ "$on" = true ]; then

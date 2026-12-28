@@ -14,7 +14,7 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 
 ### Highlights
 
-- **Window Manager Dots** – Hyprland and GNOME are fully built out. Awesome, BSPWM, DWM, i3, Sway, and Qtile configs are included but mostly legacy/deprecated.
+- **Window Manager Dots** – Hyprland and GNOME are fully built out. Awesome, bspwm, dwm, herbstluftwm, i3, Sway and Qtile use the same keys and the same splitting layout as Hyprland; what each one has extra or lacks is at the end of the cheat sheet (`Super+/`). dwm has to be built with `dots/dwm/config.h`.
 - **Waybar / Kitty / Neovim / Yazi / GIMP** – heavily customized into minimal but fully functional powerhouses. Neovim is set up to replace VS Code and Obsidian; GIMP gets a minimalist layout with classic shortcuts.
 - **Settings Menu (TUI)** – hit `Super + S` and you're in a bash-driven settings menu. No GUI required.
 - **Cheat Sheet** – `Super + /` opens the keybind cheat sheet in your browser.
@@ -31,7 +31,7 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
 - `dots/` – configs copied into `~/.config` (Hyprland, kitty, nvim, yazi, waybar, eww, GIMP, and more).
   - `hypr/hyprland/hosts/` – machine-specific Hyprland lines (the LG monitors, the rotated DSI-1 panel and its touchscreen, Synology Drive, the headset sink, EasyEffects, Docker Desktop, `hyprpm reload`). `host.lua` loads `hosts/sphenisca.lua` (none of them) when `/etc/os-release` says `ID=sphenisca` (SpheniscaOS), `hosts/<hostname>.lua` if you add one, and `hosts/default.lua` (all of them, as before) everywhere else.
   - Per-machine files the installer never replaces: `~/.config/hypr/local.lua` (extra Hyprland lines, loaded last), `~/.config/waybar/local.sh` (one extra bar module), and anything listed in `~/.config/piercing-dots.keep`, one path per line relative to your home folder (for example `.config/hypr/hyprpaper.conf`).
-  - Quick toggles in every WM except GNOME: `Super+Alt+D` do not disturb (the bar shows `DND`), `Super+Alt+M` night light.
+  - Quick toggles in every WM: `Super+Alt+D` do not disturb (the bar shows `DND`), `Super+Alt+M` night light.
   - The window managers never put a machine to sleep: no idle suspend, no suspend keys or menu entries. GNOME does suspend when idle, on purpose, for tablets.
 - `resources/.scripts/` – installed to `~/.scripts`:
   - `lib/common.sh` – shared helpers (distro/init detection, package installs, notifications, WM detection). Everything else sources it. On SpheniscaOS (`ID=sphenisca`) it installs nothing, and the settings menu hides Update System, Software Manager, Update PiercingXX Rice, Update Mirrors and Clean System.
