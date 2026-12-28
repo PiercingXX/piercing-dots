@@ -118,9 +118,15 @@
 
     // System tray (nm-applet and other Gtk 3 StatusNotifier items)
     "tray": {
-        "icon-size": 18,
-        "spacing": 8,
-        "show-passive-items": true
+        "icon-size": 16,
+        "spacing": 16,
+        "show-passive-items": true,
+        // One-colour icons (from Papirus) for apps that bring a coloured one.
+        // The picture is fixed: no unread dot, no sync state
+        "icons": {
+            "discord*": "discord-tray",
+            "cloud-drive-ui*": "cloudstatus"
+        }
     },
 
     // Clock
@@ -276,8 +282,14 @@
         "on-click-right": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
     },
 
-    // Bluetooth
+    // Bluetooth: the icon alone, hover for what is connected
     "bluetooth": {
+        "format": "",
+        "format-connected": "",
+        "tooltip-format": "Nothing connected",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
         "format-disabled": "",
         "format-off": "",
         "interval": 30,
@@ -299,6 +311,17 @@
         "interval": 30,
         "signal": 9,
         "tooltip": false
+    },
+
+    // Number of pending updates, hidden at zero. Hover lists them, click installs
+    // them. update-system.sh sends the signal when it is done
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/check_updates.sh",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 1800,
+        "signal": 10,
+        "on-click": "kitty --hold bash ~/.scripts/PiercingXX-Settings-Menu/update-system.sh"
     },
 
     // One extra module for this machine only: shown when ~/.config/waybar/local.sh

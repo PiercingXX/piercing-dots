@@ -20,6 +20,7 @@
     ],
     "modules-right": [
         "custom/toggles",
+        "custom/updates",
         "custom/local",
         "tray",
         "custom/osk",

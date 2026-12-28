@@ -1284,6 +1284,14 @@ notify_result() {
     notify_replace system-update "$urgency" 10000 software-update-available "$summary" "$body"
 }
 
+# Recount in the background, then tell the bar (custom/updates, signal 10)
+refresh_update_badge() {
+    local counter="$SCRIPT_DIR/../Control-Scripts/update-count.sh"
+    [ -x "$counter" ] || return 0
+    setsid bash -c '"$1" --refresh; pkill -RTMIN+10 -x waybar' _ "$counter" \
+        >/dev/null 2>&1 9>&- </dev/null &
+}
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -1367,6 +1375,7 @@ main() {
     print_summary
     failures=$?
     notify_result "$core_rc" "$failures"
+    refresh_update_badge
 
     if [ "$core_rc" -ne 0 ]; then
         return 1

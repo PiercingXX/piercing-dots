@@ -173,9 +173,18 @@ tooltip label {
 
 /* DND, only there while switched on (quick-toggle.sh) */
 #custom-toggles {
-    margin: 4px 16px 4px 0px;
+    margin: 4px 12px 4px 0px;
     font-weight: bold;
     color: @pxx_warn;
+}
+
+/* Pending updates, only there when there are some (check_updates.sh).
+ * The arrow is folder-download-symbolic from the PiercingXX icons, in white */
+#custom-updates {
+    margin: 4px 12px 4px 0px;
+    padding-left: 21px;
+    background: url("icons/updates.svg") left center / 16px 16px no-repeat;
+    color: @pxx_text;
 }
 
 /* This machine's own module (~/.config/waybar/local.sh) */
@@ -192,9 +201,13 @@ tooltip label {
     color: @pxx_text;
 }
 
+#bluetooth,
 #custom-exit {
-    margin: 0px 16px 0px 0px;
-    font-size: 20px;
+    font-size: 16px;
+}
+
+#custom-exit {
+    margin: 4px 16px 4px 0px;
     color: @pxx_text;
 }
 
@@ -202,8 +215,9 @@ tooltip label {
  * Tray
  * ----------------------------------------------------- */
 
+/* 4 px less on the right: the hidden mpd module after it still takes the bar's spacing */
 #tray {
-    margin: 4px 12px 4px 0px;
+    margin: 4px 8px 4px 0px;
 }
 
 #tray > .passive {
