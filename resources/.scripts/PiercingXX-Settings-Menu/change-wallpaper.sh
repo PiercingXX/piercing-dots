@@ -60,6 +60,23 @@ choose_mode() {
 # ---------------------------------------------------------------------------
 # Hyprland / hyprpaper
 # ---------------------------------------------------------------------------
+# Monitor names, one per line. A session can lose Hyprland's control socket
+# (hyprctl then prints an error instead of JSON), so fall back to the kernel's list.
+hypr_displays() {
+    local names conn
+    names=$(hyprctl monitors -j 2>/dev/null | jq -r '.[].name' 2>/dev/null)
+    if [ -n "$names" ]; then
+        printf '%s\n' "$names"
+        return
+    fi
+    for conn in /sys/class/drm/card*-*; do
+        [ "$(cat "$conn/status" 2>/dev/null)" = connected ] || continue
+        [ "$(cat "$conn/enabled" 2>/dev/null)" = enabled ] || continue
+        conn="${conn##*/}"
+        printf '%s\n' "${conn#card*-}"
+    done
+}
+
 hyprland_wallpaper() {
     local conf="$HOME/.config/hypr/hyprpaper.conf"
     # ~/.local/bin/hyprpaper overrides the packaged one (same rule as execs.lua)
@@ -72,7 +89,7 @@ hyprland_wallpaper() {
     [ -f "$conf" ] || printf 'splash = false\nipc = true\n' > "$conf"
 
     local -a displays
-    mapfile -t displays < <(hyprctl monitors -j | jq -r '.[].name')
+    mapfile -t displays < <(hypr_displays)
     [ ${#displays[@]} -gt 0 ] || die "No displays found."
 
     local mode="Same wallpaper on all displays"
@@ -88,8 +105,8 @@ hyprland_wallpaper() {
     else
         for display in "${displays[@]}"; do
             printf '\n--- Selecting wallpaper for display: %s ---\n' "$display"
-            hyprctl monitors -j | jq -r --arg m "$display" \
-                '.[] | select(.name == $m) | "\(.description)  \(.width)x\(.height)@\(.refreshRate|floor)"'
+            hyprctl monitors -j 2>/dev/null | jq -r --arg m "$display" \
+                '.[] | select(.name == $m) | "\(.description)  \(.width)x\(.height)@\(.refreshRate|floor)"' 2>/dev/null
             wp=$(select_wallpaper)
             [ -n "$wp" ] || { echo "No wallpaper selected for $display."; exit 0; }
             chosen[$display]="$wp"
