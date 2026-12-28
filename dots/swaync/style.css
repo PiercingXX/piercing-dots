@@ -31,9 +31,7 @@
   font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
 }
 
-/* Prose is Geist where it is installed */
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
-  font-family: "Geist", "Adwaita Sans", sans-serif;
   color: @pxx_strong;
 }
 

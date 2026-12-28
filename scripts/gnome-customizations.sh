@@ -316,10 +316,10 @@ dconf write /org/gnome/desktop/wm/preferences/focus-mode "'mouse'"
 dconf write /org/gnome/desktop/wm/preferences/auto-raise "false"
 
 # Fonts
-gset org.gnome.desktop.interface font-name 'FiraCode Nerd Font Medium 10'
-gset org.gnome.desktop.interface document-font-name 'FiraCode Nerd Font 10'
-gset org.gnome.desktop.interface monospace-font-name 'FiraCode Nerd Font Mono Light 10'
-gset org.gnome.desktop.wm.preferences titlebar-font 'Adwaita Sans Bold 11'
+gset org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font Medium 10'
+gset org.gnome.desktop.interface document-font-name 'JetBrainsMono Nerd Font 10'
+gset org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Mono 10'
+gset org.gnome.desktop.wm.preferences titlebar-font 'JetBrainsMono Nerd Font Bold 10'
 
 # Night Light
 gset org.gnome.settings-daemon.plugins.color night-light-enabled 'true'

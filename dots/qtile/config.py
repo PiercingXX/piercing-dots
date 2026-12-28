@@ -109,7 +109,7 @@ layouts = [
 ]
 
 widget_defaults = dict(
-    font="monospace",
+    font="JetBrainsMono Nerd Font",
     fontsize=13,
     padding=5,
 )

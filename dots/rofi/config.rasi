@@ -1,6 +1,6 @@
 configuration {
     modi: "drun,run";
-    font: "JetBrains Mono Nerd Font Bold 12";
+    font: "JetBrainsMono Nerd Font Bold 12";
     show-icons: true;
     terminal: "kitty";
     drun-display-format: "{icon} {name}";

@@ -45,7 +45,7 @@ color: @base04;
 animation-name: fadeIn;
 animation-duration: 0.6s;
 background-color: transparent;
-font-family: Ubuntu Mono;
+font-family: "JetBrainsMono Nerd Font", monospace;
 /* font-size:14; */
 }
 

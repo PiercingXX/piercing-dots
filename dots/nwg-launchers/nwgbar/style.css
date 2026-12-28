@@ -1,7 +1,7 @@
 #bar {
     margin: 0px; /* affects top/bottom & left/right alignment */
     font-size: 16px;
-    font-family: Product Sans;
+    font-family: "JetBrainsMono Nerd Font", monospace;
 }
 
 button, image {
