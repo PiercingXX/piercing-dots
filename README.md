@@ -31,6 +31,7 @@ Normally this repo is pulled in by [linux-mod](https://github.com/PiercingXX/lin
   - `PiercingXX-Settings-Menu/` – the TUI settings menu and its helper scripts.
   - `Control-Scripts/` – volume/brightness/notification daemons, screenshots, clipboard, `start-wm` session launcher (`start-*` wrappers), `remote-session.sh`, `update-count.sh`, the keybind cheat sheet.
   - `Note-Scripts/` – `open_daily_note.sh` and `inventory.sh` (notes root: `PIERCINGXX_NOTES_ROOT`).
+  - `herdr/` – [Herdr](https://herdr.dev) in the terminal: graphite colors and the tmux binds. On a Mac, copy `config.toml` to `~/.config/herdr/`.
 - `resources/` – backgrounds, bash config, tmux config, fzf, greetd, cursors.
 - `scripts/` – standalone setup scripts:
   - `gnome-customizations.sh` – GNOME tweaks (see below).

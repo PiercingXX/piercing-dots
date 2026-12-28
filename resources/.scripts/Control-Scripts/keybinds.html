@@ -76,7 +76,7 @@
   <div class="container">
   <h1 id="top">PiercingXX Shortcuts</h1>
     <p>Quick reference for PiercingXX keyboard shortcuts.</p>
-  <p><a href="#yazi-shortcuts">Yazi Shortcuts</a> | <a href="#nvim-shortcuts">Neovim Shortcuts</a> | <a href="#tmux-shortcuts">Tmux Shortcuts</a></p>
+  <p><a href="#yazi-shortcuts">Yazi Shortcuts</a> | <a href="#nvim-shortcuts">Neovim Shortcuts</a> | <a href="#tmux-shortcuts">Tmux Shortcuts</a> | <a href="#herdr-shortcuts">Herdr Shortcuts</a></p>
     
     <h2>Cheat Sheet</h2>
     <table>
@@ -589,6 +589,68 @@
       <tr><th>File</th><th>Description</th></tr>
       <tr><td>~/.tmux.conf</td><td>Tmux configuration file</td></tr>
       <tr><td>~/.tmux/plugins/tpm</td><td>Tmux Plugin Manager directory</td></tr>
+    </table>
+
+    <h1 id="herdr-shortcuts">Herdr Shortcuts</h1>
+    <p>The tmux binds in Herdr. A space is a tmux session, a tab is a window. Prefix: <code>Ctrl+Space</code>. <a href="#top">Back to top</a></p>
+
+    <h3>General</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix twice</td><td>Send Ctrl+Space to the pane, e.g. to a tmux over ssh</td></tr>
+      <tr><td>Prefix ?</td><td>Show all keys</td></tr>
+      <tr><td>Prefix r</td><td>Reload config</td></tr>
+      <tr><td>Prefix S</td><td>Settings</td></tr>
+      <tr><td>Prefix b</td><td>Show / hide the sidebar</td></tr>
+      <tr><td>Prefix d</td><td>Detach, everything keeps running</td></tr>
+    </table>
+
+    <h3>Panes</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix h / j / k / l</td><td>Go left / down / up / right</td></tr>
+      <tr><td>Prefix H / J / K / L</td><td>Resize one step</td></tr>
+      <tr><td>Prefix m</td><td>Resize mode: h j k l, Esc to leave</td></tr>
+      <tr><td>Prefix v / s</td><td>Split beside / below</td></tr>
+      <tr><td>Prefix z</td><td>Zoom</td></tr>
+      <tr><td>Prefix x</td><td>Close pane</td></tr>
+      <tr><td>Prefix .</td><td>Name pane</td></tr>
+      <tr><td>Prefix p</td><td>Floating shell; Ctrl+d closes it</td></tr>
+    </table>
+
+    <h3>Tabs</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix n</td><td>New tab</td></tr>
+      <tr><td>Prefix 1-9</td><td>Go to tab</td></tr>
+      <tr><td>Prefix N / P, Ctrl+l / Ctrl+h</td><td>Next / previous tab</td></tr>
+      <tr><td>Prefix ,</td><td>Rename tab</td></tr>
+      <tr><td>Prefix X</td><td>Close tab</td></tr>
+    </table>
+
+    <h3>Spaces &amp; Agents</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix o</td><td>Go to any pane; / searches</td></tr>
+      <tr><td>Prefix w</td><td>Move through the sidebar: j k, Enter</td></tr>
+      <tr><td>Prefix Alt+1-9</td><td>Go to space</td></tr>
+      <tr><td>Prefix c</td><td>New space</td></tr>
+      <tr><td>Prefix g</td><td>New git worktree space</td></tr>
+      <tr><td>Prefix R</td><td>Rename space</td></tr>
+      <tr><td>Prefix q</td><td>Close space</td></tr>
+      <tr><td>Prefix a</td><td>Go to the agent that just notified you</td></tr>
+      <tr><td>Prefix A</td><td>Next agent</td></tr>
+    </table>
+
+    <h3>Copy Mode</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Action</th></tr>
+      <tr><td>Prefix [</td><td>Enter copy mode</td></tr>
+      <tr><td>Prefix /</td><td>Same; press / again to search</td></tr>
+      <tr><td>h j k l, w b e, { }</td><td>Move</td></tr>
+      <tr><td>v / V</td><td>Select characters / lines</td></tr>
+      <tr><td>y or Enter</td><td>Copy and leave</td></tr>
+      <tr><td>q or Esc</td><td>Leave</td></tr>
     </table>
 
     <div class="footer">

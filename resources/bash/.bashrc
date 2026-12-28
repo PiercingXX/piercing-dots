@@ -526,8 +526,8 @@ fi
 [[ -r "$HOME/.config/grok/shell.bash" ]] && source "$HOME/.config/grok/shell.bash"
 
 # fastfetch only in the first interactive shell of a terminal, not in tmux,
-# nvim's :terminal, or nested shells
-if [[ $iatest -gt 0 && ${SHLVL:-1} -le 1 && -z ${TMUX:-} && -z ${NVIM:-} ]] && command -v fastfetch &>/dev/null; then
+# Herdr, nvim's :terminal, or nested shells
+if [[ $iatest -gt 0 && ${SHLVL:-1} -le 1 && -z ${TMUX:-} && -z ${HERDR_ENV:-} && -z ${NVIM:-} ]] && command -v fastfetch &>/dev/null; then
     ff
 fi
 
