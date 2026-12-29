@@ -2,7 +2,8 @@
 # GitHub.com/PiercingXX
 # ssh that comes back by itself: when the connection drops (wifi change, server
 # reboot) it resets the terminal and tries again until it is through or you
-# press Ctrl-C. A dead connection is noticed after about 45 seconds.
+# press Ctrl-C or close the terminal. A dead connection is noticed after about
+# 45 seconds.
 #
 # Sourced by .bashrc it replaces "ssh" at the prompt. There it only reconnects
 # plain logins: a command given to ssh might not be safe to run twice.
@@ -70,9 +71,12 @@ _ssh_keep() {
     (
         wait=2
         trap '_ssh_reset_terminal; echo; exit 130' INT
-        while true; do
+        trap 'exit 129' HUP
+        # Without a terminal nobody can type a password: stop, don't try forever
+        while [ -t 0 ] && [ -t 1 ]; do
             printf 'Connection lost. Trying again in %s s (Ctrl-C to stop)\n' "$wait"
             sleep "$wait"
+            [ -t 0 ] && [ -t 1 ] || break
             started=$SECONDS
             command ssh -o ConnectTimeout=10 "${alive[@]}" "$@"
             rc=$?
@@ -82,6 +86,7 @@ _ssh_keep() {
             elif [ "$wait" -lt 30 ]; then wait=$((wait * 2 > 30 ? 30 : wait * 2))
             fi
         done
+        exit 129
     )
 }
 
